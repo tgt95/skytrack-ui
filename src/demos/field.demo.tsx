@@ -65,6 +65,26 @@ export const demo: DemoMeta = {
       render: () => <DebouncedField />
     },
     {
+      name: 'Vertical alignment',
+      render: () => (
+        <FieldRoot name='firstName' orientation='vertical' className='w-64'>
+          <FieldLabel>First name</FieldLabel>
+          <FieldControl defaultValue='Mona' />
+          <FieldDescription>Shown on your profile.</FieldDescription>
+        </FieldRoot>
+      )
+    },
+    {
+      name: 'Horizontal alignment',
+      render: () => (
+        <FieldRoot name='firstName' orientation='horizontal' className='w-full max-w-md'>
+          <FieldLabel>First name</FieldLabel>
+          <FieldControl defaultValue='Mona' />
+          <FieldDescription>Shown on your profile.</FieldDescription>
+        </FieldRoot>
+      )
+    },
+    {
       name: 'Validity',
       render: () => (
         <FieldRoot name='age' className='w-64' validationMode='onChange'>

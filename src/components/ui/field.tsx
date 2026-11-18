@@ -19,12 +19,25 @@ function mergeFieldClassName<State>(
   return (state: State) => cn(...baseClassNames, typeof className === 'function' ? className(state) : className)
 }
 
-function FieldRoot({ className, ...props }: React.ComponentProps<typeof Field.Root>) {
+export type FieldOrientation = 'vertical' | 'horizontal'
+
+type FieldRootProps = React.ComponentProps<typeof Field.Root> & {
+  /** `vertical` stacks the label above the control; `horizontal` places them side by side. */
+  orientation?: FieldOrientation
+}
+
+function FieldRoot({ className, orientation = 'vertical', ...props }: FieldRootProps) {
+  const layout =
+    orientation === 'horizontal'
+      ? 'grid grid-cols-[minmax(0,max-content)_minmax(0,1fr)] items-center gap-x-4 gap-y-1'
+      : 'flex flex-col items-start gap-1'
+
   return (
     <Field.Root
       data-slot='field'
+      data-orientation={orientation}
       className={mergeFieldClassName<FieldRootState>(
-        ['group/field flex w-full flex-col items-start gap-1', 'data-disabled:opacity-50'],
+        ['group/field w-full', layout, 'data-disabled:opacity-50'],
         className
       )}
       {...props}
@@ -39,6 +52,7 @@ function FieldLabel({ className, ...props }: React.ComponentProps<typeof Field.L
       className={mergeFieldClassName<FieldLabelState>(
         [
           'text-sm font-medium text-foreground',
+          'group-data-[orientation=horizontal]/field:self-center',
           'group-data-disabled/field:cursor-not-allowed group-data-disabled/field:opacity-50'
         ],
         className
@@ -58,6 +72,7 @@ function FieldControl({ className, size = 'default', ...props }: FieldControlPro
       className={mergeFieldClassName<FieldControlState>(
         [
           'flex w-full min-w-0 self-stretch rounded-(--radius) border border-input bg-background py-1 text-foreground shadow-xs transition-colors',
+          'group-data-[orientation=horizontal]/field:self-center',
           CONTROL_SIZE_CLASSES[size],
           'placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground',
           'data-filled:border-foreground/40',
@@ -77,7 +92,7 @@ function FieldDescription({ className, ...props }: React.ComponentProps<typeof F
     <Field.Description
       data-slot='field-description'
       className={mergeFieldClassName<FieldDescriptionState>(
-        ['text-sm leading-normal text-muted-foreground'],
+        ['text-sm leading-normal text-muted-foreground', 'group-data-[orientation=horizontal]/field:col-start-2'],
         className
       )}
       {...props}
@@ -90,7 +105,10 @@ function FieldError({ className, ...props }: React.ComponentProps<typeof Field.E
     <Field.Error
       data-slot='field-error'
       className={mergeFieldClassName<FieldErrorState>(
-        ['text-sm leading-normal font-medium text-destructive'],
+        [
+          'text-sm leading-normal font-medium text-destructive',
+          'group-data-[orientation=horizontal]/field:col-start-2'
+        ],
         className
       )}
       {...props}
@@ -106,7 +124,14 @@ function FieldValidity({ className, children, ...props }: FieldValidityProps) {
   return (
     <Field.Validity {...props}>
       {(state) => (
-        <span data-slot='field-validity' className={cn('text-sm leading-normal text-muted-foreground', className)}>
+        <span
+          data-slot='field-validity'
+          className={cn(
+            'text-sm leading-normal text-muted-foreground',
+            'group-data-[orientation=horizontal]/field:col-start-2',
+            className
+          )}
+        >
           {children(state)}
         </span>
       )}
