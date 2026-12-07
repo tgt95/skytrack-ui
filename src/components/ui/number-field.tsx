@@ -13,6 +13,7 @@ import {
 
 type NumberFieldContextValue = {
   size: ControlSize
+  grouped?: boolean
 }
 
 const NumberFieldContext = React.createContext<NumberFieldContextValue>({ size: 'default' })
@@ -44,7 +45,7 @@ type NumberFieldGroupProps = Omit<React.ComponentProps<typeof BaseNumberField.Gr
 function NumberFieldGroup({ className, size, ...props }: NumberFieldGroupProps) {
   const rootContext = React.useContext(NumberFieldContext)
   const resolvedSize = size ?? rootContext.size ?? 'default'
-  const groupContextValue = React.useMemo(() => ({ size: resolvedSize }), [resolvedSize])
+  const groupContextValue = React.useMemo(() => ({ size: resolvedSize, grouped: true }), [resolvedSize])
 
   return (
     <NumberFieldContext.Provider value={groupContextValue}>
@@ -52,7 +53,11 @@ function NumberFieldGroup({ className, size, ...props }: NumberFieldGroupProps) 
         data-slot='number-field-group'
         data-size={resolvedSize}
         className={cn(
-          'inline-flex items-stretch rounded-(--radius)',
+          'inline-flex items-stretch rounded-(--radius) border border-input bg-background shadow-xs transition-colors',
+          'focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50',
+          'has-[[data-invalid]]:border-destructive has-[[data-invalid]]:ring-destructive/20',
+          'has-[[aria-invalid=true]]:border-destructive has-[[aria-invalid=true]]:ring-destructive/20',
+          'has-[[data-disabled]]:cursor-not-allowed has-[[data-disabled]]:opacity-50',
           CONTROL_HEIGHT_CLASSES[resolvedSize],
           CONTROL_CHILD_SVG_CLASSES[resolvedSize],
           className
@@ -76,15 +81,13 @@ function NumberFieldInput({ className, size, ...props }: NumberFieldInputProps) 
       data-slot='number-field-input'
       data-size={resolvedSize}
       className={cn(
-        'w-16 border border-input bg-background text-center tabular-nums transition-colors',
+        'w-16 tabular-nums transition-colors',
+        context.grouped
+          ? 'bg-transparent shadow-none rounded-none focus-visible:ring-0'
+          : 'border border-input bg-background rounded-(--radius)',
         CONTROL_HEIGHT_CLASSES[resolvedSize],
         CONTROL_FONT_SIZE_CLASSES[resolvedSize],
         CONTROL_PADDING_X_CLASSES[resolvedSize],
-        'rounded-(--radius)',
-        'in-data-[slot=number-field-group]:h-full',
-        'in-data-[slot=number-field-group]:rounded-none',
-        'in-data-[slot=number-field-group]:first:rounded-s-(--radius)',
-        'in-data-[slot=number-field-group]:last:rounded-e-(--radius)',
         'focus-visible:z-10',
         'placeholder:text-muted-foreground',
         'data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:bg-muted',
@@ -98,7 +101,7 @@ function NumberFieldInput({ className, size, ...props }: NumberFieldInputProps) 
 }
 
 const stepperClasses = cn(
-  'flex h-full aspect-square cursor-pointer shrink-0 items-center justify-center border border-input bg-background text-foreground transition-colors select-none',
+  'flex h-full aspect-square cursor-pointer shrink-0 items-center justify-center text-foreground transition-colors select-none',
   'hover:bg-accent hover:text-accent-foreground',
   'active:bg-secondary',
   'data-disabled:pointer-events-none data-disabled:opacity-50 data-readonly:bg-muted',
@@ -119,8 +122,11 @@ function NumberFieldDecrement({ className, children, size, ...props }: NumberFie
       data-size={resolvedSize}
       className={cn(
         stepperClasses,
+        context.grouped
+          ? 'border-0 border-e border-input bg-transparent focus-visible:ring-0'
+          : 'border border-input bg-background',
         CONTROL_CHILD_SVG_CLASSES[resolvedSize],
-        'border-e-0 first:rounded-s-(--radius) focus-visible:z-10 focus-visible:border-e',
+        'first:rounded-s-(--radius) focus-visible:z-10 focus-visible:border-e',
         className
       )}
       {...props}
@@ -144,8 +150,11 @@ function NumberFieldIncrement({ className, children, size, ...props }: NumberFie
       data-size={resolvedSize}
       className={cn(
         stepperClasses,
+        context.grouped
+          ? 'border-0 border-s border-input bg-transparent focus-visible:ring-0'
+          : 'border border-input bg-background',
         CONTROL_CHILD_SVG_CLASSES[resolvedSize],
-        'border-s-0 last:rounded-e-(--radius) focus-visible:z-10 focus-visible:border-s',
+        'last:rounded-e-(--radius) focus-visible:z-10 focus-visible:border-s',
         className
       )}
       {...props}

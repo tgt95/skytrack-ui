@@ -76,7 +76,7 @@ function DesignerGuidance({ blocks, practices = [] }: { blocks: MarkdownBlock[];
                           Missing compiled JSX example for this comparison.
                         </p>
                       )}
-                      <p className='text-base leading-relaxed text-foreground'>{renderInlineMarkdown(row[0] ?? '')}</p>
+                      <p className='text-base leading-6 text-foreground'>{renderInlineMarkdown(row[0] ?? '')}</p>
                     </section>
                     <section className='flex min-w-0 flex-col space-y-3 rounded-(--radius) border border-destructive/30 bg-destructive/5 p-4'>
                       <h3 className='flex flex-row items-center gap-1.5 text-sm font-semibold text-destructive'>
@@ -97,10 +97,10 @@ function DesignerGuidance({ blocks, practices = [] }: { blocks: MarkdownBlock[];
                           Missing compiled JSX example for this comparison.
                         </p>
                       )}
-                      <p className='text-base leading-relaxed text-foreground'>{renderInlineMarkdown(row[1] ?? '')}</p>
+                      <p className='text-base leading-6 text-foreground'>{renderInlineMarkdown(row[1] ?? '')}</p>
                     </section>
                     {whyColumn >= 0 && row[whyColumn] && (
-                      <p className='text-base leading-relaxed text-muted-foreground md:col-span-2'>
+                      <p className='text-base leading-6 text-foreground md:col-span-2'>
                         <span className='font-medium text-foreground'>Why: </span>
                         {renderInlineMarkdown(row[whyColumn])}
                       </p>
@@ -128,7 +128,7 @@ function DesignerTypeGallery({ demoId, demo }: { demoId: string; demo?: DemoMeta
         <section key={pattern.title} className='min-w-0 space-y-4'>
           <div className='space-y-0'>
             <h4 className='h5'>{pattern.title}</h4>
-            <p className='text-base leading-relaxed text-muted-foreground'>{pattern.description}</p>
+            <p className='text-base leading-6 text-muted-foreground'>{pattern.description}</p>
           </div>
           <div
             className='grid items-stretch gap-10'
@@ -155,7 +155,7 @@ function DesignerTypeGallery({ demoId, demo }: { demoId: string; demo?: DemoMeta
                     <h5 className='text-xs sub-heading'>{example.label}</h5>
                     <Badge size='sm' count='Try it' />
                   </div>
-                  <div className='flex min-h-80 min-w-0 max-w-full gap-3 flex-1 flex-wrap items-center justify-center overflow-x-auto rounded-(--radius) border border-border bg-sidebar p-4 [&>[data-slot=field].w-full]:items-start [&>[data-slot=field].w-full]:justify-center'>
+                  <div className='flex min-h-80 min-w-0 max-w-full gap-3 flex-1 flex-wrap items-center justify-center overflow-x-auto rounded-(--radius) border border-border bg-sidebar p-4'>
                     {previewContent ? (
                       <DesignerPreviewBoundary key={exampleKey}>{previewContent}</DesignerPreviewBoundary>
                     ) : (

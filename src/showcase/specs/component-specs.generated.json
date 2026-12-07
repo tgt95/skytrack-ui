@@ -1,0 +1,5098 @@
+{
+  "$schemaVersion": 1,
+  "generator": "scripts/generate-sheet-specs.mjs",
+  "source": "src/components/ui",
+  "axesFrom": "every exported part: cva() variants + defaultVariants, union-literal display props",
+  "api": {
+    "optIn": [
+      "alert",
+      "avatar",
+      "badge",
+      "button",
+      "card",
+      "checkbox",
+      "color-picker",
+      "data-table",
+      "date-picker",
+      "dialog",
+      "drawer",
+      "empty",
+      "field",
+      "input",
+      "menu",
+      "number-field",
+      "popover",
+      "radio",
+      "select",
+      "switch",
+      "tabs",
+      "toast",
+      "tooltip"
+    ],
+    "ownPropsOnly": true,
+    "baseUiPassThrough": false,
+    "denyList": ["children", "className", "key", "ref", "render", "slot", "style"],
+    "note": "Base UI ComponentProps are marked per part and are not expanded; do not read a part with passThrough: true as a complete API."
+  },
+  "components": {
+    "accordion": {
+      "file": "src/components/ui/accordion.tsx",
+      "parts": [
+        {
+          "name": "Accordion",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AccordionItem",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AccordionHeader",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AccordionTrigger",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AccordionContent",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AccordionPanel",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "alert": {
+      "file": "src/components/ui/alert.tsx",
+      "parts": [
+        {
+          "name": "Alert",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "info", "success", "warning", "destructive"],
+              "default": "default",
+              "origin": "cva"
+            }
+          ],
+          "props": [
+            {
+              "name": "variant",
+              "type": "'default' | 'info' | 'success' | 'warning' | 'destructive'",
+              "default": "default",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        },
+        {
+          "name": "AlertTitle",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AlertDescription",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AlertAction",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "alert-dialog": {
+      "file": "src/components/ui/alert-dialog.tsx",
+      "parts": [
+        {
+          "name": "AlertDialogTrigger",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AlertDialogPortal",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AlertDialogBackdrop",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AlertDialogOverlay",
+          "description": "Convenience alias matching the shadcn naming.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AlertDialogViewport",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AlertDialogPopup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AlertDialogHeader",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AlertDialogFooter",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AlertDialogTitle",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AlertDialogDescription",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AlertDialogClose",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive", "outline", "secondary", "ghost", "link"],
+              "default": "outline",
+              "origin": "cva"
+            },
+            {
+              "name": "size",
+              "values": ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"],
+              "default": "default",
+              "origin": "cva"
+            }
+          ],
+          "props": []
+        }
+      ]
+    },
+    "attachment": {
+      "file": "src/components/ui/attachment.tsx",
+      "parts": [
+        {
+          "name": "Attachment",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["default", "sm", "xs"],
+              "default": "default",
+              "origin": "cva"
+            },
+            {
+              "name": "orientation",
+              "values": ["horizontal", "vertical"],
+              "default": "horizontal",
+              "origin": "cva"
+            },
+            {
+              "name": "state",
+              "values": ["idle", "uploading", "processing", "error", "done"],
+              "default": "done",
+              "origin": "cva"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "AttachmentMedia",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["icon", "image"],
+              "default": "icon",
+              "origin": "props"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "AttachmentContent",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AttachmentTitle",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AttachmentDescription",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AttachmentActions",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AttachmentAction",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive", "outline", "secondary", "ghost", "link"],
+              "default": "ghost",
+              "origin": "cva"
+            },
+            {
+              "name": "size",
+              "values": ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"],
+              "default": "icon-xs",
+              "origin": "cva"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "AttachmentTrigger",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AttachmentGroup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "autocomplete": {
+      "file": "src/components/ui/autocomplete.tsx",
+      "parts": [
+        {
+          "name": "AutocompleteInput",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "context",
+              "values": ["group", "standalone"],
+              "default": "standalone",
+              "origin": "cva"
+            },
+            {
+              "name": "size",
+              "values": ["xs", "sm", "default", "lg"],
+              "default": "default",
+              "origin": "cva"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "AutocompleteInputGroup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["xs", "sm", "default", "lg"],
+              "default": "default",
+              "origin": "cva"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "AutocompleteTrigger",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AutocompleteTriggerButton",
+          "description": "Standalone trigger used by the input-inside-popup pattern.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["xs", "sm", "default", "lg"],
+              "default": "default",
+              "origin": "props"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "AutocompleteIcon",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AutocompleteClear",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AutocompleteValue",
+          "description": "Renders the current input value. Renders no element of its own.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AutocompletePortal",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AutocompleteBackdrop",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AutocompletePositioner",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AutocompletePopup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AutocompleteArrow",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AutocompleteStatus",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AutocompleteEmpty",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AutocompleteList",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AutocompleteRow",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AutocompleteItem",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AutocompleteGroup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AutocompleteGroupLabel",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AutocompleteSeparator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AutocompleteCollection",
+          "description": "Renders the filtered items of the enclosing group/list. Renders no element of its own.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "avatar": {
+      "file": "src/components/ui/avatar.tsx",
+      "parts": [
+        {
+          "name": "Avatar",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["xs", "sm", "default", "lg"],
+              "default": "default",
+              "origin": "props"
+            }
+          ],
+          "props": [
+            {
+              "name": "size",
+              "type": "ControlSize",
+              "default": "default",
+              "required": false,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "AvatarImage",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "AvatarFallback",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "badge": {
+      "file": "src/components/ui/badge.tsx",
+      "parts": [
+        {
+          "name": "Badge",
+          "description": "Count / dot / status badge. Two modes: anchor (`<Badge count={n}><Icon/></Badge>`) vs label pill (`<Badge count='text' />`). `className` targets the PILL (the count or dot), never the anchor wrapper — size the anchor through `children`. With no `children` the pill renders standalone (inline, not absolutely positioned); with `children` it is anchored to the child's top-end corner. Any other span props (`id`, `aria-label`, handlers, ...) land on the pill.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "status",
+              "values": ["default", "success", "warning", "error", "processing", "secondary", "outline"],
+              "default": "default",
+              "origin": "cva"
+            },
+            {
+              "name": "size",
+              "values": ["default", "sm"],
+              "default": "default",
+              "origin": "cva"
+            },
+            {
+              "name": "variant",
+              "values": ["default", "outline"],
+              "default": null,
+              "origin": "props"
+            }
+          ],
+          "props": [
+            {
+              "name": "variant",
+              "type": "'default' | 'outline'",
+              "default": null,
+              "required": false,
+              "description": "Visual variant alias for standalone badges."
+            },
+            {
+              "name": "count",
+              "type": "React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": "Count rendered inside the pill. Omit it when using `dot`."
+            },
+            {
+              "name": "maxCount",
+              "type": "number",
+              "default": "99",
+              "required": false,
+              "description": "A numeric count above this renders as `{maxCount}+`. Default 99."
+            },
+            {
+              "name": "showZero",
+              "type": "boolean",
+              "default": "false",
+              "required": false,
+              "description": "Render a count of 0 instead of hiding the badge. Default false."
+            },
+            {
+              "name": "dot",
+              "type": "boolean",
+              "default": "false",
+              "required": false,
+              "description": "Render a 6px status dot instead of the count. Ignores `count` and `size`."
+            },
+            {
+              "name": "animationPing",
+              "type": "boolean",
+              "default": "false",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "status",
+              "type": "'default' | 'success' | 'warning' | 'error' | 'processing' | 'secondary' | 'outline'",
+              "default": "default",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            },
+            {
+              "name": "size",
+              "type": "'default' | 'sm'",
+              "default": "default",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        }
+      ]
+    },
+    "breadcrumb": {
+      "file": "src/components/ui/breadcrumb.tsx",
+      "parts": [
+        {
+          "name": "Breadcrumb",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "BreadcrumbList",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "BreadcrumbItem",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "BreadcrumbPage",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "BreadcrumbSeparator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "BreadcrumbEllipsis",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "button": {
+      "file": "src/components/ui/button.tsx",
+      "parts": [
+        {
+          "name": "Button",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive", "outline", "secondary", "ghost", "link"],
+              "default": "default",
+              "origin": "cva"
+            },
+            {
+              "name": "size",
+              "values": ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"],
+              "default": "default",
+              "origin": "cva"
+            }
+          ],
+          "props": [
+            {
+              "name": "variant",
+              "type": "'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'",
+              "default": "default",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            },
+            {
+              "name": "size",
+              "type": "'default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg'",
+              "default": "default",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        }
+      ]
+    },
+    "calendar": {
+      "file": "src/components/ui/calendar.tsx",
+      "parts": []
+    },
+    "card": {
+      "file": "src/components/ui/card.tsx",
+      "parts": [
+        {
+          "name": "Card",
+          "description": "Content surface with a fixed-height heading row and size-based padding.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["sm", "md", "lg"],
+              "default": "md",
+              "origin": "cva"
+            }
+          ],
+          "props": [
+            {
+              "name": "as",
+              "type": "CardElement",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "size",
+              "type": "'sm' | 'md' | 'lg'",
+              "default": "md",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        },
+        {
+          "name": "CardHeader",
+          "description": "Header stacks a fixed-height title/toolbar row above the description.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "CardHeading",
+          "description": "Fixed-height row for the title and optional toolbar.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "CardTitle",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": [
+            {
+              "name": "as",
+              "type": "'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'",
+              "default": null,
+              "required": false,
+              "description": "Choose the heading level that matches the page outline."
+            }
+          ]
+        },
+        {
+          "name": "CardDescription",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "CardToolbar",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "CardContent",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "CardFooter",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "chart": {
+      "file": "src/components/ui/chart.tsx",
+      "parts": [
+        {
+          "name": "ChartContainer",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "checkbox": {
+      "file": "src/components/ui/checkbox.tsx",
+      "parts": [
+        {
+          "name": "CheckboxRoot",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "CheckboxIndicator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "checkbox-group": {
+      "file": "src/components/ui/checkbox-group.tsx",
+      "parts": [
+        {
+          "name": "CheckboxGroup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "choice-button": {
+      "file": "src/components/ui/choice-button.tsx",
+      "parts": [
+        {
+          "name": "ChoiceGroup",
+          "description": "Single-choice group for `ChoiceButton` options. Owns the one selected value (`value` / `onValueChange`, or `defaultValue`) and the keyboard radio navigation from `skytrack-ui/radio`. Give it an accessible name through `aria-label` or a visible label referenced by `aria-labelledby`.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ChoiceButton",
+          "description": "One chip-like choice inside a `ChoiceGroup`. Radio semantics stay owned by Base UI Radio semantics with shared control sizes and configurable checked appearance. Render one instance per option inside `ChoiceGroup` and pass its `value`.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["xs", "sm", "default", "lg"],
+              "default": "default",
+              "origin": "props"
+            },
+            {
+              "name": "selectedVariant",
+              "values": ["default", "subtle"],
+              "default": "default",
+              "origin": "props"
+            }
+          ],
+          "props": []
+        }
+      ]
+    },
+    "code-block": {
+      "file": "src/components/ui/code-block.tsx",
+      "parts": [
+        {
+          "name": "CodeBlock",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive"],
+              "default": "default",
+              "origin": "cva"
+            },
+            {
+              "name": "size",
+              "values": ["default", "sm", "xs"],
+              "default": "default",
+              "origin": "props"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "CodeBlockHeader",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "CodeBlockTitle",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "CodeBlockActions",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "CodeBlockCopyButton",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive", "outline", "secondary", "ghost", "link"],
+              "default": "ghost",
+              "origin": "cva"
+            },
+            {
+              "name": "size",
+              "values": ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"],
+              "default": "icon-sm",
+              "origin": "cva"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "CodeBlockContent",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "CodeBlockLine",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "added", "removed", "highlighted"],
+              "default": "default",
+              "origin": "props"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "CodeBlockLineNumbersToggle",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive", "outline", "secondary", "ghost", "link"],
+              "default": "ghost",
+              "origin": "cva"
+            },
+            {
+              "name": "size",
+              "values": ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"],
+              "default": "icon-sm",
+              "origin": "cva"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "CodeBlockFooter",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "code-block-tree": {
+      "file": "src/components/ui/code-block-tree.tsx",
+      "parts": [
+        {
+          "name": "CodeBlockTree",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "collapsible": {
+      "file": "src/components/ui/collapsible.tsx",
+      "parts": [
+        {
+          "name": "Collapsible",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "CollapsibleTrigger",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "CollapsiblePanel",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "color-picker": {
+      "file": "src/components/ui/color-picker.tsx",
+      "parts": [
+        {
+          "name": "ColorPicker",
+          "description": "Root of the Color Picker family. It owns the value, editability and popup state; the parts below compose the trigger, panel, presets and custom controls.",
+          "passThrough": false,
+          "inherited": null,
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["sm", "default"],
+              "default": "default",
+              "origin": "props"
+            }
+          ],
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "defaultValue",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "onValueChange",
+              "type": "(value: string) => void",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "presentation",
+              "type": "ColorPickerPresentation",
+              "default": "popover",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "selection",
+              "type": "ColorPickerSelection",
+              "default": "both",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "size",
+              "type": "ColorPickerSize",
+              "default": "default",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "alpha",
+              "type": "boolean",
+              "default": "false",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "presets",
+              "type": "ColorPreset[]",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "readOnly",
+              "type": "boolean",
+              "default": "false",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "invalid",
+              "type": "boolean",
+              "default": "false",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "default": "false",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "onOpenChange",
+              "type": "(open: boolean) => void",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": "Adds a hidden input for form submission."
+            }
+          ]
+        },
+        {
+          "name": "ColorPickerTrigger",
+          "description": null,
+          "passThrough": false,
+          "inherited": null,
+          "axisCandidates": [],
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "default": "Choose color",
+              "required": false,
+              "description": "Used with the current value when no `aria-label` or `aria-labelledby` is supplied."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "aria-label",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "aria-labelledby",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "ColorPickerPopup",
+          "description": null,
+          "passThrough": false,
+          "inherited": null,
+          "axisCandidates": [],
+          "props": [
+            {
+              "name": "positionerProps",
+              "type": "React.ComponentProps<typeof PopoverPositioner>",
+              "default": null,
+              "required": false,
+              "description": "Positioning overrides such as side, align or offset."
+            }
+          ]
+        },
+        {
+          "name": "ColorPickerPresets",
+          "description": null,
+          "passThrough": false,
+          "inherited": null,
+          "axisCandidates": [],
+          "props": [
+            {
+              "name": "presets",
+              "type": "ColorPreset[]",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "default": "Color presets",
+              "required": false,
+              "description": "Accessible name for the swatch group."
+            }
+          ]
+        }
+      ]
+    },
+    "combobox": {
+      "file": "src/components/ui/combobox.tsx",
+      "parts": [
+        {
+          "name": "ComboboxLabel",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxInputGroup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["xs", "sm", "default", "lg"],
+              "default": "default",
+              "origin": "cva"
+            },
+            {
+              "name": "shape",
+              "values": ["input", "chips"],
+              "default": "input",
+              "origin": "cva"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "ComboboxInput",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxTrigger",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxTriggerButton",
+          "description": "Standalone trigger used by the input-inside-popup pattern.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["xs", "sm", "default", "lg"],
+              "default": "default",
+              "origin": "props"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "ComboboxIcon",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxClear",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxValue",
+          "description": "Renders the selected label (or a render function). Renders no element of its own.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxChips",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxChip",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxChipRemove",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxPortal",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxBackdrop",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxPositioner",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxPopup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxArrow",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxStatus",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxEmpty",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxList",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxRow",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxItem",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxItemIndicator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxGroup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxGroupLabel",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxSeparator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ComboboxCollection",
+          "description": "Renders the filtered items of the enclosing group/list. Renders no element of its own.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "command": {
+      "file": "src/components/ui/command.tsx",
+      "parts": [
+        {
+          "name": "Command",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "CommandDialog",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "CommandInput",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "CommandList",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "CommandEmpty",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "CommandGroup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "CommandItem",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "CommandSeparator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "CommandShortcut",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "context-menu": {
+      "file": "src/components/ui/context-menu.tsx",
+      "parts": [
+        {
+          "name": "ContextMenu",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ContextMenuTrigger",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ContextMenuPortal",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ContextMenuBackdrop",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ContextMenuPositioner",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ContextMenuPopup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ContextMenuArrow",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ContextMenuGroup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ContextMenuGroupLabel",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ContextMenuSeparator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ContextMenuItem",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive"],
+              "default": "default",
+              "origin": "cva"
+            },
+            {
+              "name": "inset",
+              "values": ["true", "false"],
+              "default": "false",
+              "origin": "cva"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "ContextMenuLinkItem",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive"],
+              "default": "default",
+              "origin": "cva"
+            },
+            {
+              "name": "inset",
+              "values": ["true", "false"],
+              "default": "false",
+              "origin": "cva"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "ContextMenuSubmenuRoot",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ContextMenuSubmenuTrigger",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive"],
+              "default": "default",
+              "origin": "cva"
+            },
+            {
+              "name": "inset",
+              "values": ["true", "false"],
+              "default": "false",
+              "origin": "cva"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "ContextMenuRadioGroup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ContextMenuRadioItem",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive"],
+              "default": "default",
+              "origin": "cva"
+            },
+            {
+              "name": "inset",
+              "values": ["true", "false"],
+              "default": "false",
+              "origin": "cva"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "ContextMenuRadioItemIndicator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ContextMenuCheckboxItem",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive"],
+              "default": "default",
+              "origin": "cva"
+            },
+            {
+              "name": "inset",
+              "values": ["true", "false"],
+              "default": "false",
+              "origin": "cva"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "ContextMenuCheckboxItemIndicator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ContextMenuShortcut",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "data-table": {
+      "file": "src/components/ui/data-table.tsx",
+      "parts": [
+        {
+          "name": "DataTable",
+          "description": null,
+          "passThrough": false,
+          "inherited": null,
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["xs", "sm", "md", "lg", "xl"],
+              "default": "md",
+              "origin": "props"
+            }
+          ],
+          "props": [
+            {
+              "name": "columns",
+              "type": "DataTableColumnDef<TData>[]",
+              "default": null,
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "data",
+              "type": "TData[]",
+              "default": null,
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "enableRowSelection",
+              "type": "boolean",
+              "default": "false",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "selectionMode",
+              "type": "DataTableSelectionMode",
+              "default": "multiple",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "getRowId",
+              "type": "(originalRow: TData, index: number) => string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "pageSize",
+              "type": "number",
+              "default": "10",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "size",
+              "type": "DataTableSize",
+              "default": "md",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "striped",
+              "type": "boolean",
+              "default": "false",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "default": "false",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "searchPlaceholder",
+              "type": "string",
+              "default": "Search records",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "renderSearch",
+              "type": "(props: DataTableRenderProps<TData>) => React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "renderColumnVisibility",
+              "type": "(props: DataTableRenderProps<TData>) => React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "renderPagination",
+              "type": "(props: DataTableRenderProps<TData>) => React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "renderExpandedRow",
+              "type": "(props: DataTableExpandedRowProps<TData>) => React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "getRowCanExpand",
+              "type": "(originalRow: TData) => boolean",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "tableContainerClassName",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "emptyMessage",
+              "type": "React.ReactNode",
+              "default": "No results found.",
+              "required": false,
+              "description": "Content of the no-data / no-match state, rendered inside a compact Empty in the spanning cell."
+            },
+            {
+              "name": "showRowCount",
+              "type": "boolean",
+              "default": "true",
+              "required": false,
+              "description": "Render the current row range beneath the table. Defaults to true."
+            }
+          ]
+        }
+      ]
+    },
+    "date-picker": {
+      "file": "src/components/ui/date-picker.tsx",
+      "parts": [
+        {
+          "name": "DatePicker",
+          "description": null,
+          "passThrough": false,
+          "inherited": null,
+          "axisCandidates": [],
+          "props": [
+            {
+              "name": "id",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "aria-label",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "aria-labelledby",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "value",
+              "type": "Date",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "defaultValue",
+              "type": "Date",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "onValueChange",
+              "type": "(value: Date | undefined) => void",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "buttonClassName",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "calendarClassName",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "calendarButtonLabel",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": "Accessible name for the calendar button that opens the popover."
+            },
+            {
+              "name": "calendarProps",
+              "type": "PickerCalendarProps<'single'>",
+              "default": null,
+              "required": false,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "DateRangePicker",
+          "description": null,
+          "passThrough": false,
+          "inherited": null,
+          "axisCandidates": [],
+          "props": [
+            {
+              "name": "id",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "aria-label",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "aria-labelledby",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "value",
+              "type": "DateRange",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "defaultValue",
+              "type": "DateRange",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "onValueChange",
+              "type": "(value: DateRange | undefined) => void",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "buttonClassName",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "calendarClassName",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "calendarButtonLabel",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": "Accessible name for the calendar button that opens the popover."
+            },
+            {
+              "name": "calendarProps",
+              "type": "PickerCalendarProps<'range'>",
+              "default": null,
+              "required": false,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "DateWeekPicker",
+          "description": null,
+          "passThrough": false,
+          "inherited": null,
+          "axisCandidates": [],
+          "props": [
+            {
+              "name": "id",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "aria-label",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "aria-labelledby",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "value",
+              "type": "Date",
+              "default": null,
+              "required": false,
+              "description": "Any date inside the selected week; the value is normalized to that week's Monday."
+            },
+            {
+              "name": "defaultValue",
+              "type": "Date",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "onValueChange",
+              "type": "(value: Date | undefined) => void",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "buttonClassName",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "calendarClassName",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "calendarButtonLabel",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": "Accessible name for the calendar button that opens the popover."
+            },
+            {
+              "name": "calendarProps",
+              "type": "PickerCalendarProps<'range'>",
+              "default": null,
+              "required": false,
+              "description": null
+            }
+          ]
+        }
+      ]
+    },
+    "dialog": {
+      "file": "src/components/ui/dialog.tsx",
+      "parts": [
+        {
+          "name": "DialogTrigger",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "DialogPortal",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "DialogBackdrop",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "DialogOverlay",
+          "description": "Convenience alias matching the shadcn naming.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "DialogViewport",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "DialogPopup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "DialogHeader",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "DialogFooter",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "DialogTitle",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "DialogDescription",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "DialogClose",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive", "outline", "secondary", "ghost", "link"],
+              "default": "outline",
+              "origin": "cva"
+            },
+            {
+              "name": "size",
+              "values": ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"],
+              "default": "default",
+              "origin": "cva"
+            }
+          ],
+          "props": [
+            {
+              "name": "variant",
+              "type": "'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'",
+              "default": "outline",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            },
+            {
+              "name": "size",
+              "type": "'default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg'",
+              "default": "default",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        }
+      ]
+    },
+    "drawer": {
+      "file": "src/components/ui/drawer.tsx",
+      "parts": [
+        {
+          "name": "DrawerTrigger",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "DrawerSwipeArea",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "DrawerPortal",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "DrawerBackdrop",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "DrawerViewport",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "side",
+              "values": ["bottom", "top", "left", "right"],
+              "default": "bottom",
+              "origin": "cva"
+            }
+          ],
+          "props": [
+            {
+              "name": "side",
+              "type": "'bottom' | 'top' | 'left' | 'right'",
+              "default": "bottom",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        },
+        {
+          "name": "DrawerPopup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "side",
+              "values": ["bottom", "top", "left", "right"],
+              "default": "bottom",
+              "origin": "cva"
+            }
+          ],
+          "props": [
+            {
+              "name": "side",
+              "type": "'bottom' | 'top' | 'left' | 'right'",
+              "default": "bottom",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        },
+        {
+          "name": "DrawerContent",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "DrawerTitle",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "DrawerDescription",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "DrawerClose",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive", "outline", "secondary", "ghost", "link"],
+              "default": "outline",
+              "origin": "cva"
+            },
+            {
+              "name": "size",
+              "values": ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"],
+              "default": "default",
+              "origin": "cva"
+            }
+          ],
+          "props": [
+            {
+              "name": "variant",
+              "type": "'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'",
+              "default": "outline",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            },
+            {
+              "name": "size",
+              "type": "'default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg'",
+              "default": "default",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        },
+        {
+          "name": "DrawerIndentBackground",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "DrawerIndent",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "dropzone": {
+      "file": "src/components/ui/dropzone.tsx",
+      "parts": [
+        {
+          "name": "Dropzone",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "empty": {
+      "file": "src/components/ui/empty.tsx",
+      "parts": [
+        {
+          "name": "Empty",
+          "description": "Placeholder for a region with no records, results, or content.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["sm", "default", "lg"],
+              "default": "default",
+              "origin": "cva"
+            },
+            {
+              "name": "variant",
+              "values": ["default", "simple"],
+              "default": "default",
+              "origin": "props"
+            }
+          ],
+          "props": [
+            {
+              "name": "variant",
+              "type": "EmptyVariant",
+              "default": "default",
+              "required": false,
+              "description": "`simple` drops the media tile and shows a larger bare mark for compact regions."
+            },
+            {
+              "name": "size",
+              "type": "'sm' | 'default' | 'lg'",
+              "default": "default",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        },
+        {
+          "name": "EmptyMedia",
+          "description": "Visual slot. With no children it renders a decorative default mark.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": [
+            {
+              "name": "icon",
+              "type": "React.ComponentType<{ className?: string }> | React.ReactElement",
+              "default": null,
+              "required": false,
+              "description": "Icon rendered as the decorative default mark when no children are provided. Accepts a component or an element. Defaults to `FolderDashedIcon`."
+            }
+          ]
+        },
+        {
+          "name": "EmptyTitle",
+          "description": "Short headline naming what is missing. Rendered as a styled `div`, not a heading element.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "EmptyDescription",
+          "description": "Supporting text that explains why the region is empty and what to do next.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "EmptyContent",
+          "description": "Action row below the copy, usually SkyTrack Buttons or links.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "field": {
+      "file": "src/components/ui/field.tsx",
+      "parts": [
+        {
+          "name": "FieldRoot",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "orientation",
+              "values": ["vertical", "horizontal"],
+              "default": "vertical",
+              "origin": "props"
+            }
+          ],
+          "props": [
+            {
+              "name": "orientation",
+              "type": "FieldOrientation",
+              "default": "vertical",
+              "required": false,
+              "description": "`vertical` stacks the label above the control; `horizontal` places them side by side."
+            }
+          ]
+        },
+        {
+          "name": "FieldLabel",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "FieldControl",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["xs", "sm", "default", "lg"],
+              "default": "default",
+              "origin": "props"
+            }
+          ],
+          "props": [
+            {
+              "name": "size",
+              "type": "ControlSize",
+              "default": "default",
+              "required": false,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "FieldDescription",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "FieldError",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "FieldValidity",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "FieldItem",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "FieldGroup",
+          "description": "Convenience layout part: tight vertical stack for related fields.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "FieldRow",
+          "description": "Convenience layout part: horizontal row for a control and its message.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "fieldset": {
+      "file": "src/components/ui/fieldset.tsx",
+      "parts": [
+        {
+          "name": "FieldsetRoot",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "FieldsetLegend",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "filter-button": {
+      "file": "src/components/ui/filter-button.tsx",
+      "parts": [
+        {
+          "name": "FilterButton",
+          "description": "Opens a multi-select filter popup from a styled Button trigger. The trigger renders the caller's `children` through the Popover trigger render slot, so popup state stays owned by `skytrack-ui/popover` and no button is nested inside another. When values are selected, a SplitButton-style X segment clears this filter's values.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive", "outline", "secondary", "ghost", "link"],
+              "default": "outline",
+              "origin": "cva"
+            },
+            {
+              "name": "size",
+              "values": ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"],
+              "default": "default",
+              "origin": "cva"
+            }
+          ],
+          "props": []
+        }
+      ]
+    },
+    "form": {
+      "file": "src/components/ui/form.tsx",
+      "parts": [
+        {
+          "name": "Form",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "inline-edit": {
+      "file": "src/components/ui/inline-edit.tsx",
+      "parts": [
+        {
+          "name": "InlineEdit",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "input": {
+      "file": "src/components/ui/input.tsx",
+      "parts": [
+        {
+          "name": "InputAdornment",
+          "description": "Sits in flow beside the input, the way MUI's `InputAdornment` does: the input is `flex-1 min-w-0` so it shrinks and scrolls its text, and the adornment is `shrink-0`. Nothing is absolutely positioned and no fixed padding is reserved, so a wide adornment (a currency suffix, a long unit) never overlaps the value.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "position",
+              "values": ["start", "end"],
+              "default": null,
+              "origin": "props"
+            }
+          ],
+          "props": [
+            {
+              "name": "position",
+              "type": "'start' | 'end'",
+              "default": null,
+              "required": true,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "Input",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["xs", "sm", "default", "lg"],
+              "default": "default",
+              "origin": "props"
+            }
+          ],
+          "props": [
+            {
+              "name": "size",
+              "type": "ControlSize",
+              "default": "default",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "startAdornment",
+              "type": "React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "endAdornment",
+              "type": "React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": null
+            }
+          ]
+        }
+      ]
+    },
+    "menu": {
+      "file": "src/components/ui/menu.tsx",
+      "parts": [
+        {
+          "name": "MenuPortal",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "MenuBackdrop",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "MenuPositioner",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "MenuPopup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "MenuArrow",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "MenuViewport",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "MenuGroup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "MenuGroupLabel",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "MenuSeparator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "MenuItem",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive"],
+              "default": "default",
+              "origin": "cva"
+            },
+            {
+              "name": "inset",
+              "values": ["true", "false"],
+              "default": "false",
+              "origin": "cva"
+            }
+          ],
+          "props": [
+            {
+              "name": "variant",
+              "type": "'default' | 'destructive'",
+              "default": "default",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            },
+            {
+              "name": "inset",
+              "type": "boolean",
+              "default": "false",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        },
+        {
+          "name": "MenuLinkItem",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive"],
+              "default": "default",
+              "origin": "cva"
+            },
+            {
+              "name": "inset",
+              "values": ["true", "false"],
+              "default": "false",
+              "origin": "cva"
+            }
+          ],
+          "props": [
+            {
+              "name": "variant",
+              "type": "'default' | 'destructive'",
+              "default": "default",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            },
+            {
+              "name": "inset",
+              "type": "boolean",
+              "default": "false",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        },
+        {
+          "name": "MenuSubmenuRoot",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "MenuSubmenuTrigger",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive"],
+              "default": "default",
+              "origin": "cva"
+            },
+            {
+              "name": "inset",
+              "values": ["true", "false"],
+              "default": "false",
+              "origin": "cva"
+            }
+          ],
+          "props": [
+            {
+              "name": "variant",
+              "type": "'default' | 'destructive'",
+              "default": "default",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            },
+            {
+              "name": "inset",
+              "type": "boolean",
+              "default": "false",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        },
+        {
+          "name": "MenuRadioGroup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "MenuRadioItem",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive"],
+              "default": "default",
+              "origin": "cva"
+            },
+            {
+              "name": "inset",
+              "values": ["true", "false"],
+              "default": "false",
+              "origin": "cva"
+            }
+          ],
+          "props": [
+            {
+              "name": "variant",
+              "type": "'default' | 'destructive'",
+              "default": "default",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            },
+            {
+              "name": "inset",
+              "type": "boolean",
+              "default": "false",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        },
+        {
+          "name": "MenuRadioItemIndicator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "MenuCheckboxItem",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive"],
+              "default": "default",
+              "origin": "cva"
+            },
+            {
+              "name": "inset",
+              "values": ["true", "false"],
+              "default": "false",
+              "origin": "cva"
+            }
+          ],
+          "props": [
+            {
+              "name": "variant",
+              "type": "'default' | 'destructive'",
+              "default": "default",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            },
+            {
+              "name": "inset",
+              "type": "boolean",
+              "default": "false",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        },
+        {
+          "name": "MenuCheckboxItemIndicator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "MenuShortcut",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "menubar": {
+      "file": "src/components/ui/menubar.tsx",
+      "parts": [
+        {
+          "name": "Menubar",
+          "description": "Container for a row of `Menu.Root` instances. Menus themselves come from `@/components/ui/menu`; this only styles the bar that holds the triggers.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "meter": {
+      "file": "src/components/ui/meter.tsx",
+      "parts": [
+        {
+          "name": "Meter",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "MeterLabel",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "MeterValue",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "MeterTrack",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "MeterIndicator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "navigation-menu": {
+      "file": "src/components/ui/navigation-menu.tsx",
+      "parts": [
+        {
+          "name": "NavigationMenu",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "NavigationMenuList",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "NavigationMenuItem",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "NavigationMenuTrigger",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "NavigationMenuIcon",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "NavigationMenuContent",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "NavigationMenuPortal",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "NavigationMenuBackdrop",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "NavigationMenuPositioner",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "NavigationMenuPopup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "NavigationMenuViewport",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "NavigationMenuArrow",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "NavigationMenuLink",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "number-field": {
+      "file": "src/components/ui/number-field.tsx",
+      "parts": [
+        {
+          "name": "NumberField",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["xs", "sm", "default", "lg"],
+              "default": null,
+              "origin": "props"
+            }
+          ],
+          "props": [
+            {
+              "name": "size",
+              "type": "ControlSize",
+              "default": null,
+              "required": false,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "NumberFieldGroup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["xs", "sm", "default", "lg"],
+              "default": null,
+              "origin": "props"
+            }
+          ],
+          "props": [
+            {
+              "name": "size",
+              "type": "ControlSize",
+              "default": null,
+              "required": false,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "NumberFieldInput",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["xs", "sm", "default", "lg"],
+              "default": null,
+              "origin": "props"
+            }
+          ],
+          "props": [
+            {
+              "name": "size",
+              "type": "ControlSize",
+              "default": null,
+              "required": false,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "NumberFieldDecrement",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["xs", "sm", "default", "lg"],
+              "default": null,
+              "origin": "props"
+            }
+          ],
+          "props": [
+            {
+              "name": "size",
+              "type": "ControlSize",
+              "default": null,
+              "required": false,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "NumberFieldIncrement",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["xs", "sm", "default", "lg"],
+              "default": null,
+              "origin": "props"
+            }
+          ],
+          "props": [
+            {
+              "name": "size",
+              "type": "ControlSize",
+              "default": null,
+              "required": false,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "NumberFieldScrubArea",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "NumberFieldScrubAreaCursor",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "otp-field": {
+      "file": "src/components/ui/otp-field.tsx",
+      "parts": [
+        {
+          "name": "OTPField",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "OTPFieldInput",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "OTPFieldSeparator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "page-header": {
+      "file": "src/components/ui/page-header.tsx",
+      "parts": [
+        {
+          "name": "PageHeader",
+          "description": "Page heading composition. Breadcrumbs and Toolbar are caller-composed; children can hold Tabs.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "pagination": {
+      "file": "src/components/ui/pagination.tsx",
+      "parts": [
+        {
+          "name": "Pagination",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "PaginationContent",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "PaginationItem",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "PaginationLink",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["default", "sm", "lg", "icon"],
+              "default": "icon",
+              "origin": "props"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "PaginationPrevious",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["default", "sm", "lg", "icon"],
+              "default": null,
+              "origin": "props"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "PaginationNext",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["default", "sm", "lg", "icon"],
+              "default": null,
+              "origin": "props"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "PaginationEllipsis",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "popover": {
+      "file": "src/components/ui/popover.tsx",
+      "parts": [
+        {
+          "name": "PopoverTrigger",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "PopoverPortal",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "PopoverBackdrop",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "PopoverPositioner",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "PopoverPopup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "PopoverArrow",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "PopoverTitle",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "PopoverDescription",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "PopoverClose",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "PopoverViewport",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "preview-card": {
+      "file": "src/components/ui/preview-card.tsx",
+      "parts": [
+        {
+          "name": "PreviewCardTrigger",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "PreviewCardPortal",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "PreviewCardBackdrop",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "PreviewCardPositioner",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "PreviewCardPopup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "PreviewCardArrow",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "PreviewCardViewport",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "progress": {
+      "file": "src/components/ui/progress.tsx",
+      "parts": [
+        {
+          "name": "Progress",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ProgressLabel",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ProgressValue",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ProgressTrack",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ProgressIndicator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "progress-indicator": {
+      "file": "src/components/ui/progress-indicator.tsx",
+      "parts": [
+        {
+          "name": "ProgressStepIndicator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "orientation",
+              "values": ["horizontal", "vertical"],
+              "default": "horizontal",
+              "origin": "props"
+            }
+          ],
+          "props": []
+        }
+      ]
+    },
+    "radio": {
+      "file": "src/components/ui/radio.tsx",
+      "parts": [
+        {
+          "name": "RadioRoot",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "RadioIndicator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "RadioGroup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "resizable": {
+      "file": "src/components/ui/resizable.tsx",
+      "parts": [
+        {
+          "name": "ResizablePanelGroup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ResizablePanel",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ResizableHandle",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "scroll-area": {
+      "file": "src/components/ui/scroll-area.tsx",
+      "parts": [
+        {
+          "name": "ScrollArea",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ScrollAreaViewport",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ScrollAreaContent",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ScrollAreaScrollbar",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ScrollAreaThumb",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ScrollAreaCorner",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "search": {
+      "file": "src/components/ui/search.tsx",
+      "parts": [
+        {
+          "name": "Search",
+          "description": null,
+          "passThrough": false,
+          "inherited": null,
+          "axisCandidates": [
+            {
+              "name": "appearance",
+              "values": ["default", "fluid"],
+              "default": "default",
+              "origin": "props"
+            }
+          ],
+          "props": []
+        }
+      ]
+    },
+    "select": {
+      "file": "src/components/ui/select.tsx",
+      "parts": [
+        {
+          "name": "SelectLabel",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SelectTrigger",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["xs", "sm", "default", "lg"],
+              "default": "default",
+              "origin": "cva"
+            }
+          ],
+          "props": [
+            {
+              "name": "size",
+              "type": "'xs' | 'sm' | 'default' | 'lg'",
+              "default": "default",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        },
+        {
+          "name": "SelectValue",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SelectIcon",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SelectPortal",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SelectBackdrop",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SelectPositioner",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": [
+            {
+              "name": "side",
+              "type": "string",
+              "default": "bottom",
+              "required": false,
+              "description": "Own prop destructured with a source default on a Base UI pass-through wrapper."
+            },
+            {
+              "name": "align",
+              "type": "string",
+              "default": "start",
+              "required": false,
+              "description": "Own prop destructured with a source default on a Base UI pass-through wrapper."
+            },
+            {
+              "name": "sideOffset",
+              "type": "number",
+              "default": "4",
+              "required": false,
+              "description": "Own prop destructured with a source default on a Base UI pass-through wrapper."
+            },
+            {
+              "name": "alignItemWithTrigger",
+              "type": "boolean",
+              "default": "false",
+              "required": false,
+              "description": "Own prop destructured with a source default on a Base UI pass-through wrapper."
+            }
+          ]
+        },
+        {
+          "name": "SelectPopup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SelectList",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": [
+            {
+              "name": "emptyMessage",
+              "type": "React.ReactNode",
+              "default": "No options available.",
+              "required": false,
+              "description": "Content shown when there are no option children."
+            }
+          ]
+        },
+        {
+          "name": "SelectItem",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SelectItemText",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SelectItemIndicator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SelectArrow",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SelectScrollUpArrow",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SelectScrollDownArrow",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SelectGroup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SelectGroupLabel",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SelectSeparator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "separator": {
+      "file": "src/components/ui/separator.tsx",
+      "parts": [
+        {
+          "name": "Separator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "sidebar": {
+      "file": "src/components/ui/sidebar.tsx",
+      "parts": [
+        {
+          "name": "SidebarProvider",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "Sidebar",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "side",
+              "values": ["left", "right"],
+              "default": "left",
+              "origin": "props"
+            },
+            {
+              "name": "variant",
+              "values": ["sidebar", "floating", "inset"],
+              "default": "sidebar",
+              "origin": "props"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "SidebarTrigger",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SidebarRail",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SidebarInset",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SidebarHeader",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SidebarFooter",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SidebarContent",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SidebarGroup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SidebarGroupLabel",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SidebarGroupAction",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SidebarGroupContent",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SidebarMenu",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SidebarMenuItem",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SidebarMenuButton",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["default", "sm", "lg"],
+              "default": "default",
+              "origin": "props"
+            },
+            {
+              "name": "variant",
+              "values": ["default", "outline"],
+              "default": "default",
+              "origin": "props"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "SidebarMenuAction",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SidebarMenuBadge",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SidebarMenuSkeleton",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SidebarMenuSub",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SidebarMenuSubItem",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SidebarMenuSubButton",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["sm", "md"],
+              "default": "md",
+              "origin": "props"
+            }
+          ],
+          "props": []
+        }
+      ]
+    },
+    "slider": {
+      "file": "src/components/ui/slider.tsx",
+      "parts": [
+        {
+          "name": "Slider",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SliderLabel",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SliderValue",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SliderControl",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SliderTrack",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SliderIndicator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "SliderThumb",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "split-button": {
+      "file": "src/components/ui/split-button.tsx",
+      "parts": [
+        {
+          "name": "SplitButton",
+          "description": "Groups one primary action with a menu of related actions. Use it only when one action is clearly dominant; for actions of equal weight use a separate Button and Menu.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive", "outline", "secondary", "ghost", "link"],
+              "default": "default",
+              "origin": "props"
+            },
+            {
+              "name": "size",
+              "values": ["xs", "sm", "default", "lg"],
+              "default": "default",
+              "origin": "props"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "SplitButtonAction",
+          "description": "The dominant action. Renders a standard Button with inherited variant and size.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive", "outline", "secondary", "ghost", "link"],
+              "default": "default",
+              "origin": "cva"
+            },
+            {
+              "name": "size",
+              "values": ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"],
+              "default": "default",
+              "origin": "cva"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "SplitButtonTrigger",
+          "description": "The menu trigger. Compose it with `MenuTrigger render={<SplitButtonTrigger />}` so the popup, keyboard behavior, and `aria-expanded` stay owned by Menu.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive", "outline", "secondary", "ghost", "link"],
+              "default": "default",
+              "origin": "cva"
+            },
+            {
+              "name": "size",
+              "values": ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"],
+              "default": "default",
+              "origin": "cva"
+            }
+          ],
+          "props": []
+        }
+      ]
+    },
+    "switch": {
+      "file": "src/components/ui/switch.tsx",
+      "parts": [
+        {
+          "name": "Switch",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["default", "sm"],
+              "default": "default",
+              "origin": "cva"
+            }
+          ],
+          "props": [
+            {
+              "name": "size",
+              "type": "'default' | 'sm'",
+              "default": "default",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        },
+        {
+          "name": "SwitchThumb",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["default", "sm"],
+              "default": "default",
+              "origin": "cva"
+            }
+          ],
+          "props": [
+            {
+              "name": "size",
+              "type": "'default' | 'sm'",
+              "default": "default",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        }
+      ]
+    },
+    "tabs": {
+      "file": "src/components/ui/tabs.tsx",
+      "parts": [
+        {
+          "name": "Tabs",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "TabsList",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["line", "filled", "pill"],
+              "default": "line",
+              "origin": "cva"
+            },
+            {
+              "name": "width",
+              "values": ["full", "hug"],
+              "default": "hug",
+              "origin": "cva"
+            },
+            {
+              "name": "size",
+              "values": ["xs", "sm", "default", "lg"],
+              "default": "default",
+              "origin": "cva"
+            },
+            {
+              "name": "indicatorSide",
+              "values": ["left", "right"],
+              "default": "left",
+              "origin": "props"
+            }
+          ],
+          "props": [
+            {
+              "name": "indicatorClassName",
+              "type": "string",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "indicatorSide",
+              "type": "TabsIndicatorSide",
+              "default": "left",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "showIndicator",
+              "type": "boolean",
+              "default": "true",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "size",
+              "type": "TabsSize",
+              "default": "default",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "variant",
+              "type": "'line' | 'filled' | 'pill'",
+              "default": "line",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            },
+            {
+              "name": "width",
+              "type": "'full' | 'hug'",
+              "default": "hug",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        },
+        {
+          "name": "TabsTab",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["line", "filled", "pill"],
+              "default": "line",
+              "origin": "cva"
+            },
+            {
+              "name": "size",
+              "values": ["xs", "sm", "default", "lg"],
+              "default": "default",
+              "origin": "cva"
+            }
+          ],
+          "props": [
+            {
+              "name": "variant",
+              "type": "'line' | 'filled' | 'pill'",
+              "default": "line",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            },
+            {
+              "name": "size",
+              "type": "'xs' | 'sm' | 'default' | 'lg'",
+              "default": "default",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        },
+        {
+          "name": "TabsIndicator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["pill", "line"],
+              "default": "line",
+              "origin": "cva"
+            }
+          ],
+          "props": [
+            {
+              "name": "variant",
+              "type": "'pill' | 'line'",
+              "default": "line",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        },
+        {
+          "name": "TabsPanel",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "toast": {
+      "file": "src/components/ui/toast.tsx",
+      "parts": [
+        {
+          "name": "ToastProvider",
+          "description": "Renders no element of its own; only provides the toast manager context.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ToastRoot",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "layout",
+              "values": ["stacked", "flat"],
+              "default": "stacked",
+              "origin": "cva"
+            }
+          ],
+          "props": [
+            {
+              "name": "layout",
+              "type": "'stacked' | 'flat'",
+              "default": "stacked",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        },
+        {
+          "name": "ToastContent",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ToastTitle",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ToastDescription",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ToastClose",
+          "description": "Icon X by default; pass text `children` for a labelled button. `variant`/`size` always override the defaults.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive", "outline", "secondary", "ghost", "link"],
+              "default": "outline",
+              "origin": "cva"
+            },
+            {
+              "name": "size",
+              "values": ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"],
+              "default": null,
+              "origin": "cva"
+            }
+          ],
+          "props": [
+            {
+              "name": "variant",
+              "type": "'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'",
+              "default": "outline",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            },
+            {
+              "name": "size",
+              "type": "'default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg'",
+              "default": null,
+              "required": false,
+              "description": "Source resolves `size` conditionally to `icon-sm`, `sm` depending on the render branch; no single fixed default. Part source: Icon X by default; pass text `children` for a labelled button. `variant`/`size` always override the defaults."
+            }
+          ]
+        },
+        {
+          "name": "ToastAction",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "destructive", "outline", "secondary", "ghost", "link"],
+              "default": "outline",
+              "origin": "cva"
+            },
+            {
+              "name": "size",
+              "values": ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"],
+              "default": "sm",
+              "origin": "cva"
+            }
+          ],
+          "props": [
+            {
+              "name": "variant",
+              "type": "'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'",
+              "default": "outline",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            },
+            {
+              "name": "size",
+              "type": "'default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg'",
+              "default": "sm",
+              "required": false,
+              "description": "cva() variant axis resolved from component source."
+            }
+          ]
+        },
+        {
+          "name": "ToastPortal",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ToastPositioner",
+          "description": "Anchors a toast to a trigger element instead of stacking it in the viewport.",
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ToastArrow",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ToastViewport",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "toggle": {
+      "file": "src/components/ui/toggle.tsx",
+      "parts": [
+        {
+          "name": "Toggle",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "outline", "segmented", "brand"],
+              "default": "default",
+              "origin": "cva"
+            },
+            {
+              "name": "size",
+              "values": ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"],
+              "default": "default",
+              "origin": "cva"
+            }
+          ],
+          "props": []
+        }
+      ]
+    },
+    "toggle-group": {
+      "file": "src/components/ui/toggle-group.tsx",
+      "parts": [
+        {
+          "name": "ToggleGroup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "variant",
+              "values": ["default", "outline", "segmented", "brand"],
+              "default": null,
+              "origin": "props"
+            },
+            {
+              "name": "size",
+              "values": ["xs", "sm", "default", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"],
+              "default": "default",
+              "origin": "props"
+            }
+          ],
+          "props": []
+        }
+      ]
+    },
+    "toolbar": {
+      "file": "src/components/ui/toolbar.tsx",
+      "parts": [
+        {
+          "name": "Toolbar",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ToolbarGroup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ToolbarSeparator",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ToolbarButton",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "isActivated",
+              "values": ["true", "false"],
+              "default": "false",
+              "origin": "cva"
+            },
+            {
+              "name": "size",
+              "values": ["default", "sm", "lg", "icon"],
+              "default": "default",
+              "origin": "cva"
+            }
+          ],
+          "props": []
+        },
+        {
+          "name": "ToolbarLink",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "ToolbarInput",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    },
+    "tooltip": {
+      "file": "src/components/ui/tooltip.tsx",
+      "parts": [
+        {
+          "name": "TooltipTrigger",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "TooltipPortal",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "TooltipPositioner",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "TooltipPopup",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "TooltipArrow",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        },
+        {
+          "name": "TooltipViewport",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": []
+        }
+      ]
+    }
+  }
+}

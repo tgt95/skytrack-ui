@@ -27,7 +27,7 @@ export const MinMaxAndStep: Story = {
   render: () => <VariantBlock name={'Min, max and step'}>{demo.variants[2].render()}</VariantBlock>
 }
 
-export const XSInline: Story = {
+export const XsInline: Story = {
   name: 'XS inline',
   render: () => <VariantBlock name={'XS inline'}>{demo.variants[3].render()}</VariantBlock>
 }

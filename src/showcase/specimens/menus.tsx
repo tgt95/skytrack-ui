@@ -155,7 +155,7 @@ export function CommandSpecimen({ state = 'inline list' }: { state?: string }) {
 
   const content = (
     <Command key={state} className='w-full max-w-sm rounded-(--radius) border border-border shadow-xs'>
-      <CommandInput placeholder='Search actions...' defaultValue={isEmpty ? 'nonexistent-query' : ''} />
+      <CommandInput placeholder='Search actions...' />
       <CommandList className='max-h-40'>
         <CommandEmpty>No results found.</CommandEmpty>
         {!isEmpty && (

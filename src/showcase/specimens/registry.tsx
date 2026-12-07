@@ -8,7 +8,16 @@ import { Search } from '@/components/ui/search'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Input } from '@/components/ui/input'
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
-import { ButtonSpecimen, SplitButtonSpecimen, ToggleGroupSpecimen, ToggleSpecimen, ToolbarSpecimen } from './actions'
+import {
+  BadgeVariantSpecimen,
+  ButtonSpecimen,
+  ChoiceButtonSpecimen,
+  FilterButtonSpecimen,
+  SplitButtonSpecimen,
+  ToggleGroupSpecimen,
+  ToggleSpecimen,
+  ToolbarSpecimen
+} from './actions'
 import {
   AttachmentSpecimen,
   AvatarSpecimen,
@@ -48,6 +57,7 @@ import {
   FieldSpecimen,
   FieldsetSpecimen,
   FormSpecimen,
+  ColorPickerSpecimen,
   InputSpecimen,
   NumberFieldSpecimen,
   OtpFieldSpecimen,
@@ -91,6 +101,10 @@ export const SPECIMENS: Record<string, ComponentSpecimens> = {
     size: (value) => <SplitButtonSpecimen size={value} />,
     'action state': (value) => <SplitButtonSpecimen actionState={value} />,
     states: () => <SplitButtonSpecimen />
+  },
+  'filter-button': {
+    variant: (value) => <FilterButtonSpecimen variant={value} />,
+    size: (value) => <FilterButtonSpecimen size={value} />
   },
   toggle: {
     variant: (value) => <ToggleSpecimen variant={value} />,
@@ -137,6 +151,13 @@ export const SPECIMENS: Record<string, ComponentSpecimens> = {
       return <DatePicker className='w-full max-w-xs' />
     }
   },
+  'color-picker': {
+    presentation: (value) => <ColorPickerSpecimen presentation={value} />,
+    selection: (value) => <ColorPickerSpecimen selection={value} />,
+    alpha: (value) => <ColorPickerSpecimen alpha={value} />,
+    size: (value) => <ColorPickerSpecimen size={value} />,
+    states: (state) => <ColorPickerSpecimen state={state} />
+  },
   'inline-edit': {
     states: (state) => <InlineEditSpecimen state={state} />
   },
@@ -157,6 +178,12 @@ export const SPECIMENS: Record<string, ComponentSpecimens> = {
   },
   select: {
     'size (trigger)': (value) => <SelectSpecimen size={value} />
+  },
+  'choice-button': {
+    size: (value) => <ChoiceButtonSpecimen size={value} />,
+    state: (value) => <ChoiceButtonSpecimen state={value} />,
+    'selected appearance': (value) => <ChoiceButtonSpecimen selectedVariant={value} />,
+    checkmark: (value) => <ChoiceButtonSpecimen checkmark={value} />
   },
   slider: {
     orientation: (value) => <SliderSpecimen orientation={value} />,
@@ -189,6 +216,7 @@ export const SPECIMENS: Record<string, ComponentSpecimens> = {
   },
   badge: {
     status: (value) => <BadgeSpecimen status={value} />,
+    variant: (value) => <BadgeVariantSpecimen variant={value} />,
     size: (value) => <BadgeSpecimen size={value} />
   },
   separator: {
@@ -395,6 +423,13 @@ export function renderConfiguredSpecimen(specId: string, settings: SpecimenSetti
           actionState={setting(settings, 'action state', 'enabled')}
         />
       )
+    case 'filter-button':
+      return (
+        <FilterButtonSpecimen
+          variant={setting(settings, 'variant', 'outline')}
+          size={setting(settings, 'size', 'sm')}
+        />
+      )
     case 'toggle':
       return (
         <ToggleSpecimen variant={setting(settings, 'variant', 'default')} size={setting(settings, 'size', 'default')} />
@@ -442,6 +477,17 @@ export function renderConfiguredSpecimen(specId: string, settings: SpecimenSetti
       return <CalendarSpecimen />
     case 'date-picker':
       return <DatePickerSpecimen mode={setting(settings, 'mode', 'single')} />
+    case 'color-picker':
+      return (
+        <ColorPickerSpecimen
+          presentation={setting(settings, 'presentation', 'popover')}
+          selection={setting(settings, 'selection', 'both')}
+          alpha={setting(settings, 'alpha', 'false')}
+          size={setting(settings, 'size', 'default')}
+        />
+      )
+    case 'field':
+      return <FieldSpecimen orientation={setting(settings, 'orientation', 'vertical')} />
     case 'inline-edit':
       return <InlineEditSpecimen />
     case 'search':
@@ -457,6 +503,15 @@ export function renderConfiguredSpecimen(specId: string, settings: SpecimenSetti
       return <OtpFieldSpecimen orientation={setting(settings, 'separator orientation', 'horizontal')} />
     case 'select':
       return <SelectSpecimen size={setting(settings, 'size (trigger)', 'default')} />
+    case 'choice-button':
+      return (
+        <ChoiceButtonSpecimen
+          size={setting(settings, 'size', 'default')}
+          state={setting(settings, 'state', 'unchecked')}
+          selectedVariant={setting(settings, 'selected appearance', 'default')}
+          checkmark={setting(settings, 'checkmark', 'shown')}
+        />
+      )
     case 'slider':
       return <SliderSpecimen orientation={setting(settings, 'orientation', 'horizontal')} />
     case 'switch':
@@ -590,7 +645,11 @@ export function renderConfiguredSpecimen(specId: string, settings: SpecimenSetti
       )
     case 'badge':
       return (
-        <BadgeSpecimen status={setting(settings, 'status', 'default')} size={setting(settings, 'size', 'default')} />
+        <BadgeVariantSpecimen
+          status={setting(settings, 'status', 'default')}
+          variant={setting(settings, 'variant', 'default')}
+          size={setting(settings, 'size', 'default')}
+        />
       )
     case 'separator':
       return <SeparatorSpecimen orientation={setting(settings, 'orientation', 'horizontal')} />

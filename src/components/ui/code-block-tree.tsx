@@ -403,21 +403,23 @@ export function CodeBlockTree({
         </CodeBlockLine>
 
         {expanded ? (
-          <ul id={childGroupId} role='group' className='m-0 flex min-w-max list-none flex-col gap-0 p-0'>
-            {node.children.map(renderNode)}
-            <li className='m-0 list-none p-0'>
-              <CodeBlockLine
-                id={lineId(node.endLine)}
-                lineNumber={lineNumberFor(node.endLine)}
-                variant='default'
-                className={gutterLineClassName}
-              >
-                <span className='inline-flex items-center min-w-0' style={{ paddingLeft: `${node.depth * 2}ch` }}>
-                  <span className='min-w-0 font-mono'>{closingContent}</span>
-                </span>
-              </CodeBlockLine>
-            </li>
-          </ul>
+          <div id={childGroupId} role='group'>
+            <ul className='m-0 flex min-w-max list-none flex-col gap-0 p-0'>
+              {node.children.map(renderNode)}
+              <li className='m-0 list-none p-0'>
+                <CodeBlockLine
+                  id={lineId(node.endLine)}
+                  lineNumber={lineNumberFor(node.endLine)}
+                  variant='default'
+                  className={gutterLineClassName}
+                >
+                  <span className='inline-flex items-center min-w-0' style={{ paddingLeft: `${node.depth * 2}ch` }}>
+                    <span className='min-w-0 font-mono'>{closingContent}</span>
+                  </span>
+                </CodeBlockLine>
+              </li>
+            </ul>
+          </div>
         ) : null}
       </li>
     )

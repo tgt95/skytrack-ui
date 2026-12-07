@@ -1,6 +1,9 @@
 import * as React from 'react'
 import { PlusIcon, XIcon } from '@phosphor-icons/react'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { ChoiceButton, ChoiceGroup } from '@/components/ui/choice-button'
+import { FilterButton } from '@/components/ui/filter-button'
 import { SplitButton, SplitButtonAction, SplitButtonTrigger } from '@/components/ui/split-button'
 import { Menu, MenuItem, MenuPopup, MenuPortal, MenuPositioner, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
 import { Toggle } from '@/components/ui/toggle'
@@ -73,6 +76,55 @@ export function SplitButtonSpecimen({
   )
 }
 
+/* ----------------------------------------------------------- Filter Button */
+
+export function FilterButtonSpecimen({ variant, size }: { variant?: string; size?: string }) {
+  const [value, setValue] = React.useState<string[]>([])
+  return (
+    <FilterButton
+      title='Status'
+      value={value}
+      onValueChange={setValue}
+      options={[
+        { value: 'active', label: 'Active' },
+        { value: 'paused', label: 'Paused' },
+        { value: 'archived', label: 'Archived' }
+      ]}
+      variant={variant as React.ComponentProps<typeof FilterButton>['variant']}
+      size={size as React.ComponentProps<typeof FilterButton>['size']}
+    >
+      Status
+    </FilterButton>
+  )
+}
+
+/* ----------------------------------------------------------- Choice Button */
+
+export function ChoiceButtonSpecimen({
+  size,
+  state = 'unchecked',
+  selectedVariant,
+  checkmark = 'shown'
+}: {
+  size?: string
+  state?: string
+  selectedVariant?: string
+  checkmark?: string
+}) {
+  return (
+    <ChoiceGroup key={state} defaultValue={state === 'checked' ? 'option' : undefined} aria-label='Choice group'>
+      <ChoiceButton
+        value='option'
+        size={size as React.ComponentProps<typeof ChoiceButton>['size']}
+        selectedVariant={selectedVariant as React.ComponentProps<typeof ChoiceButton>['selectedVariant']}
+        showCheckmark={checkmark !== 'hidden'}
+      >
+        Option
+      </ChoiceButton>
+    </ChoiceGroup>
+  )
+}
+
 /* ------------------------------------------------------------------ Toggle */
 
 export function ToggleSpecimen({ variant, size }: { variant?: string; size?: string }) {
@@ -138,5 +190,23 @@ export function ToolbarSpecimen({
         {icon ? <PlusIcon aria-hidden /> : 'I'}
       </ToolbarButton>
     </Toolbar>
+  )
+}
+
+/* ------------------------------------------------------------------- Badge */
+
+type BadgeStatus = React.ComponentProps<typeof Badge>['status']
+type BadgeSize = React.ComponentProps<typeof Badge>['size']
+type BadgeVariant = React.ComponentProps<typeof Badge>['variant']
+
+export function BadgeVariantSpecimen({ status, size, variant }: { status?: string; size?: string; variant?: string }) {
+  return (
+    <Badge
+      status={status as BadgeStatus}
+      size={size as BadgeSize}
+      variant={variant as BadgeVariant}
+      count={status ?? 8}
+      className='rounded-(--radius)'
+    />
   )
 }

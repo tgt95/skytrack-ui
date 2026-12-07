@@ -14,57 +14,57 @@ const meta = {
 export default meta
 type Story = StoryObj
 
-export const DEFAULTTABLE: Story = {
+export const DefaultTable: Story = {
   name: 'DEFAULT TABLE',
   render: () => <VariantBlock name={'DEFAULT TABLE'}>{demo.variants[0].render()}</VariantBlock>
 }
 
-export const SELECTABLEROWS: Story = {
+export const SelectableRows: Story = {
   name: 'SELECTABLE ROWS',
   render: () => <VariantBlock name={'SELECTABLE ROWS'}>{demo.variants[1].render()}</VariantBlock>
 }
 
-export const OPENROWDETAILSONDEMAND: Story = {
+export const OpenRowDetailsOnDemand: Story = {
   name: 'OPEN ROW DETAILS ON DEMAND',
   render: () => <VariantBlock name={'OPEN ROW DETAILS ON DEMAND'}>{demo.variants[2].render()}</VariantBlock>
 }
 
-export const SINGLEROWSELECTION: Story = {
+export const SingleRowSelection: Story = {
   name: 'SINGLE ROW SELECTION',
   render: () => <VariantBlock name={'SINGLE ROW SELECTION'}>{demo.variants[3].render()}</VariantBlock>
 }
 
-export const BATCHACTIONS: Story = {
+export const BatchActions: Story = {
   name: 'BATCH ACTIONS',
   render: () => <VariantBlock name={'BATCH ACTIONS'}>{demo.variants[4].render()}</VariantBlock>
 }
 
-export const CUSTOMSEARCHCOLUMNS: Story = {
+export const CustomSearchColumns: Story = {
   name: 'CUSTOM SEARCH + COLUMNS',
   render: () => <VariantBlock name={'CUSTOM SEARCH + COLUMNS'}>{demo.variants[5].render()}</VariantBlock>
 }
 
-export const COLLAPSEDSEARCH: Story = {
+export const CollapsedSearch: Story = {
   name: 'COLLAPSED SEARCH',
   render: () => <VariantBlock name={'COLLAPSED SEARCH'}>{demo.variants[6].render()}</VariantBlock>
 }
 
-export const ADVANCEDFILTERS: Story = {
+export const AdvancedFilters: Story = {
   name: 'ADVANCED FILTERS',
   render: () => <VariantBlock name={'ADVANCED FILTERS'}>{demo.variants[7].render()}</VariantBlock>
 }
 
-export const DENSERECORDS: Story = {
+export const DenseRecords: Story = {
   name: 'DENSE RECORDS',
   render: () => <VariantBlock name={'DENSE RECORDS'}>{demo.variants[8].render()}</VariantBlock>
 }
 
-export const ROWDENSITYZEBRA: Story = {
+export const RowDensityZebra: Story = {
   name: 'ROW DENSITY + ZEBRA',
   render: () => <VariantBlock name={'ROW DENSITY + ZEBRA'}>{demo.variants[9].render()}</VariantBlock>
 }
 
-export const LOADINGEMPTYSTATES: Story = {
+export const LoadingEmptyStates: Story = {
   name: 'LOADING + EMPTY STATES',
   render: () => <VariantBlock name={'LOADING + EMPTY STATES'}>{demo.variants[10].render()}</VariantBlock>
 }

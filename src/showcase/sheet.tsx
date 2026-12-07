@@ -1,5 +1,13 @@
-import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { ArrowClockwiseIcon, CheckIcon, MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import {
+  ArrowClockwiseIcon,
+  CheckIcon,
+  CodeIcon,
+  DownloadSimpleIcon,
+  LinkSimpleIcon,
+  MagnifyingGlassIcon,
+  XIcon
+} from '@phosphor-icons/react'
 import themeCss from '../index.css?raw'
 import sharedTokensCss from '../styles/shared-tokens.css?raw'
 import { cn } from '@/lib/utils'
@@ -21,6 +29,14 @@ import {
 } from '@/components/ui/tooltip'
 import { renderConfiguredSpecimen, renderStateSpecimen } from './sheet-specimens'
 import { SPECS, type ComponentSpec } from './specs/component-specs'
+import { componentGuidelinesBySlug } from './component-guidelines'
+import { demosMap } from './app/registry'
+import { buildSheetSnippet } from './sheet-snippet'
+import { createSheetUrl, readSheetUrl, replaceSheetUrl } from './sheet-url'
+import { ApiReference } from './api-reference'
+import { SheetPreviewGroup, type SheetPreviewTheme, type SheetPreviewViewport } from './sheet-preview'
+import { SheetDesignReview } from './sheet-design-review'
+import { downloadSheetRowPng } from './sheet-export'
 
 /**
  * Sheet — a single reference page for the library: design tokens plus every
@@ -34,7 +50,7 @@ import { SPECS, type ComponentSpec } from './specs/component-specs'
 type Declarations = Record<string, string>
 
 /** Reads `--name: value` declarations out of one selector block in index.css. */
-function readBlock (source: string, selector: string): Declarations {
+function readBlock(source: string, selector: string): Declarations {
   const at = source.indexOf(`${selector} {`)
   if (at === -1) return {}
   const open = source.indexOf('{', at)
@@ -145,13 +161,13 @@ const TYPE_SCALE: { className: string; size: string; line: string }[] = [
   { className: 'text-3xl', size: '30', line: '36' }
 ]
 
-type TypeScaleRow = typeof TYPE_SCALE[number]
+type TypeScaleRow = (typeof TYPE_SCALE)[number]
 
-function round (value: number) {
+function round(value: number) {
   return Number(value.toFixed(3)).toString()
 }
 
-function CopyValue ({
+function CopyValue({
   value,
   className,
   tooltipPlacement = 'above'
@@ -162,7 +178,7 @@ function CopyValue ({
 }) {
   const [copied, setCopied] = useState(false)
 
-  async function copy () {
+  async function copy() {
     try {
       await navigator.clipboard.writeText(value)
       setCopied(true)
@@ -174,17 +190,19 @@ function CopyValue ({
 
   return (
     <span className='relative inline-flex'>
-      <button
+      <Button
         type='button'
+        size='sm'
+        variant='link'
         aria-label={`Copy ${value}`}
         onClick={copy}
         className={cn(
-          'inline cursor-copy rounded-(--radius) text-left font-mono  text-muted-foreground underline-offset-2 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring',
+          'h-auto min-h-0 cursor-copy p-0 text-left font-mono text-muted-foreground underline-offset-2 hover:text-foreground hover:underline',
           className
         )}
       >
         {value}
-      </button>
+      </Button>
       {copied && (
         <span
           role='status'
@@ -200,7 +218,7 @@ function CopyValue ({
   )
 }
 
-function ColorSwatch ({ value, surface }: { value: string; surface: 'light' | 'dark' }) {
+function ColorSwatch({ value, surface }: { value: string; surface: 'light' | 'dark' }) {
   return (
     <span
       aria-hidden='true'
@@ -220,7 +238,10 @@ const tokenColumns: DataTableColumnDef<TokenRow>[] = [
     header: 'Token',
     meta: { wrap: true },
     cell: ({ row }) => (
-      <Badge variant='default' className='max-w-full min-w-0 whitespace-normal break-words font-mono normal-case'>
+      <Badge
+        variant='default'
+        className='max-w-full min-w-0 rounded-(--radius) whitespace-normal break-words font-mono normal-case'
+      >
         {row.original.token}
       </Badge>
     )
@@ -253,7 +274,7 @@ const tokenColumns: DataTableColumnDef<TokenRow>[] = [
   }
 ]
 
-function TokenTable ({ tokens }: { tokens: string[] }) {
+function TokenTable({ tokens }: { tokens: string[] }) {
   const rows = tokens.map((token) => {
     const light = LIGHT[token] ?? '—'
     const dark = DARK[token] ?? light
@@ -275,7 +296,7 @@ function TokenTable ({ tokens }: { tokens: string[] }) {
   )
 }
 
-function RadiusScale () {
+function RadiusScale() {
   return (
     <div className='flex flex-wrap items-end gap-6'>
       {RADIUS_PREVIEW_PX.map((radiusPx) => {
@@ -317,7 +338,7 @@ const typeScaleColumns: DataTableColumnDef<TypeScaleRow>[] = [
   }
 ]
 
-function TypographyTable () {
+function TypographyTable() {
   return (
     <DataTable
       size='lg'
@@ -332,10 +353,8 @@ function TypographyTable () {
   )
 }
 
-function firstFamily (stack: string | undefined, fallback: string) {
-  let family = stack
-    ?.split(',')[0]
-    ?.trim()
+function firstFamily(stack: string | undefined, fallback: string) {
+  let family = stack?.split(',')[0]?.trim()
   if (family?.startsWith('var(')) {
     const token = family.match(/^var\((--[\w-]+)/)?.[1]
     family = (token && LIGHT[token]) || fallback
@@ -344,19 +363,19 @@ function firstFamily (stack: string | undefined, fallback: string) {
   return family || fallback
 }
 
-function SheetSection ({ index, title, description }: { index: string; title: string; description: string }) {
+function SheetSection({ title, description }: { title: string; description: string }) {
   return (
     <>
-    <div className='w-full h-px bg-border'/>
-    <div className='pb-8'>
-      <div className='relative flex items-baseline gap-2'>
-        <div className='h2'>{title}</div>
-        {/* <span className='absolute left-0 top-1/2 -translate-x-[calc(100%+1rem)] translate-y-[-50%] text-xl font-extralight tabular-nums text-muted-foreground/50'>
+      <div className='w-full h-px bg-border' />
+      <div className='pb-8'>
+        <div className='relative flex items-baseline gap-2'>
+          <div className='h2'>{title}</div>
+          {/* <span className='absolute left-0 top-1/2 -translate-x-[calc(100%+1rem)] translate-y-[-50%] text-xl font-extralight tabular-nums text-muted-foreground/50'>
           {index}
         </span> */}
+        </div>
+        <div className='mt-2 text-base text-muted-foreground'>{description}</div>
       </div>
-      <div className='mt-2 text-base text-muted-foreground'>{description}</div>
-    </div>
     </>
   )
 }
@@ -366,13 +385,13 @@ function SheetSection ({ index, title, description }: { index: string; title: st
 const AXIS_COUNT = SPECS.reduce((n, spec) => n + (spec.axes?.length ?? 0), 0)
 const OPTION_COUNT = SPECS.reduce((n, spec) => n + (spec.axes?.reduce((m, axis) => m + axis.values.length, 0) ?? 0), 0)
 
-function combinationCount (spec: ComponentSpec) {
+function combinationCount(spec: ComponentSpec) {
   if (!spec.axes?.length) return 1
   if (spec.id === 'progress-indicator') return 3
   return spec.axes.reduce((n, axis) => n * axis.values.length, 1)
 }
 
-function Chip ({ children, shaded }: { children: ReactNode; shaded?: boolean }) {
+function Chip({ children, shaded }: { children: ReactNode; shaded?: boolean }) {
   return (
     <code
       className={cn(
@@ -385,15 +404,7 @@ function Chip ({ children, shaded }: { children: ReactNode; shaded?: boolean }) 
   )
 }
 
-function ChoiceStyleToggle ({
-  value,
-  selected,
-  children
-}: {
-  value: string
-  selected: boolean
-  children: ReactNode
-}) {
+function ChoiceStyleToggle({ value, selected, children }: { value: string; selected: boolean; children: ReactNode }) {
   return (
     <Toggle
       value={value}
@@ -413,19 +424,13 @@ function ChoiceStyleToggle ({
   )
 }
 
-function ResetDefaultButton ({ onClick }: { onClick: () => void }) {
+function ResetDefaultButton({ onClick }: { onClick: () => void }) {
   return (
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger
           render={
-            <Button
-              type='button'
-              size='icon-sm'
-              variant='ghost'
-              aria-label='Reset default'
-              onClick={onClick}
-            >
+            <Button type='button' size='icon-sm' variant='ghost' aria-label='Reset default' onClick={onClick}>
               <ArrowClockwiseIcon aria-hidden='true' />
             </Button>
           }
@@ -440,26 +445,155 @@ function ResetDefaultButton ({ onClick }: { onClick: () => void }) {
   )
 }
 
-function ComponentLevelRow ({ spec }: { spec: ComponentSpec }) {
+function CopyAction({ label, value, icon }: { label: string; value: string; icon: ReactNode }) {
+  const [feedback, setFeedback] = useState('')
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(value)
+      setFeedback('Copied')
+    } catch {
+      setFeedback('Copy unavailable')
+    }
+    window.setTimeout(() => setFeedback(''), 1800)
+  }
+
+  return (
+    <span className='inline-flex items-center gap-1'>
+      <Button type='button' size='sm' variant='ghost' onClick={copy} aria-label={label}>
+        {icon}
+        <span>{label}</span>
+      </Button>
+      {feedback && (
+        <span role='status' className='text-xs text-muted-foreground'>
+          {feedback}
+        </span>
+      )}
+    </span>
+  )
+}
+
+function storySlug(value: string): string {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
+function ComponentCrossLinks({ spec }: { spec: ComponentSpec }) {
+  const guideline = componentGuidelinesBySlug[spec.id]
+  const demo = demosMap[spec.id]
+  const sourcePath = guideline?.implementation?.match(/src\/components\/ui\/[\w-]+\.tsx/)?.[0]
+  const sourceHref = sourcePath
+    ? import.meta.env.DEV
+      ? `${import.meta.env.BASE_URL}${sourcePath}`
+      : `https://github.com/tgt95/skytrack-ui/blob/main/${sourcePath}`
+    : undefined
+  const storyVariant = demo?.variants[0]?.name
+  const storyTitle = demo ? `${demo.group}/${demo.title}` : ''
+  const storyId = demo && storyVariant ? `${storySlug(storyTitle)}--${storySlug(storyVariant)}` : null
+  const storyHref = storyId
+    ? import.meta.env.DEV
+      ? `http://${window.location.hostname}:6006/?path=/story/${storyId}`
+      : `${import.meta.env.BASE_URL}storybook/?path=/story/${storyId}`
+    : undefined
+
+  return (
+    <nav aria-label={`${spec.title} references`} className='flex flex-wrap gap-x-4 gap-y-1 text-xs'>
+      <a
+        className='text-muted-foreground underline underline-offset-2 hover:text-foreground'
+        href={`${import.meta.env.BASE_URL}?view=components&component=${encodeURIComponent(spec.id)}`}
+      >
+        Guideline
+      </a>
+      {sourcePath && sourceHref && (
+        <a className='text-muted-foreground underline underline-offset-2 hover:text-foreground' href={sourceHref}>
+          Implementation source
+        </a>
+      )}
+      {storyHref && storyVariant && (
+        <a className='text-muted-foreground underline underline-offset-2 hover:text-foreground' href={storyHref}>
+          Story: {demo?.title} · {storyVariant}
+        </a>
+      )}
+    </nav>
+  )
+}
+
+function ComponentLevelRow({
+  spec,
+  initialAxes,
+  initialState,
+  onConfigurationChange
+}: {
+  spec: ComponentSpec
+  initialAxes?: Record<string, string>
+  initialState?: string
+  onConfigurationChange?: (componentId: string, axes: Record<string, string>, state?: string) => void
+}) {
   const isSizeAxisName = (name: string) => name.toLowerCase().includes('size')
+  const rowRef = useRef<HTMLDivElement>(null)
+  const [previewTheme, setPreviewTheme] = useState<SheetPreviewTheme>('light')
+  const [previewViewport, setPreviewViewport] = useState<SheetPreviewViewport>('responsive')
+  const [isExporting, setIsExporting] = useState(false)
+  const [exportStatus, setExportStatus] = useState('')
 
   const [selected, setSelected] = useState<Record<string, string>>(() =>
     Object.fromEntries(
-      (spec.axes ?? []).map((axis) => [axis.name, isSizeAxisName(axis.name) ? 'all' : axis.default ?? axis.values[0]])
+      (spec.axes ?? []).map((axis) => [
+        axis.name,
+        initialAxes?.[axis.name] ?? (isSizeAxisName(axis.name) ? 'all' : (axis.default ?? axis.values[0]))
+      ])
     )
   )
-  const [selectedState, setSelectedState] = useState<string | undefined>(spec.states?.[0])
+  const [selectedState, setSelectedState] = useState<string | undefined>(initialState ?? spec.states?.[0])
   const combinations = combinationCount(spec)
   const meta = spec.axes?.length
     ? `${spec.axes.length} props · ${combinations.toLocaleString()} combinations`
     : 'no visual props'
+  const stateNoteId = `${spec.id}-state-preview-note`
+  const hasStatePreviewNote = spec.statePreview === false && Boolean(spec.statePreviewNote)
 
   const sizeAxes = (spec.axes ?? []).filter((axis) => isSizeAxisName(axis.name))
   const allActiveSizeAxes = sizeAxes.filter((axis) => selected[axis.name] === 'all')
+  const link = createSheetUrl(
+    window.location.href,
+    { componentId: spec.id, axes: selected, state: selectedState },
+    SPECS
+  )
+  const snippet = buildSheetSnippet(spec, selected)
+
+  const publishConfig = (axes: Record<string, string>, state = selectedState) => {
+    onConfigurationChange?.(spec.id, axes, state)
+  }
+
+  const exportRowPng = async () => {
+    if (!rowRef.current || isExporting) return
+
+    setIsExporting(true)
+    setExportStatus('Preparing PNG…')
+    try {
+      const { toPng } = await import('html-to-image')
+      await downloadSheetRowPng(rowRef.current, `${spec.id}-sheet.png`, (node) =>
+        toPng(node, {
+          cacheBust: true,
+          filter: (element) =>
+            element.nodeType !== Node.ELEMENT_NODE || !element.hasAttribute('data-sheet-export-exclude')
+        })
+      )
+      setExportStatus('PNG downloaded')
+    } catch {
+      setExportStatus('PNG export failed. Try again.')
+    } finally {
+      setIsExporting(false)
+    }
+  }
 
   return (
     <div
       id={spec.id}
+      ref={rowRef}
       className='grid scroll-mt-20 gap-3 py-6 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'
     >
       <div className='flex flex-col gap-1'>
@@ -479,15 +613,17 @@ function ComponentLevelRow ({ spec }: { spec: ComponentSpec }) {
                   aria-label={`${spec.title} ${axis.name}`}
                   value={selected[axis.name] ?? ''}
                   className='gap-1.5'
-                  onValueChange={(nextValue) =>
-                    setSelected((current) => ({
-                      ...current,
+                  onValueChange={(nextValue) => {
+                    const next = {
+                      ...selected,
                       [axis.name]: String(nextValue),
                       ...(spec.id === 'progress-indicator' && axis.name === 'orientation' && nextValue === 'vertical'
                         ? { alignment: 'start' }
                         : {})
-                    }))
-                  }
+                    }
+                    setSelected(next)
+                    publishConfig(next)
+                  }}
                 >
                   {values.map((value) => {
                     const isDefault = isSizeAxis ? value === 'all' : axis.default === value
@@ -512,43 +648,70 @@ function ComponentLevelRow ({ spec }: { spec: ComponentSpec }) {
           <div className='bg-background mt-1 flex min-w-0 flex-col gap-2 border border-border p-3'>
             <div className='flex flex-wrap items-center justify-between gap-2'>
               <span className='font-medium text-foreground'>Live preview · selected combination</span>
-              <ResetDefaultButton
-                onClick={() =>
-                  setSelected(
-                    Object.fromEntries(
+              <div className='flex flex-wrap items-center gap-1' data-sheet-export-exclude>
+                <CopyAction
+                  label='Copy link'
+                  value={new URL(link, window.location.href).toString()}
+                  icon={<LinkSimpleIcon aria-hidden='true' />}
+                />
+                <CopyAction label='Copy JSX' value={snippet} icon={<CodeIcon aria-hidden='true' />} />
+                <Button
+                  type='button'
+                  size='sm'
+                  variant='outline'
+                  disabled={isExporting}
+                  onClick={exportRowPng}
+                  aria-label={`Export ${spec.title} row as PNG`}
+                >
+                  <DownloadSimpleIcon aria-hidden='true' />
+                  {isExporting ? 'Exporting…' : 'Export PNG'}
+                </Button>
+                <ResetDefaultButton
+                  onClick={() => {
+                    const defaults = Object.fromEntries(
                       (spec.axes ?? []).map((axis) => [
                         axis.name,
-                        isSizeAxisName(axis.name) ? 'all' : axis.default ?? axis.values[0]
+                        isSizeAxisName(axis.name) ? 'all' : (axis.default ?? axis.values[0])
                       ])
                     )
-                  )
-                }
-              />
+                    setSelected(defaults)
+                    publishConfig(defaults)
+                  }}
+                />
+              </div>
             </div>
-            <div className='flex min-h-12 min-w-0 items-center overflow-x-auto -mx-2 px-2 py-1'>
-              {allActiveSizeAxes.length === 0 ? (
-                renderConfiguredSpecimen(spec.id, selected)
-              ) : (
-                <div className='flex flex-wrap w-full items-start gap-6'>
-                  {allActiveSizeAxes[0].values.map((sizeVal) => {
-                    const variantSettings: Record<string, string> = { ...selected }
-                    for (const axis of allActiveSizeAxes) {
-                      if (axis.values.includes(sizeVal)) {
-                        variantSettings[axis.name] = sizeVal
-                      } else {
-                        variantSettings[axis.name] = axis.default ?? axis.values[0]
+            <SheetPreviewGroup
+              label={`${spec.title} preview`}
+              theme={previewTheme}
+              viewport={previewViewport}
+              onThemeChange={setPreviewTheme}
+              onViewportChange={setPreviewViewport}
+            >
+              <div className='flex min-h-12 min-w-0 items-center overflow-x-auto -mx-2 px-2 py-1'>
+                {allActiveSizeAxes.length === 0 ? (
+                  renderConfiguredSpecimen(spec.id, selected)
+                ) : (
+                  <div className='flex flex-wrap w-full items-start gap-6'>
+                    {allActiveSizeAxes[0].values.map((sizeVal) => {
+                      const variantSettings: Record<string, string> = { ...selected }
+                      for (const axis of allActiveSizeAxes) {
+                        if (axis.values.includes(sizeVal)) {
+                          variantSettings[axis.name] = sizeVal
+                        } else {
+                          variantSettings[axis.name] = axis.default ?? axis.values[0]
+                        }
                       }
-                    }
-                    return (
-                      <div key={sizeVal} className='flex flex-col items-start gap-1.5'>
-                        <span className='font-mono text-xs text-muted-foreground'>{sizeVal}</span>
-                        <div className='flex items-center'>{renderConfiguredSpecimen(spec.id, variantSettings)}</div>
-                      </div>
-                    )
-                  })}
-                </div>
-              )}
-            </div>
+                      return (
+                        <div key={sizeVal} className='flex flex-col items-start gap-1.5'>
+                          <span className='font-mono text-xs text-muted-foreground'>{sizeVal}</span>
+                          <div className='flex items-center'>{renderConfiguredSpecimen(spec.id, variantSettings)}</div>
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
+              </div>
+            </SheetPreviewGroup>
           </div>
         ) : null}
         {spec.states && (
@@ -556,25 +719,30 @@ function ComponentLevelRow ({ spec }: { spec: ComponentSpec }) {
             <span className='text-xs sub-heading leading-8'>states &amp; modes</span>
             <ChoiceGroup
               aria-label={`${spec.title} states`}
+              aria-describedby={hasStatePreviewNote ? stateNoteId : undefined}
               value={selectedState ?? ''}
               className='gap-1.5'
-              onValueChange={(value) => setSelectedState(String(value))}
+              onValueChange={(value) => {
+                const nextState = String(value)
+                setSelectedState(nextState)
+                publishConfig(selected, nextState)
+              }}
             >
               {spec.states.map((state, idx) => {
                 const isDefault = idx === 0
                 return (
-                  <ChoiceButton
-                    key={state}
-                    value={state}
-                    size='sm'
-                    selectedVariant='subtle'
-                  >
+                  <ChoiceButton key={state} value={state} size='sm' selectedVariant='subtle'>
                     {state}
                     {isDefault && <span className='ml-1 opacity-75'>· default</span>}
                   </ChoiceButton>
                 )
               })}
             </ChoiceGroup>
+            {hasStatePreviewNote ? (
+              <p id={stateNoteId} className='text-xs leading-5 text-muted-foreground sm:col-start-2'>
+                {spec.statePreviewNote}
+              </p>
+            ) : null}
           </div>
         )}
         {renderStateSpecimen(spec.id, selectedState ?? spec.states?.[0]) && (
@@ -585,37 +753,88 @@ function ComponentLevelRow ({ spec }: { spec: ComponentSpec }) {
                   ? `State preview · ${selectedState ?? spec.states?.[0]}`
                   : `Live preview · ${selectedState ?? spec.states?.[0]}`}
               </span>
-              <ResetDefaultButton onClick={() => setSelectedState(spec.states?.[0])} />
+              <div className='flex flex-wrap items-center gap-1' data-sheet-export-exclude>
+                {!spec.axes?.length ? (
+                  <Button
+                    type='button'
+                    size='sm'
+                    variant='outline'
+                    disabled={isExporting}
+                    onClick={exportRowPng}
+                    aria-label={`Export ${spec.title} row as PNG`}
+                  >
+                    <DownloadSimpleIcon aria-hidden='true' />
+                    {isExporting ? 'Exporting…' : 'Export PNG'}
+                  </Button>
+                ) : null}
+                <ResetDefaultButton
+                  onClick={() => {
+                    const nextState = spec.states?.[0]
+                    setSelectedState(nextState)
+                    publishConfig(selected, nextState)
+                  }}
+                />
+              </div>
             </div>
-            <div className='flex min-h-12 min-w-0 items-center overflow-x-auto -mx-2 px-2 py-1'>
-              {renderStateSpecimen(spec.id, selectedState ?? spec.states?.[0])}
-            </div>
+            <SheetPreviewGroup
+              label={`${spec.title} state preview`}
+              theme={previewTheme}
+              viewport={previewViewport}
+              onThemeChange={setPreviewTheme}
+              onViewportChange={setPreviewViewport}
+              showControls={!spec.axes?.length}
+            >
+              <div className='flex min-h-12 min-w-0 items-center overflow-x-auto -mx-2 px-2 py-1'>
+                {renderStateSpecimen(spec.id, selectedState ?? spec.states?.[0])}
+              </div>
+            </SheetPreviewGroup>
           </div>
         )}
+        {exportStatus ? (
+          <p role='status' aria-live='polite' className='text-xs text-muted-foreground' data-sheet-export-exclude>
+            {exportStatus}
+          </p>
+        ) : null}
         {spec.sizes && !spec.axes?.some((axis) => axis.name.toLowerCase().includes('size')) && (
           <p className='text-sm leading-5 text-muted-foreground'>{spec.sizes}</p>
         )}
         {spec.note && <p className='text-sm leading-5 text-muted-foreground'>{spec.note}</p>}
+        <ComponentCrossLinks spec={spec} />
+        <ApiReference componentId={spec.id} />
+        <SheetDesignReview componentId={spec.id} />
       </div>
     </div>
   )
 }
 
-function SheetLegend () {
+function SheetLegend() {
   return (
     <p className='flex flex-wrap items-center gap-2 text-xs text-muted-foreground'>
       <Chip shaded>default</Chip>
-      <span>= component default. Select prop values to update the combined live preview.</span>
+      <span>= component default. Select values to update the combined preview.</span>
+      <Chip>All</Chip>
+      <span>shows every size side by side.</span>
       <span className='hidden sm:inline'>·</span>
-      <span>Counts show the Cartesian product of the listed props.</span>
+      <span>Combination count multiplies listed axis values.</span>
     </p>
   )
 }
 
 export function Sheet({ className }: { className?: string }) {
+  const [urlState] = useState(() => readSheetUrl(window.location.search, SPECS))
   const [query, setQuery] = useState('')
-  const [selectedComponentIds, setSelectedComponentIds] = useState<string[]>(['all'])
+  const [selectedComponentIds, setSelectedComponentIds] = useState<string[]>(() =>
+    urlState.componentId ? [urlState.componentId] : ['all']
+  )
   const pendingScrollAnchor = useRef<{ id: string; top: number } | null>(null)
+
+  useEffect(() => {
+    if (!urlState.componentId) return
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(urlState.componentId!)?.scrollIntoView({ block: 'start' })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [urlState.componentId])
 
   useLayoutEffect(() => {
     const anchor = pendingScrollAnchor.current
@@ -649,7 +868,7 @@ export function Sheet({ className }: { className?: string }) {
     })
   }, [query])
 
-  const specs = useMemo(() => filtered.sort((a, b) => a.title.localeCompare(b.title)), [filtered])
+  const specs = useMemo(() => [...filtered].sort((a, b) => a.title.localeCompare(b.title)), [filtered])
   const visibleSpecs = selectedComponentIds.includes('all')
     ? specs
     : specs.filter((spec) => selectedComponentIds.includes(spec.id))
@@ -675,7 +894,10 @@ export function Sheet({ className }: { className?: string }) {
             [String(OPTION_COUNT), 'prop values'],
             [String(COLOR_TOKEN_COUNT), 'colour tokens']
           ].map(([value, label]) => (
-            <div key={label} className='flex flex-col justify-between aspect-2/1 p-6 not-last:border-r not-last:border-border'>
+            <div
+              key={label}
+              className='flex flex-col justify-between aspect-2/1 p-6 not-last:border-r not-last:border-border'
+            >
               <dt className='text-xs sub-heading'>{label}</dt>
               <dd className='h2 tabular-nums'>{value}</dd>
             </div>
@@ -685,7 +907,6 @@ export function Sheet({ className }: { className?: string }) {
 
       <section className='flex flex-col gap-16'>
         <SheetSection
-          index='01'
           title='Tokens'
           description='Semantic CSS variables. Use the matching Tailwind utility (bg-primary, text-muted-foreground, border-border, ring-ring) instead of a raw colour. Dark values apply when .dark sits on an ancestor.'
         />
@@ -700,33 +921,33 @@ export function Sheet({ className }: { className?: string }) {
           </div>
         ))}
 
-          <div className='grid scroll-mt-20 gap-3 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
-            <div>
-              <div className='h3'>Radius</div>
-              <p className='mt-2 text-base text-muted-foreground'>Component corner radius: 2px (`var(--radius)`).</p>
-            </div>
-            <RadiusScale />
+        <div className='grid scroll-mt-20 gap-3 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
+          <div>
+            <div className='h3'>Radius</div>
+            <p className='mt-2 text-base text-muted-foreground'>Component corner radius: 2px (`var(--radius)`).</p>
           </div>
+          <RadiusScale />
+        </div>
 
-          <div className='grid scroll-mt-20 gap-3 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
-            <div>
-              <div className='h3'>Typeface</div>
+        <div className='grid scroll-mt-20 gap-3 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
+          <div>
+            <div className='h3'>Typeface</div>
+          </div>
+          <div className='grid grid-cols-3 border border-border'>
+            <div className='flex flex-col justify-between aspect-4/3 bg-card p-6 not-last:border-r not-last:border-border'>
+              <div className='text-xs sub-heading'>Heading</div>
+              <div className='text-2xl heading'>{headingFamily}</div>
             </div>
-            <div className='grid grid-cols-3 border border-border'>
-              <div className='flex flex-col justify-between aspect-4/3 bg-card p-6 not-last:border-r not-last:border-border'>
-                <div className='text-xs sub-heading'>Heading</div>
-                <div className='text-2xl heading'>{headingFamily}</div>
-              </div>
-              <div className='flex flex-col justify-between aspect-4/3 bg-card p-6 not-last:border-r not-last:border-border'>
-                <div className='text-xs sub-heading'>Sans</div>
-                <div className='text-2xl'>{sansFamily}</div>
-              </div>
-              <div className='flex flex-col justify-between aspect-4/3 bg-card p-6 not-last:border-r not-last:border-border'>
-                <div className='text-xs sub-heading'>Mono</div>
-                <code className='text-2xl'>{monoFamily}</code>
-              </div>
+            <div className='flex flex-col justify-between aspect-4/3 bg-card p-6 not-last:border-r not-last:border-border'>
+              <div className='text-xs sub-heading'>Sans</div>
+              <div className='text-2xl'>{sansFamily}</div>
+            </div>
+            <div className='flex flex-col justify-between aspect-4/3 bg-card p-6 not-last:border-r not-last:border-border'>
+              <div className='text-xs sub-heading'>Mono</div>
+              <code className='text-2xl'>{monoFamily}</code>
             </div>
           </div>
+        </div>
 
         <div className='grid scroll-mt-20 gap-3 py-6 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
           <div>
@@ -742,7 +963,6 @@ export function Sheet({ className }: { className?: string }) {
 
       <section className='flex flex-col gap-6'>
         <SheetSection
-          index='02'
           title='Component levels'
           description='Each component lists its library-defined design axes (variant, size, orientation, structure, placement, adornment and activation) plus selected states. Base UI pass-through props are not exhaustively listed. Values are copied from component definitions; shaded values are defaults.'
         />
@@ -763,7 +983,7 @@ export function Sheet({ className }: { className?: string }) {
               placeholder='Filter components/ values'
             />
           </div>
-          <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
+          <div className='flex flex-col gap-3'>
             <div id='component-filter-group' data-component-filter-anchor>
               <ToggleGroup
                 multiple
@@ -790,25 +1010,27 @@ export function Sheet({ className }: { className?: string }) {
                   All
                 </ChoiceStyleToggle>
                 {specs.map((spec) => (
-                  <ChoiceStyleToggle
-                    key={spec.id}
-                    value={spec.id}
-                    selected={selectedComponentIds.includes(spec.id)}
-                  >
+                  <ChoiceStyleToggle key={spec.id} value={spec.id} selected={selectedComponentIds.includes(spec.id)}>
                     {spec.title}
                   </ChoiceStyleToggle>
                 ))}
               </ToggleGroup>
             </div>
+            <SheetLegend />
           </div>
-          {/* <SheetLegend /> */}
         </div>
 
         {specs.length === 0 && <p className='text-sm text-muted-foreground'>No component matches “{query}”.</p>}
 
         <div className='flex flex-col gap-10'>
           {visibleSpecs.map((spec) => (
-            <ComponentLevelRow key={spec.id} spec={spec} />
+            <ComponentLevelRow
+              key={spec.id}
+              spec={spec}
+              initialAxes={urlState.componentId === spec.id ? urlState.axes : undefined}
+              initialState={urlState.componentId === spec.id ? urlState.state : undefined}
+              onConfigurationChange={(componentId, axes, state) => replaceSheetUrl({ componentId, axes, state }, SPECS)}
+            />
           ))}
         </div>
       </section>

@@ -32,10 +32,12 @@ export function SidebarSpecimen({
 
   if (isMobileDrawer) {
     return (
-      <div className='relative h-64 w-80 overflow-hidden rounded-lg border border-border bg-background shadow-md'>
+      <div className='relative h-64 w-80 overflow-hidden rounded-(--radius) border border-border bg-background shadow-md'>
         <div className='flex h-9 items-center justify-between border-b border-border bg-muted/40 px-3'>
           <span className='text-xs font-medium text-foreground'>Mobile Viewport (18rem)</span>
-          <span className='rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary'>Drawer Open</span>
+          <span className='rounded-(--radius) bg-primary/10 px-1.5 py-0.5 text-xs font-medium text-primary'>
+            Drawer Open
+          </span>
         </div>
         <div className='relative flex h-[calc(100%-2.25rem)] w-full'>
           <div className='z-10 h-full w-56 border-r border-sidebar-border bg-sidebar p-2 text-sidebar-foreground shadow-2xl'>
@@ -56,7 +58,7 @@ export function SidebarSpecimen({
             </SidebarContent>
           </div>
           <div className='flex-1 bg-black/50 p-2'>
-            <div className='rounded border border-dashed border-white/20 p-2 text-center text-[10px] text-white/60'>
+            <div className='rounded-(--radius) border border-dashed border-white/20 p-2 text-center text-xs text-white/60'>
               Backdrop overlay
             </div>
           </div>

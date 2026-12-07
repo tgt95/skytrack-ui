@@ -75,7 +75,6 @@ function FieldControl({ className, size = 'default', ...props }: FieldControlPro
           'group-data-[orientation=horizontal]/field:self-center',
           CONTROL_SIZE_CLASSES[size],
           'placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground',
-          'data-filled:border-foreground/40',
           'data-disabled:cursor-not-allowed data-disabled:opacity-50',
           'data-invalid:border-destructive data-invalid:ring-destructive/20',
           focusRing

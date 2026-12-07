@@ -86,13 +86,12 @@ export function AttachmentSpecimen({
 
 /* ------------------------------------------------------------------- Badge */
 
+type BadgeStatus = React.ComponentProps<typeof Badge>['status']
+type BadgeSize = React.ComponentProps<typeof Badge>['size']
+
 export function BadgeSpecimen({ status, size }: { status?: string; size?: string }) {
   return (
-    <Badge
-      status={status as React.ComponentProps<typeof Badge>['status']}
-      size={size as React.ComponentProps<typeof Badge>['size']}
-      count={status ?? 8}
-    />
+    <Badge status={status as BadgeStatus} size={size as BadgeSize} count={status ?? 8} className='rounded-(--radius)' />
   )
 }
 
@@ -221,13 +220,13 @@ export function ChartSpecimen({ state = 'categorical series' }: { state?: string
         <CartesianGrid vertical={false} />
         <XAxis dataKey='month' tickLine={false} tickMargin={8} axisLine={false} />
         {isCustomTooltip ? (
-          <ChartTooltip defaultIndex={1} content={<ChartTooltipContent hideLabel />} />
+          <ChartTooltip defaultIndex={1} content={<ChartTooltipContent hideLabel className='rounded-(--radius)' />} />
         ) : (
-          <ChartTooltip content={<ChartTooltipContent />} />
+          <ChartTooltip content={<ChartTooltipContent className='rounded-(--radius)' />} />
         )}
         {(isLegend || isCategorical) && <ChartLegend content={<ChartLegendContent />} />}
-        <Bar dataKey='planned' fill='var(--color-planned)' radius={2} />
-        {isCategorical && <Bar dataKey='completed' fill='var(--color-completed)' radius={2} />}
+        <Bar dataKey='planned' fill='var(--color-planned)' radius={0} />
+        {isCategorical && <Bar dataKey='completed' fill='var(--color-completed)' radius={0} />}
       </BarChart>
     </ChartContainer>
   )

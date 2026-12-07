@@ -59,6 +59,16 @@ import { Switch, SwitchThumb } from '@/components/ui/switch'
 import { CheckboxRoot } from '@/components/ui/checkbox'
 import { CheckboxGroup } from '@/components/ui/checkbox-group'
 import { FieldRoot, FieldLabel, FieldControl, FieldDescription } from '@/components/ui/field'
+import {
+  ColorPicker,
+  ColorPickerAlphaSlider,
+  ColorPickerArea,
+  ColorPickerHueSlider,
+  ColorPickerInput,
+  ColorPickerPopup,
+  ColorPickerPresets,
+  ColorPickerTrigger
+} from '@/components/ui/color-picker'
 import { FieldsetRoot, FieldsetLegend } from '@/components/ui/fieldset'
 import { Form } from '@/components/ui/form'
 import { Dropzone } from '@/components/ui/dropzone'
@@ -290,15 +300,18 @@ export function NumberFieldSpecimen({ size = 'default' }: { size?: string }) {
 
 export function OtpFieldSpecimen({ orientation }: { orientation: string }) {
   return (
-    <OTPField length={6}>
-      {[0, 1, 2].map((index) => (
-        <OTPFieldInput key={index} aria-label={`Character ${index + 1} of 6`} />
-      ))}
-      <OTPFieldSeparator orientation={orientation as 'horizontal' | 'vertical'} aria-hidden />
-      {[3, 4, 5].map((index) => (
-        <OTPFieldInput key={index} aria-label={`Character ${index + 1} of 6`} />
-      ))}
-    </OTPField>
+    <FieldRoot>
+      <FieldLabel>Verification code</FieldLabel>
+      <OTPField length={6}>
+        {[0, 1, 2].map((index) => (
+          <OTPFieldInput key={index} />
+        ))}
+        <OTPFieldSeparator orientation={orientation as 'horizontal' | 'vertical'} aria-hidden />
+        {[3, 4, 5].map((index) => (
+          <OTPFieldInput key={index} />
+        ))}
+      </OTPField>
+    </FieldRoot>
   )
 }
 
@@ -312,7 +325,9 @@ export function SelectSpecimen({ size }: { size: string }) {
         className='w-36'
         aria-label={`select ${size}`}
       >
-        <SelectValue placeholder='Pick fruit' />
+        <SelectValue placeholder='Pick fruit'>
+          {(value) => FRUITS.find((fruit) => fruit.value === value)?.label ?? 'Pick fruit'}
+        </SelectValue>
         <SelectIcon />
       </SelectTrigger>
       <SelectPortal>
@@ -330,6 +345,69 @@ export function SelectSpecimen({ size }: { size: string }) {
         </SelectPositioner>
       </SelectPortal>
     </Select>
+  )
+}
+
+/* ------------------------------------------------------------- Color Picker */
+
+export function ColorPickerSpecimen({
+  presentation = 'popover',
+  selection = 'both',
+  alpha = 'false',
+  size = 'default',
+  state
+}: {
+  presentation?: string
+  selection?: string
+  alpha?: string
+  size?: string
+  state?: string
+}) {
+  const isAlpha = alpha === 'true'
+  const common = {
+    selection: selection as React.ComponentProps<typeof ColorPicker>['selection'],
+    size: size as React.ComponentProps<typeof ColorPicker>['size'],
+    alpha: isAlpha,
+    defaultValue: isAlpha ? '#7357FFCC' : '#7357FF'
+  }
+  const parts = (
+    <>
+      <ColorPickerArea />
+      <ColorPickerHueSlider />
+      <ColorPickerAlphaSlider />
+      <ColorPickerInput />
+      <ColorPickerPresets />
+    </>
+  )
+
+  if (state === 'readonly') {
+    return (
+      <ColorPicker {...common} presentation='inline' readOnly className='w-56'>
+        {parts}
+      </ColorPicker>
+    )
+  }
+
+  if (presentation === 'inline') {
+    return (
+      <ColorPicker {...common} presentation='inline' className='w-56'>
+        {parts}
+      </ColorPicker>
+    )
+  }
+
+  return (
+    <ColorPicker
+      {...common}
+      presentation='popover'
+      className='w-56'
+      disabled={state === 'disabled'}
+      invalid={state === 'invalid'}
+      defaultOpen={state === 'open'}
+    >
+      <ColorPickerTrigger />
+      <ColorPickerPopup />
+    </ColorPicker>
   )
 }
 
@@ -428,10 +506,19 @@ export function CheckboxGroupSpecimen({ state = 'multiple values' }: { state?: s
 
 /* ----------------------------------------------------------- Field */
 
-export function FieldSpecimen({ state = 'filled' }: { state?: string }) {
+export function FieldSpecimen({
+  state = 'filled',
+  orientation = 'vertical'
+}: {
+  state?: string
+  orientation?: string
+}) {
+  const className = orientation === 'horizontal' ? 'w-full max-w-md' : 'w-64'
+  const fieldOrientation = orientation as 'vertical' | 'horizontal'
+
   if (state === 'invalid') {
     return (
-      <FieldRoot invalid className='w-64'>
+      <FieldRoot invalid orientation={fieldOrientation} className={className}>
         <FieldLabel className='text-destructive'>Email address</FieldLabel>
         <FieldControl value='invalid-email' aria-label='Email input' />
         <span data-slot='field-error' className='text-sm leading-normal font-medium text-destructive'>
@@ -442,7 +529,7 @@ export function FieldSpecimen({ state = 'filled' }: { state?: string }) {
   }
   if (state === 'disabled') {
     return (
-      <FieldRoot disabled className='w-64'>
+      <FieldRoot disabled orientation={fieldOrientation} className={className}>
         <FieldLabel>Email address</FieldLabel>
         <FieldControl placeholder='name@example.com' aria-label='Email input' />
         <FieldDescription>Editing is not available.</FieldDescription>
@@ -450,7 +537,7 @@ export function FieldSpecimen({ state = 'filled' }: { state?: string }) {
     )
   }
   return (
-    <FieldRoot className='w-64'>
+    <FieldRoot orientation={fieldOrientation} className={className}>
       <FieldLabel>Email address</FieldLabel>
       <FieldControl defaultValue='name@example.com' aria-label='Email input' />
       <FieldDescription>We never share your email.</FieldDescription>

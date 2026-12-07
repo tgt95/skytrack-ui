@@ -10,7 +10,6 @@ import {
   PopoverPortal,
   PopoverPositioner,
   PopoverPopup,
-  PopoverTitle,
   PopoverTrigger,
   type PopoverTriggerProps
 } from '@/components/ui/popover'

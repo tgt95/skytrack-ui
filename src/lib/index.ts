@@ -164,6 +164,29 @@ import {
 } from '@/components/ui/code-block-tree'
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@/components/ui/collapsible'
 import {
+  ColorPicker,
+  ColorPickerAlphaSlider,
+  ColorPickerArea,
+  ColorPickerHueSlider,
+  ColorPickerInput,
+  ColorPickerPopup,
+  ColorPickerPresets,
+  ColorPickerTrigger,
+  ColorSwatch,
+  ColorPickerAlphaSliderProps,
+  ColorPickerAreaProps,
+  ColorPickerHueSliderProps,
+  ColorPickerInputProps,
+  ColorPickerPopupProps,
+  ColorPickerPresentation,
+  ColorPickerPresetsProps,
+  ColorPickerProps,
+  ColorPickerSelection,
+  ColorPickerSize,
+  ColorPickerTriggerProps,
+  ColorSwatchProps
+} from '@/components/ui/color-picker'
+import {
   Combobox,
   ComboboxArrow,
   ComboboxBackdrop,
@@ -316,7 +339,8 @@ import {
   FieldLabel,
   FieldRoot,
   FieldRow,
-  FieldValidity
+  FieldValidity,
+  FieldOrientation
 } from '@/components/ui/field'
 import { FieldsetLegend, FieldsetRoot } from '@/components/ui/fieldset'
 import { FilterButton, FilterButtonOption, FilterButtonProps } from '@/components/ui/filter-button'
@@ -689,6 +713,15 @@ export {
   Collapsible,
   CollapsiblePanel,
   CollapsibleTrigger,
+  ColorPicker,
+  ColorPickerAlphaSlider,
+  ColorPickerArea,
+  ColorPickerHueSlider,
+  ColorPickerInput,
+  ColorPickerPopup,
+  ColorPickerPresets,
+  ColorPickerTrigger,
+  ColorSwatch,
   Combobox,
   ComboboxArrow,
   ComboboxBackdrop,
@@ -1052,6 +1085,18 @@ export type {
   CodeBlockTreeNodeContext,
   CodeBlockTreeNodeKind,
   CodeBlockTreeProps,
+  ColorPickerAlphaSliderProps,
+  ColorPickerAreaProps,
+  ColorPickerHueSliderProps,
+  ColorPickerInputProps,
+  ColorPickerPopupProps,
+  ColorPickerPresentation,
+  ColorPickerPresetsProps,
+  ColorPickerProps,
+  ColorPickerSelection,
+  ColorPickerSize,
+  ColorPickerTriggerProps,
+  ColorSwatchProps,
   ComboboxRootProps,
   ContextMenuItemVariantProps,
   DataTableColumnDef,
@@ -1077,6 +1122,7 @@ export type {
   EmptySize,
   EmptyTitleProps,
   EmptyVariant,
+  FieldOrientation,
   FilterButtonOption,
   FilterButtonProps,
   InlineEditInputProps,

@@ -24,7 +24,8 @@ import {
   BreadcrumbSeparator
 } from '@/components/ui/breadcrumb'
 import { Tabs, TabsList, TabsTab } from '@/components/ui/tabs'
-import { AccountFaqAccordion } from '../accordion-faq'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
+import { ACCORDION_API_ITEMS } from '../accordion-faq'
 import { Collapsible, CollapsibleTrigger, CollapsiblePanel } from '@/components/ui/collapsible'
 
 export const TAB_ITEMS = [
@@ -113,13 +114,22 @@ export function TabsSpecimen({
 /* ----------------------------------------------------------- Accordion */
 
 export function AccordionSpecimen({ state = 'multiple expansion' }: { state?: string }) {
-  const isSingle = state === 'single expansion'
-  const isCompact = state === 'compact'
+  const isMultiple = state === 'multiple expansion'
   const isDisabled = state === 'disabled'
+  const defaultValue = isMultiple ? ['single-expansion', 'multiple-expansion'] : ['single-expansion']
 
   return (
     <div key={state} className='w-full max-w-sm'>
-      <AccountFaqAccordion defaultOpen multiple={!isSingle} compact={isCompact} disabled={isDisabled} />
+      <Accordion defaultValue={defaultValue} multiple={isMultiple} disabled={isDisabled} className='w-full'>
+        {ACCORDION_API_ITEMS.map((item) => (
+          <AccordionItem key={item.value} value={item.value}>
+            <AccordionTrigger>{item.title}</AccordionTrigger>
+            <AccordionContent>
+              <div className='pb-4'>{item.answer}</div>
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
     </div>
   )
 }

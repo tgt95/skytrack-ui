@@ -12,7 +12,7 @@ const meta = {
 export default meta
 type Story = StoryObj
 
-export const CALENDAR: Story = {
+export const Calendar: Story = {
   name: 'CALENDAR',
   render: () => <VariantBlock name={'CALENDAR'}>{demo.variants[0].render()}</VariantBlock>
 }

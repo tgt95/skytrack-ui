@@ -68,7 +68,7 @@ export function MarkdownRenderer({ blocks }: { blocks: MarkdownBlock[] }) {
         switch (block.type) {
           case 'paragraph':
             return (
-              <p key={idx} className='text-base leading-relaxed text-muted-foreground'>
+              <p key={idx} className='text-base leading-6 text-muted-foreground'>
                 {renderInlineMarkdown(block.text)}
               </p>
             )
@@ -137,7 +137,7 @@ export function MarkdownRenderer({ blocks }: { blocks: MarkdownBlock[] }) {
               )
             }
             return (
-              <ul key={idx} className='list-disc pl-5 space-y-1 text-base text-muted-foreground leading-relaxed'>
+              <ul key={idx} className='list-disc pl-5 space-y-1 text-base text-muted-foreground leading-6'>
                 {block.items.map((it, itIdx) => (
                   <li key={itIdx}>{renderInlineMarkdown(it)}</li>
                 ))}

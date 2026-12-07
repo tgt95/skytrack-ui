@@ -287,6 +287,12 @@ export const designerTypePatternsByDemoId: Record<string, DesignerTypePattern[]>
   ],
   field: [
     pattern(
+      'Label placement',
+      'Stack the label above the control in narrow or multi-field forms; place it beside the control only when the set is short and labels stay easy to scan.',
+      ['Vertical alignment', 'Label above the control'],
+      ['Horizontal alignment', 'Label beside the control']
+    ),
+    pattern(
       'Field composition',
       'Keep each control, its label, and relevant supporting or error text together so people can understand and correct a value.',
       ['Default', 'Label and control'],

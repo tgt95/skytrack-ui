@@ -71,11 +71,21 @@ function unescapeSingle(raw) {
   })
 }
 
+// Storybook derives a story id by kebab-casing this export name, while the Sheet
+// builds its deep link from the display name. Uniform-case words are re-cased so
+// `BAR CHART` -> `BarChart` -> `bar-chart`; mixed-case words keep their internal
+// capitals so `ShowZero` -> `show-zero` and `IDs` -> `ids` stay unchanged.
+function toExportWord(word) {
+  const upper = word === word.toUpperCase()
+  const lower = word === word.toLowerCase()
+  return word[0].toUpperCase() + (upper || lower ? word.slice(1).toLowerCase() : word.slice(1))
+}
+
 function toExportName(name, taken) {
   let base = name
     .split(/[^a-zA-Z0-9]+/)
     .filter(Boolean)
-    .map((w) => w[0].toUpperCase() + w.slice(1))
+    .map(toExportWord)
     .join('')
   if (!base || /^[0-9]/.test(base)) base = `Variant${base}`
   if (base === '_') base = 'Variant'

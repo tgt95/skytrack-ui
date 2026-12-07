@@ -67,6 +67,7 @@ Field exports the following parts:
 
 Supported states include:
 
+- `orientation`: `vertical` (default) stacks the label above the control; `horizontal` places them side by side in a two-column grid.
 - `size`: Available in `xs`, `sm`, `default`, and `lg` on `FieldControl`.
 - `data-invalid`: Triggered when form or control validation fails, rendering destructive borders and displaying `FieldError`.
 - `data-disabled`: Propagates to labels and inputs with muted opacity and `cursor-not-allowed`.

@@ -52,7 +52,7 @@ jsdom, and it carries the a11y gate — a new axe finding fails the run unless i
 
 - size stays around 1 MB (the 14 MB regression came from shipping the showcase `public/` assets);
 - `npm pack --dry-run` file list is `dist-lib`, `README.md`, `package.json` only;
-- `verify:lib` reports the full export surface (56 component subpaths + root + `styles.css`);
+- `verify:lib` reports the full export surface (61 component subpaths + root + `styles.css`);
 - `test:consumer` passes both `moduleResolution: bundler` and `node16`.
 
 ## 3. Docs surfaces
@@ -60,7 +60,7 @@ jsdom, and it carries the a11y gate — a new axe finding fails the run unless i
 | Surface | Command | Output |
 |---|---|---|
 | Component showcase (site) | `npm run build:site` | `site/` |
-| Storybook | `npm run build-storybook` | `storybook-static/`, one page per component (63 pages: 56 components + 7 UI shells) |
+| Storybook | `npm run build-storybook` | `storybook-static/`, one page per component (68 pages: 61 components + 7 UI shells) |
 | Design guide copy | `npm run sync:guide` | writes into the workspace design guide; review the diff before committing |
 
 A component is only "shipped" when it has a demo (`src/demos/<id>.demo.tsx`), a generated story

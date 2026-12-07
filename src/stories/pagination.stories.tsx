@@ -14,12 +14,12 @@ const meta = {
 export default meta
 type Story = StoryObj
 
-export const PAGENAVIGATION: Story = {
+export const PageNavigation: Story = {
   name: 'PAGE NAVIGATION',
   render: () => <VariantBlock name={'PAGE NAVIGATION'}>{demo.variants[0].render()}</VariantBlock>
 }
 
-export const TABLEPAGINATION: Story = {
+export const TablePagination: Story = {
   name: 'TABLE PAGINATION',
   render: () => <VariantBlock name={'TABLE PAGINATION'}>{demo.variants[1].render()}</VariantBlock>
 }

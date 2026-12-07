@@ -19,12 +19,12 @@ const meta = {
 export default meta
 type Story = StoryObj
 
-export const NestedJSON: Story = {
+export const NestedJson: Story = {
   name: 'Nested JSON',
   render: () => <VariantBlock name={'Nested JSON'}>{demo.variants[0].render()}</VariantBlock>
 }
 
-export const CustomJSX: Story = {
+export const CustomJsx: Story = {
   name: 'Custom JSX',
   render: () => <VariantBlock name={'Custom JSX'}>{demo.variants[1].render()}</VariantBlock>
 }
@@ -39,7 +39,7 @@ export const ExpandAllByDefault: Story = {
   render: () => <VariantBlock name={'Expand all by default'}>{demo.variants[3].render()}</VariantBlock>
 }
 
-export const InvalidJSON: Story = {
+export const InvalidJson: Story = {
   name: 'Invalid JSON',
   render: () => <VariantBlock name={'Invalid JSON'}>{demo.variants[4].render()}</VariantBlock>
 }

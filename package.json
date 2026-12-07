@@ -111,6 +111,11 @@
       "import": "./dist-lib/collapsible.js",
       "default": "./dist-lib/collapsible.js"
     },
+    "./color-picker": {
+      "types": "./dist-lib/components/ui/color-picker.d.ts",
+      "import": "./dist-lib/color-picker.js",
+      "default": "./dist-lib/color-picker.js"
+    },
     "./combobox": {
       "types": "./dist-lib/components/ui/combobox.d.ts",
       "import": "./dist-lib/combobox.js",
@@ -336,11 +341,12 @@
     "dev": "vite",
     "build": "tsc -p tsconfig.json && vite build",
     "typecheck": "tsc -p tsconfig.json",
-    "lint": "node scripts/lint-ui-practices.mjs && node scripts/sync-sheet-specs.mjs",
+    "lint": "node scripts/generate-sheet-specs.mjs --check && node scripts/lint-ui-practices.mjs && node scripts/sync-sheet-specs.mjs",
     "guardrails": "node scripts/architecture-guardrails.cjs",
     "guardrails:selftest": "node scripts/architecture-guardrails.cjs --self-test",
     "sync:sheet": "node scripts/sync-sheet-specs.mjs",
-    "test": "vitest run",
+    "generate:sheet-specs": "node scripts/generate-sheet-specs.mjs",
+    "test": "vitest run && node scripts/generate-sheet-specs.test.mjs",
     "a11y": "vitest run src/showcase/component-a11y.test.tsx",
     "a11y:baseline": "A11Y_WRITE_BASELINE=1 vitest run src/showcase/component-a11y.test.tsx",
     "preview": "vite preview",
@@ -391,9 +397,11 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.1",
     "axe-core": "^4.14.0",
+    "html-to-image": "^1.11.13",
     "jsdom": "^31.0.0",
     "prettier": "^3.9.9",
     "react": "^19.3.0",
+    "react-docgen-typescript": "^2.4.0",
     "react-dom": "^19.3.0",
     "storybook": "^10.6.1",
     "tailwindcss": "^4.3.3",

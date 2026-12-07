@@ -14,12 +14,12 @@ const meta = {
 export default meta
 type Story = StoryObj
 
-export const HORIZONTAL: Story = {
+export const Horizontal: Story = {
   name: 'HORIZONTAL',
   render: () => <VariantBlock name={'HORIZONTAL'}>{demo.variants[0].render()}</VariantBlock>
 }
 
-export const VERTICALWITHERROR: Story = {
+export const VerticalWithError: Story = {
   name: 'VERTICAL WITH ERROR',
   render: () => <VariantBlock name={'VERTICAL WITH ERROR'}>{demo.variants[1].render()}</VariantBlock>
 }

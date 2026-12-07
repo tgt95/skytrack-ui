@@ -26,22 +26,32 @@ export const CustomValidationOnChangeDebounced: Story = {
   )
 }
 
+export const VerticalAlignment: Story = {
+  name: 'Vertical alignment',
+  render: () => <VariantBlock name={'Vertical alignment'}>{demo.variants[2].render()}</VariantBlock>
+}
+
+export const HorizontalAlignment: Story = {
+  name: 'Horizontal alignment',
+  render: () => <VariantBlock name={'Horizontal alignment'}>{demo.variants[3].render()}</VariantBlock>
+}
+
 export const Validity: Story = {
   name: 'Validity',
-  render: () => <VariantBlock name={'Validity'}>{demo.variants[2].render()}</VariantBlock>
+  render: () => <VariantBlock name={'Validity'}>{demo.variants[4].render()}</VariantBlock>
 }
 
 export const Disabled: Story = {
   name: 'Disabled',
-  render: () => <VariantBlock name={'Disabled'}>{demo.variants[3].render()}</VariantBlock>
+  render: () => <VariantBlock name={'Disabled'}>{demo.variants[5].render()}</VariantBlock>
 }
 
 export const FieldItem: Story = {
   name: 'Field.Item',
-  render: () => <VariantBlock name={'Field.Item'}>{demo.variants[4].render()}</VariantBlock>
+  render: () => <VariantBlock name={'Field.Item'}>{demo.variants[6].render()}</VariantBlock>
 }
 
 export const WithInput: Story = {
   name: 'With Input',
-  render: () => <VariantBlock name={'With Input'}>{demo.variants[5].render()}</VariantBlock>
+  render: () => <VariantBlock name={'With Input'}>{demo.variants[7].render()}</VariantBlock>
 }

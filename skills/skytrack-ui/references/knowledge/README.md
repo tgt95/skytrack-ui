@@ -8,7 +8,7 @@ Canonical, versioned guidance for each public SkyTrack UI component family. The 
 **Developer showcase sheets:** Overview · Usage · Anatomy · Variants & states · Accessibility · API & examples
 **Designer showcase sheets:** Usage · Types · Behavior · Layout · Accessibility · Content (show only when applicable)
 
-Each Developer sheet pairs its written guidance and verified JSX snippet with a compiled, interactive example from the named demo variant. Designer sheets pair practical guidance with an interactive example and relevant official references. The showcase exposes 61 component entries using 61 source demo files; `calendar` reuses the standalone month grid from `date-picker`. The Pattern view separately catalogs 26 workflow patterns. See [`components/_template.md`](components/_template.md) for the Developer page contract.
+Each Developer sheet pairs its written guidance and verified JSX snippet with a compiled, interactive example from the named demo variant. Designer sheets pair practical guidance with an interactive example and relevant official references. The showcase exposes 62 component entries using 62 source demo files; `calendar` reuses the standalone month grid from `date-picker`. The Pattern view separately catalogs 26 workflow patterns. See [`components/_template.md`](components/_template.md) for the Developer page contract.
 
 The showcase opens in the Designer edition for product/UX designers and provides a filled audience tab in the top-right header. The existing Developer edition remains available with its original six tabs. Designer pages are indexed separately in [`designer/README.md`](designer/README.md), with component-specific JSX examples in applicable Do/Don't guidance.
 

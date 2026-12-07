@@ -180,12 +180,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 }
 ```
 
-There are 61 component subpaths: `accordion`, `alert`, `alert-dialog`, `attachment`,
+There are 62 component subpaths: `accordion`, `alert`, `alert-dialog`, `attachment`,
 `autocomplete`, `avatar`, `badge`, `breadcrumb`, `button`, `calendar`, `card`, `chart`, `checkbox`,
-`checkbox-group`, `choice-button`, `code-block`, `code-block-tree`, `collapsible`, `combobox`,
-`command`, `context-menu`, `data-table`, `date-picker`, `dialog`, `drawer`, `dropzone`, `empty`,
-`field`, `fieldset`, `filter-button`, `form`, `inline-edit`, `input`, `menu`, `menubar`, `meter`,
-`navigation-menu`, `number-field`, `otp-field`, `page-header`, `pagination`, `popover`,
+`checkbox-group`, `choice-button`, `code-block`, `code-block-tree`, `collapsible`, `color-picker`,
+`combobox`, `command`, `context-menu`, `data-table`, `date-picker`, `dialog`, `drawer`, `dropzone`,
+`empty`, `field`, `fieldset`, `filter-button`, `form`, `inline-edit`, `input`, `menu`, `menubar`,
+`meter`, `navigation-menu`, `number-field`, `otp-field`, `page-header`, `pagination`, `popover`,
 `preview-card`, `progress`, `progress-indicator`, `radio`, `resizable`, `scroll-area`, `search`,
 `select`, `separator`, `sidebar`, `slider`, `split-button`, `switch`, `tabs`, `toast`, `toggle`,
 `toggle-group`, `toolbar`, `tooltip`.

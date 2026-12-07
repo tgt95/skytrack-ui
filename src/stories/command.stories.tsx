@@ -12,12 +12,12 @@ const meta = {
 export default meta
 type Story = StoryObj
 
-export const COMMANDPALETTE: Story = {
+export const CommandPalette: Story = {
   name: 'COMMAND PALETTE',
   render: () => <VariantBlock name={'COMMAND PALETTE'}>{demo.variants[0].render()}</VariantBlock>
 }
 
-export const INLINE: Story = {
+export const Inline: Story = {
   name: 'INLINE',
   render: () => <VariantBlock name={'INLINE'}>{demo.variants[1].render()}</VariantBlock>
 }

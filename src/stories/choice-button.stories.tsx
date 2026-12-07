@@ -9,8 +9,7 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component:
-          'Chip-like radio choices in a ChoiceGroup. Exactly one option is checked and shows a checkmark on a filled surface.'
+        component: 'Chip-like radio choices with shared sizes, two selected appearances, and an optional checkmark.'
       }
     }
   }
@@ -37,4 +36,9 @@ export const DisabledChoice: Story = {
 export const VerticalGroup: Story = {
   name: 'Vertical group',
   render: () => <VariantBlock name={'Vertical group'}>{demo.variants[3].render()}</VariantBlock>
+}
+
+export const SizesAndSelectedVariants: Story = {
+  name: 'Sizes and selected variants',
+  render: () => <VariantBlock name={'Sizes and selected variants'}>{demo.variants[4].render()}</VariantBlock>
 }

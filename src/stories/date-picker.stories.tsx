@@ -12,22 +12,22 @@ const meta = {
 export default meta
 type Story = StoryObj
 
-export const DEFAULT: Story = {
+export const Default: Story = {
   name: 'DEFAULT',
   render: () => <VariantBlock name={'DEFAULT'}>{demo.variants[0].render()}</VariantBlock>
 }
 
-export const CALENDAR: Story = {
+export const Calendar: Story = {
   name: 'CALENDAR',
   render: () => <VariantBlock name={'CALENDAR'}>{demo.variants[1].render()}</VariantBlock>
 }
 
-export const DATERANGE: Story = {
+export const DateRange: Story = {
   name: 'DATE RANGE',
   render: () => <VariantBlock name={'DATE RANGE'}>{demo.variants[2].render()}</VariantBlock>
 }
 
-export const WEEK: Story = {
+export const Week: Story = {
   name: 'WEEK',
   render: () => <VariantBlock name={'WEEK'}>{demo.variants[3].render()}</VariantBlock>
 }

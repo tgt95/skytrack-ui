@@ -206,8 +206,9 @@ function YearSelector({ monthDate }: { monthDate: Date }) {
   )
 }
 
-function CalendarMonthCaption({ calendarMonth, className, children, ...props }: MonthCaptionProps) {
+function CalendarMonthCaption({ calendarMonth, displayIndex, className, children, ...props }: MonthCaptionProps) {
   const monthDate = calendarMonth.date
+  void displayIndex
 
   return (
     <div {...props} className={cn(className, 'flex h-9 items-center justify-center gap-1')}>
@@ -244,7 +245,7 @@ function CalendarNextMonthButton({ className, ...props }: NextMonthButtonProps) 
   )
 }
 
-function CalendarDayButton({ day, modifiers, ...props }: DayButtonProps) {
+function CalendarDayButton({ day, modifiers, displayIndex, ...props }: DayButtonProps & { displayIndex?: number }) {
   const buttonRef = React.useRef<HTMLButtonElement>(null)
 
   React.useEffect(() => {
@@ -252,6 +253,7 @@ function CalendarDayButton({ day, modifiers, ...props }: DayButtonProps) {
   }, [modifiers.focused])
 
   void day
+  void displayIndex
 
   return <Button ref={buttonRef} variant='ghost' size='default' {...props} />
 }

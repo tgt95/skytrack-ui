@@ -22,7 +22,10 @@ Use Field to keep a control’s visible label, supporting instructions, and vali
 
 ## Types
 
-Keep the control, label, and supporting or error message together as one field.
+Keep the control, label, and supporting or error message together as one field, then choose where the label sits:
+
+- **Vertical placement:** The label sits above the control. Use it by default, and always in narrow or multi-field forms.
+- **Horizontal placement:** The label sits beside the control. Use it for short, uniform sets where labels stay easy to scan; supporting text and errors stay under the control.
 
 ## Behavior
 

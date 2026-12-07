@@ -135,7 +135,7 @@ import { Toggle } from '@/components/ui/toggle'
 import { Separator } from '@/components/ui/separator'
 import { Badge } from '@/components/ui/badge'
 import { Menu, MenuItem, MenuPortal, MenuPopup, MenuPositioner, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
-import { AccountFaqAccordion } from './accordion-faq'
+import { AccordionApiExample } from './accordion-faq'
 import miniProA8miniSvg from './images/MiniPro_A8mini_blueprint_static.svg?raw'
 
 const miniProA8mini = miniProA8miniSvg
@@ -1008,9 +1008,9 @@ export function OverviewStyle({ className = '' }: { className?: string }) {
         </Tabs>
       </Card>
 
-      {/* Accordion FAQ */}
+      {/* Accordion API example */}
       <Card>
-        <AccountFaqAccordion />
+        <AccordionApiExample />
         <div className='flex gap-2'>
           <Button variant='outline' className='flex-1'>
             Contact Support

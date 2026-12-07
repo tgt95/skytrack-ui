@@ -22,7 +22,7 @@ Use Accordion when people need to scan related topics and reveal details without
 
 ## Types
 
-Choose a single-open, multi-open, or compact disclosure according to whether people need to compare sections or focus on one at a time.
+Choose a single-open or multi-open accordion according to whether people need to compare sections or focus on one at a time.
 
 ## Behavior
 

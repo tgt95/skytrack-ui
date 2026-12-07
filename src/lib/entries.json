@@ -112,6 +112,15 @@
       "Collapsible",
       "CollapsiblePanel",
       "CollapsibleTrigger",
+      "ColorPicker",
+      "ColorPickerAlphaSlider",
+      "ColorPickerArea",
+      "ColorPickerHueSlider",
+      "ColorPickerInput",
+      "ColorPickerPopup",
+      "ColorPickerPresets",
+      "ColorPickerTrigger",
+      "ColorSwatch",
       "Combobox",
       "ComboboxArrow",
       "ComboboxBackdrop",
@@ -474,6 +483,18 @@
       "CodeBlockTreeNodeContext",
       "CodeBlockTreeNodeKind",
       "CodeBlockTreeProps",
+      "ColorPickerAlphaSliderProps",
+      "ColorPickerAreaProps",
+      "ColorPickerHueSliderProps",
+      "ColorPickerInputProps",
+      "ColorPickerPopupProps",
+      "ColorPickerPresentation",
+      "ColorPickerPresetsProps",
+      "ColorPickerProps",
+      "ColorPickerSelection",
+      "ColorPickerSize",
+      "ColorPickerTriggerProps",
+      "ColorSwatchProps",
       "ComboboxRootProps",
       "ContextMenuItemVariantProps",
       "DataTableColumnDef",
@@ -499,6 +520,7 @@
       "EmptySize",
       "EmptyTitleProps",
       "EmptyVariant",
+      "FieldOrientation",
       "FilterButtonOption",
       "FilterButtonProps",
       "InlineEditInputProps",
@@ -756,6 +778,34 @@
       "types": [],
       "prefix": "Collapsible"
     },
+    "./color-picker": {
+      "values": [
+        "ColorPicker",
+        "ColorPickerAlphaSlider",
+        "ColorPickerArea",
+        "ColorPickerHueSlider",
+        "ColorPickerInput",
+        "ColorPickerPopup",
+        "ColorPickerPresets",
+        "ColorPickerTrigger",
+        "ColorSwatch"
+      ],
+      "types": [
+        "ColorPickerAlphaSliderProps",
+        "ColorPickerAreaProps",
+        "ColorPickerHueSliderProps",
+        "ColorPickerInputProps",
+        "ColorPickerPopupProps",
+        "ColorPickerPresentation",
+        "ColorPickerPresetsProps",
+        "ColorPickerProps",
+        "ColorPickerSelection",
+        "ColorPickerSize",
+        "ColorPickerTriggerProps",
+        "ColorSwatchProps"
+      ],
+      "prefix": "ColorPicker"
+    },
     "./combobox": {
       "values": [
         "Combobox",
@@ -926,7 +976,7 @@
         "FieldRow",
         "FieldValidity"
       ],
-      "types": [],
+      "types": ["FieldOrientation"],
       "prefix": "Field"
     },
     "./fieldset": {

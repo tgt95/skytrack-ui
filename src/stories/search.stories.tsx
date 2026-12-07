@@ -16,17 +16,17 @@ const meta = {
 export default meta
 type Story = StoryObj
 
-export const DEFAULTWITHCLEAR: Story = {
+export const DefaultWithClear: Story = {
   name: 'DEFAULT WITH CLEAR',
   render: () => <VariantBlock name={'DEFAULT WITH CLEAR'}>{demo.variants[0].render()}</VariantBlock>
 }
 
-export const FLUID: Story = {
+export const Fluid: Story = {
   name: 'FLUID',
   render: () => <VariantBlock name={'FLUID'}>{demo.variants[1].render()}</VariantBlock>
 }
 
-export const DISABLED: Story = {
+export const Disabled: Story = {
   name: 'DISABLED',
   render: () => <VariantBlock name={'DISABLED'}>{demo.variants[2].render()}</VariantBlock>
 }

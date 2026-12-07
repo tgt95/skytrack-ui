@@ -32,6 +32,20 @@ for (const [filePath, content] of Object.entries(markdownFiles)) {
   guidelinesBySlug[fallbackSlug] = parseGuidelineMarkdown(content, fallbackSlug)
 }
 
+const componentMarkdownFiles = import.meta.glob<string>(
+  '../../../skills/skytrack-ui/references/knowledge/components/*.md',
+  { query: '?raw', import: 'default', eager: true }
+)
+
+export const componentGuidelinesBySlug: Record<string, ParsedGuideline> = {}
+
+for (const [filePath, content] of Object.entries(componentMarkdownFiles)) {
+  const filename = filePath.split('/').pop()
+  if (!filename || filename === 'README.md') continue
+  const fallbackSlug = filename.replace('.md', '')
+  componentGuidelinesBySlug[fallbackSlug] = parseGuidelineMarkdown(content, fallbackSlug)
+}
+
 export const designerGuidelinesBySlug: Record<string, ParsedGuideline> = {}
 
 for (const [filePath, content] of Object.entries(designerMarkdownFiles)) {

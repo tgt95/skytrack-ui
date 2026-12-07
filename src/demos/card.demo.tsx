@@ -13,13 +13,13 @@ import {
 import { Badge } from '@/components/ui/badge'
 import type { DemoMeta } from '@/showcase/demo'
 
-function CardExample({ size }: { size: 'sm' | 'md' | 'lg' }) {
+function CardExample({ size, label }: { size: 'sm' | 'md' | 'lg'; label?: string }) {
   const titleId = `card-title-${size}`
   return (
     <Card size={size} aria-labelledby={titleId} className='w-full max-w-xl'>
       <CardHeader>
         <CardHeading>
-          <CardTitle id={titleId}>Mission result</CardTitle>
+          <CardTitle id={titleId}>{label ?? 'Mission result'}</CardTitle>
           <CardToolbar aria-label='Mission actions'>
             <Button size={size === 'lg' ? 'lg' : 'sm'} variant='outline'>
               <ExportIcon />
@@ -91,9 +91,9 @@ export const demo: DemoMeta = {
       name: 'Sizes',
       render: () => (
         <div className='grid w-full gap-4 xl:grid-cols-3'>
-          <CardExample size='sm' />
-          <CardExample size='md' />
-          <CardExample size='lg' />
+          <CardExample size='sm' label='Mission result (sm)' />
+          <CardExample size='md' label='Mission result (md)' />
+          <CardExample size='lg' label='Mission result (lg)' />
         </div>
       )
     },

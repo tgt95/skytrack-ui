@@ -14,32 +14,32 @@ const meta = {
 export default meta
 type Story = StoryObj
 
-export const BARCHART: Story = {
+export const BarChart: Story = {
   name: 'BAR CHART',
   render: () => <VariantBlock name={'BAR CHART'}>{demo.variants[0].render()}</VariantBlock>
 }
 
-export const LINECHART: Story = {
+export const LineChart: Story = {
   name: 'LINE CHART',
   render: () => <VariantBlock name={'LINE CHART'}>{demo.variants[1].render()}</VariantBlock>
 }
 
-export const STACKEDBAR: Story = {
+export const StackedBar: Story = {
   name: 'STACKED BAR',
   render: () => <VariantBlock name={'STACKED BAR'}>{demo.variants[2].render()}</VariantBlock>
 }
 
-export const AREACHART: Story = {
+export const AreaChart: Story = {
   name: 'AREA CHART',
   render: () => <VariantBlock name={'AREA CHART'}>{demo.variants[3].render()}</VariantBlock>
 }
 
-export const PIECHART: Story = {
+export const PieChart: Story = {
   name: 'PIE CHART',
   render: () => <VariantBlock name={'PIE CHART'}>{demo.variants[4].render()}</VariantBlock>
 }
 
-export const SCATTERCHART: Story = {
+export const ScatterChart: Story = {
   name: 'SCATTER CHART',
   render: () => <VariantBlock name={'SCATTER CHART'}>{demo.variants[5].render()}</VariantBlock>
 }

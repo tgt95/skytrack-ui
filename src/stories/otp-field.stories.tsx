@@ -19,7 +19,7 @@ export const Demo: Story = {
   render: () => <VariantBlock name={'Demo'}>{demo.variants[0].render()}</VariantBlock>
 }
 
-export const LabelingAnOTPField: Story = {
+export const LabelingAnOtpField: Story = {
   name: 'Labeling an OTP field',
   render: () => <VariantBlock name={'Labeling an OTP field'}>{demo.variants[1].render()}</VariantBlock>
 }
