@@ -114,7 +114,7 @@ const tabsTabVariants = cva(
     variants: {
       variant: {
         line: 'rounded-none data-active:text-primary',
-        filled: 'data-active:border data-active:border-border data-active:bg-background data-active:text-foreground',
+        filled: 'data-active:border data-active:border-border data-active:bg-background dark:data-active:bg-secondary data-active:text-foreground data-active:shadow-xs',
         pill: 'data-active:bg-secondary data-active:text-secondary-foreground dark:hover:bg-secondary/40 hover:bg-secondary/80'
       },
       size: {

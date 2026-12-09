@@ -4,7 +4,19 @@ Changes to the SkyTrack UI component package. The package is private (see `DR-03
 as a locally built tarball, so entries describe what changed in `dist-lib` and in the docs surfaces
 that ship with it.
 
+This file is the single source for the showcase `Changelogs` view. Draft entries from commit history
+with `npm run changelog:draft` (print) or `npm run changelog:write` (append), then edit the wording.
+Cut the current section for a release with `npm run changelog:cut -- <version>`. Format:
+
+- `## Unreleased` for changes not yet released, or `## [<version>] - YYYY-MM-DD` for a release.
+- `### Added`, `### Changed`, `### Fixed`, `### Accessibility`, and `### Docs` groups.
+- One `-` bullet per user-visible change; wrapped bullets continue on an indented line.
+
 ## Unreleased
+
+## [0.1.6] - 2026-12-07
+
+<!-- release-base:995d4b9 -->
 
 ### Added
 

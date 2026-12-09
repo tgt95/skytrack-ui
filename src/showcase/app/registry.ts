@@ -39,7 +39,8 @@ export const VIEWS = [
   ['components', 'Components'],
   ['sheet', 'Sheet'],
   ['showcase', 'Showcase'],
-  ['pattern', 'Patterns']
+  ['pattern', 'Patterns'],
+  ['changelog', 'Changelogs']
 ] as const
 
 /** `Overview` and `Dashboard` are two tabs of the merged `showcase` route, not routes of their own. */

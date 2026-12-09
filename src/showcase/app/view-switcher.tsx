@@ -18,9 +18,9 @@ import { VIEWS, type View } from './registry'
 const VIEW_ITEMS = VIEWS.map(([value, label]) => ({ value, label }))
 
 /**
- * Switches the showcase view. The four labels plus the search field and audience tabs do not fit
- * a 390 px header, so below `sm` the same four options collapse into a select that always shows
- * the current view instead of a 72 px window onto the toggle row.
+ * Switches the showcase view. The view labels plus the search field and audience tabs do not fit
+ * a 390 px header, so below `sm` the same options collapse into a select that always shows the
+ * current view instead of a 72 px window onto the toggle row.
  */
 export function ViewSwitcher({ view, onSelect }: { view: View; onSelect: (view: View) => void }) {
   return (

@@ -145,7 +145,7 @@ function Card({ children, className = '' }: { children: React.ReactNode; classNa
   return (
     <div className={`relative ${className}`}>
       <div
-        className={`flex h-full flex-col gap-4 border border-border bg-card p-6 text-card-foreground ${className}`}
+        className={`flex h-full flex-col gap-4 border border-border bg-card p-6 text-card-foreground shadow-xs ${className}`}
         // [clip-path:polygon(0_0,100%_0,100%_calc(100%-16px),calc(100%-16px)_100%,0_100%)]
         // bg-size-[5px_5px] bg-[linear-gradient(45deg,var(--border)_12.50%,transparent_12.50%,transparent_50%,var(--border)_50%,var(--border)_62.50%,transparent_62.50%,transparent_100%)]
       >

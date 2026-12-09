@@ -64,8 +64,11 @@ function FilterButton({
   disabled,
   ...props
 }: FilterButtonProps) {
+  const [open, setOpen] = React.useState(false)
+
   const toggleOption = (optionValue: string, checked: boolean) => {
     onValueChange(checked ? [...value, optionValue] : value.filter((current) => current !== optionValue))
+    setOpen(false)
   }
 
   const trigger = (
@@ -87,7 +90,7 @@ function FilterButton({
   }
 
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={setOpen}>
       {value.length > 0 ? (
         <SplitButton variant={variant} size={size} disabled={disabled} role='group' aria-label={title}>
           {trigger}

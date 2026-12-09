@@ -22,9 +22,10 @@ Published to the `gh-pages` branch by `npm run deploy:pages`:
 - Showcase app (`src/showcase/App.tsx`): <https://tgt95.github.io/skytrack-ui/>
 - Storybook (docs, stories, a11y panel): <https://tgt95.github.io/skytrack-ui/storybook/>
 
-The showcase has four views: **Components** (live demos), **Sheet** (tokens plus each
-component's library-defined design axes and selected states, grouped per component),
-**Style overview** and **Dashboard**.
+The showcase has five views: **Components** (live demos), **Sheet** (tokens plus each
+component's library-defined design axes and selected states, grouped per component), **Showcase**
+(style overview and dashboard), **Patterns**, and **Changelogs** (release notes parsed from
+`CHANGELOG.md`).
 
 ```bash
 npm run build:site     # writes site/ (git-ignored): showcase at the root, Storybook in storybook/
@@ -277,6 +278,24 @@ npm run pack:local     # build:lib + npm pack -> dist-lib-tarball/
 npm run test:consumer  # install the tarball in an isolated offline project and use it
 npm run sync:guide     # sync source changes to ../skytrack-design-guide
 ```
+
+### Changelog and release notes
+
+`CHANGELOG.md` is the single source for the showcase **Changelogs** view. The view imports the file
+raw at build time, so a deployed showcase shows the changelog from that commit.
+
+```bash
+npm run changelog:draft              # print entries since the last version bump
+npm run changelog:write              # append new entries under ## Unreleased
+npm run changelog:cut -- <version>   # rename Unreleased to ## [version] - YYYY-MM-DD
+```
+
+`changelog:draft` maps conventional commits to Added / Changed / Fixed / Accessibility / Docs,
+prints the source commits, and lists skipped internal or non-conventional commits. Review the draft
+before writing: commit subjects are a starting point, not finished release copy. `changelog:cut`
+refuses a version that differs from `package.json` and records the released commit as the next draft
+base. The showcase view orders releases newest first, with `Unreleased` first when it has entries.
+Release order lives in [`docs/RELEASE.md`](docs/RELEASE.md#6-version-changelog-record).
 
 ## Dual-repository sync (`skytrack-design-guide`)
 

@@ -155,7 +155,7 @@ function DesignerTypeGallery({ demoId, demo }: { demoId: string; demo?: DemoMeta
                     <h5 className='text-xs sub-heading'>{example.label}</h5>
                     <Badge size='sm' count='Try it' />
                   </div>
-                  <div className='flex min-h-80 min-w-0 max-w-full gap-3 flex-1 flex-wrap items-center justify-center overflow-x-auto rounded-(--radius) border border-border bg-sidebar p-4'>
+                  <div className='flex min-h-80 min-w-0 max-w-full gap-3 flex-1 flex-wrap items-center justify-center overflow-x-auto rounded-(--radius) border border-border bg-(--canvas) p-4'>
                     {previewContent ? (
                       <DesignerPreviewBoundary key={exampleKey}>{previewContent}</DesignerPreviewBoundary>
                     ) : (
@@ -217,7 +217,7 @@ export function DesignerGuidelineSheet({ guideline, demo, allDemos, practices }:
                           <span className='truncate text-xs sub-heading'>Interactive example</span>
                           <Badge size='sm' count='Try it' />
                         </div>
-                        <div className='flex min-h-80 w-full min-w-0 flex-wrap items-center justify-center gap-4 overflow-x-auto bg-sidebar p-4'>
+                        <div className='flex min-h-80 w-full min-w-0 flex-wrap items-center justify-center gap-4 overflow-x-auto bg-(--canvas) p-4'>
                           {liveVariant ? (
                             <DesignerPreviewBoundary key={liveVariant.name}>
                               {liveVariant.render()}
@@ -245,7 +245,7 @@ export function DesignerGuidelineSheet({ guideline, demo, allDemos, practices }:
                           <span className='truncate text-xs sub-heading'>Interactive example</span>
                           <Badge size='sm' count='Try it' />
                         </div>
-                        <div className='flex min-h-80 w-full min-w-0 flex-wrap items-center justify-center gap-4 overflow-x-auto bg-sidebar p-4'>
+                        <div className='flex min-h-80 w-full min-w-0 flex-wrap items-center justify-center gap-4 overflow-x-auto bg-(--canvas) p-4'>
                           {liveVariant ? (
                             <DesignerPreviewBoundary key={liveVariant.name}>
                               {liveVariant.render()}

@@ -14,6 +14,7 @@ import { Sheet } from './sheet'
 import { OverviewStyle } from './overview-style'
 import { OverviewDashboard } from './overview-dashboard'
 import { PatternLibrary } from './pattern-library'
+import { ChangelogPage } from './changelog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
@@ -257,7 +258,7 @@ export function App () {
                       className='overflow-hidden rounded-(--radius) border border-border bg-card text-left hover:border-primary/60 cursor-pointer focus-visible:outline-2 focus-visible:outline-primary'
                     >
                       <div
-                        className={`showcase-thumbnail thumbnail-${d.id} flex h-64 items-center justify-center overflow-hidden bg-muted/30 p-6`}
+                        className={`showcase-thumbnail thumbnail-${d.id} flex h-64 items-center justify-center overflow-hidden bg-(--canvas) p-6`}
                       >
                         <div
                           className={`pointer-events-none flex w-full items-center justify-center ${
@@ -286,15 +287,11 @@ export function App () {
       )
     ) : view === 'pattern' ? (
       <PatternLibrary query={query} audience={selectedAudience} onClearSearch={() => setQuery('')} />
+    ) : view === 'changelog' ? (
+      <ChangelogPage />
     ) : (
       <Sheet className='mx-auto bg-(--canvas) px-8 py-10' />
     )
-
-  const renderShowcasePanel = (panel: ShowcasePanel) => (
-    <div className='mx-auto max-w-7xl px-8 py-10'>
-      {panel === 'overview' ? <OverviewStyle /> : <OverviewDashboard />}
-    </div>
-  )
 
   return (
     <SidebarProvider className='min-h-screen w-full bg-background'>
@@ -346,7 +343,6 @@ export function App () {
           </SidebarContent>
         </Sidebar>
       )}
-
       <Tabs
         value={view === 'showcase' ? showcasePanel : audience}
         onValueChange={(value) => {
@@ -475,11 +471,15 @@ export function App () {
           <TabsPanel value='developer' className='min-w-0 outline-none'>
             {renderViewContent('developer')}
           </TabsPanel>
-          <TabsPanel value='overview' className='min-w-0 outline-none bg-muted'>
-            {renderShowcasePanel('overview')}
+          <TabsPanel value='overview' className='min-w-0 outline-none bg-(--canvas)'>
+            <div className='mx-auto max-w-7xl px-8 py-10'>
+              <OverviewStyle />
+            </div>
           </TabsPanel>
           <TabsPanel value='dashboard' className='min-w-0 outline-none'>
-            {renderShowcasePanel('dashboard')}
+            <div className='mx-auto max-w-7xl px-8 py-10'>
+              <OverviewDashboard />
+            </div>
           </TabsPanel>
         </main>
       </Tabs>

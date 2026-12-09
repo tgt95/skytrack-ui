@@ -97,10 +97,22 @@ The site is published to the `gh-pages` branch and served from `<owner>.github.i
 
 ## 6. Version, changelog, record
 
-1. Bump `version` in `package.json` (patch for fixes, minor for components/behaviour) and add the
-   entry to `CHANGELOG.md` under the new heading.
-2. Commit as `chore(release): <version>`.
-3. Record the evidence in the task file: gate table with results, tarball size, browser-pass
+1. Bump `version` in `package.json` (patch for fixes, minor for components/behaviour).
+2. Draft the entries from commit history since the last version bump:
+   - `npm run changelog:draft` prints bullets grouped as Added / Changed / Fixed / Accessibility /
+     Docs, plus the source commits and the commits it skipped.
+   - `npm run changelog:write` appends new bullets to `## Unreleased` in `CHANGELOG.md` and skips
+     duplicates.
+   - Edit the wording before release. The script only reports commit subjects; it does not judge
+     whether a change is user-visible.
+3. Cut the released section: `npm run changelog:cut -- <version>`. It renames `## Unreleased` to
+   `## [<version>] - YYYY-MM-DD`, leaves a fresh `## Unreleased` heading, and records a hidden
+   `release-base` commit marker so the next draft does not repeat released commits. The version must
+   match `package.json`; pass `--allow-version-mismatch` only for a deliberate exception.
+4. The showcase `Changelogs` view imports `CHANGELOG.md` raw at build time, so `npm run build:site`
+   publishes the same entries that ship in the commit. Verify the view after a deploy.
+5. Commit as `chore(release): <version>`.
+6. Record the evidence in the task file: gate table with results, tarball size, browser-pass
    screenshots, deploy target and date, and anything deliberately not run.
 
 ## 7. Rollback
