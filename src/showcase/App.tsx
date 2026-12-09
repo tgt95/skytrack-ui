@@ -71,7 +71,7 @@ import {
   readShowcasePanelFromUrl,
   hasLegacyView
 } from './app/registry'
-import { ThumbnailPreview } from './app/thumbnails'
+import { ComponentsCatalog } from './components-catalog'
 import { resetDocumentScroll } from '@/lib/reset-document-scroll'
 import { ViewSwitcher } from './app/view-switcher'
 import { SearchTrigger } from './app/search-trigger'
@@ -230,60 +230,13 @@ export function App () {
           )
         })()
       ) : (
-        <div className='mx-auto max-w-[1600px] space-y-32 px-6 sm:px-8 py-10'>
-          <div className='flex flex-col gap-2'>
-            <div className='h1'>All components</div>
-            <div className='max-w-2xl text-base text-muted-foreground'>
-              Browse by category or search for a component to view its examples and guidance.
-            </div>
-          </div>
-          {GROUP_ORDER.map((group) => {
-            const items = filtered.filter((d) => d.group === group)
-            return items.length ? (
-              <section key={group} className='space-y-4'>
-                <div className='h3'>{group}</div>
-                <div className='grid gap-5 sm:grid-cols-2 xl:grid-cols-3'>
-                  {items.map((d) => (
-                    <div
-                      key={d.id}
-                      role='link'
-                      tabIndex={0}
-                      onClick={() => navigateToComponent(d.id)}
-                      onKeyDown={(event) => {
-                        if (event.key === 'Enter' || event.key === ' ') {
-                          event.preventDefault()
-                          navigateToComponent(d.id)
-                        }
-                      }}
-                      className='overflow-hidden rounded-(--radius) border border-border bg-card text-left hover:border-primary/60 cursor-pointer focus-visible:outline-2 focus-visible:outline-primary'
-                    >
-                      <div
-                        className={`showcase-thumbnail thumbnail-${d.id} flex h-64 items-center justify-center overflow-hidden bg-(--canvas) p-6`}
-                      >
-                        <div
-                          className={`pointer-events-none flex w-full items-center justify-center ${
-                            d.id === 'radio-group' || d.id === 'switch' ? '[&>*]:!w-fit' : ''
-                          }`}
-                        >
-                          <ThumbnailPreview demo={d} />
-                        </div>
-                      </div>
-                      <div className='flex items-center justify-between gap-3 border-t border-border p-4'>
-                        <span className='font-medium'>{d.title}</span>
-                        <Badge
-                          size='sm'
-                          count={
-                            guidelinesBySlug[d.id] || designerGuidelinesBySlug[d.id] ? 'Guidelines' : 'No guidelines'
-                          }
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            ) : null
-          })}
-        </div>
+        <ComponentsCatalog
+          dark={dark}
+          query={query}
+          filtered={filtered}
+          onSelectComponent={navigateToComponent}
+          onOpenShowcase={() => navigateToView('showcase')}
+        />
       )
     ) : view === 'pattern' ? (
       <PatternLibrary query={query} audience={selectedAudience} onClearSearch={() => setQuery('')} />
@@ -351,7 +304,7 @@ export function App () {
         }}
         className='w-full min-w-0 flex-1 gap-0'
       >
-        <header className='w-full sticky top-0 z-1 flex h-14 items-center gap-1 border-b border-border bg-background/90 px-3 backdrop-blur sm:gap-4 md:z-40'>
+        <header className='w-full sticky top-0 z-1 flex h-14 items-center gap-1 border-b border-border bg-card/90 px-3 backdrop-blur sm:gap-4 md:z-40'>
           {view === 'components' && <SidebarTrigger />}
           <ViewSwitcher view={view} onSelect={navigateToView} />
           {view === 'components' && (

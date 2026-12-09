@@ -1,0 +1,391 @@
+import { useEffect, useRef, useState } from 'react'
+import { ArrowCircleDownIcon } from '@phosphor-icons/react'
+import packageJsonRaw from '../../../package.json?raw'
+import { Button } from '@/components/ui/button'
+import { createDroneBlueprintStage, type BlueprintThemeColors, type DroneBlueprintStage } from './drone-blueprint-scene'
+import type { ProjectedCallout } from './fpv-drone-blueprint-data'
+
+const SKYTRACK_UI_VERSION = (() => {
+  const parsed: unknown = JSON.parse(packageJsonRaw)
+  if (parsed && typeof parsed === 'object' && 'version' in parsed && typeof parsed.version === 'string') {
+    return `v${parsed.version}`
+  }
+  return ''
+})()
+
+export interface DroneBlueprintHeroProps {
+  dark: boolean
+  componentCount: number
+  onBrowseCatalog: () => void
+  onOpenShowcase: () => void
+}
+
+function resolveSkytrackTheme (el: HTMLElement): BlueprintThemeColors {
+  const styles = getComputedStyle(el)
+  const bgRaw = styles.getPropertyValue('--muted').trim() || styles.backgroundColor
+  const borderRaw = styles.getPropertyValue('--muted-foreground').trim()
+
+  const canvas = document.createElement('canvas')
+  canvas.width = 1
+  canvas.height = 1
+  const ctx = canvas.getContext('2d')
+  if (!ctx) {
+    return { fillHex: bgRaw, strokeHex: borderRaw, guideHex: borderRaw }
+  }
+
+  const sampleRgb = (draw: () => void) => {
+    ctx.clearRect(0, 0, 1, 1)
+    draw()
+    const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data
+    return `rgb(${r}, ${g}, ${b})`
+  }
+
+  const fillHex = sampleRgb(() => {
+    ctx.fillStyle = bgRaw
+    ctx.fillRect(0, 0, 1, 1)
+  })
+  const strokeHex = sampleRgb(() => {
+    ctx.fillStyle = bgRaw
+    ctx.fillRect(0, 0, 1, 1)
+    ctx.fillStyle = borderRaw
+    ctx.fillRect(0, 0, 1, 1)
+  })
+
+  return { fillHex, strokeHex, guideHex: strokeHex }
+}
+
+function usePrefersReducedMotion (): boolean {
+  const [reduced, setReduced] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const onChange = () => setReduced(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+  return reduced
+}
+
+export function DroneBlueprintHero ({ dark, componentCount, onBrowseCatalog, onOpenShowcase }: DroneBlueprintHeroProps) {
+  const trackRef = useRef<HTMLElement>(null)
+  const canvasHostRef = useRef<HTMLDivElement>(null)
+  const progressBarRef = useRef<HTMLDivElement>(null)
+  const stageRef = useRef<DroneBlueprintStage | null>(null)
+  const reducedMotion = usePrefersReducedMotion()
+
+  const [ready, setReady] = useState(false)
+  const [errorMsg, setErrorMsg] = useState<string | null>(null)
+  const [explodePct, setExplodePct] = useState(reducedMotion ? 55 : 0)
+  const [callouts, setCallouts] = useState<ProjectedCallout[]>([])
+  const [viewportSize, setViewportSize] = useState({ width: 0, height: 0 })
+
+  const targetExplodeRef = useRef(reducedMotion ? 0.55 : 0)
+  const currentExplodeRef = useRef(reducedMotion ? 0.55 : 0)
+  const darkRef = useRef(dark)
+  darkRef.current = dark
+
+  useEffect(() => {
+    const host = canvasHostRef.current
+    if (!host) return
+
+    const controller = new AbortController()
+    let rafId = 0
+    let disposed = false
+    let needsRender = true
+    let inView = true
+    let lastPct = -1
+    let lastCalloutSig = ''
+
+    const computeScrollTarget = () => {
+      if (reducedMotion) return 0.55
+      const track = trackRef.current
+      if (!track) return 0
+      const rect = track.getBoundingClientRect()
+      const headerHeight = 56
+      const scrollable = Math.max(1, track.offsetHeight - (window.innerHeight - headerHeight))
+      const progressed = headerHeight - rect.top
+      return Math.min(1, Math.max(0, progressed / scrollable))
+    }
+
+    let lastFrameTime = performance.now()
+
+    const tick = (now: number) => {
+      rafId = 0
+      const stage = stageRef.current
+      if (disposed || !stage || !inView) return
+
+      const dt = Math.min(0.1, Math.max(0.001, (now - lastFrameTime) / 1000))
+      lastFrameTime = now
+      const alpha = 1 - Math.exp(-8.5 * dt)
+
+      const target = targetExplodeRef.current
+      const prev = currentExplodeRef.current
+      const diff = target - prev
+      const next = Math.abs(diff) < 0.0005 ? target : prev + diff * alpha
+
+      if (needsRender || Math.abs(next - prev) > 0.0001) {
+        currentExplodeRef.current = next
+        stage.setExplodeFactor(next)
+        stage.render(0)
+        if (progressBarRef.current) {
+          progressBarRef.current.style.transform = `scaleX(${next})`
+        }
+
+        const pct = Math.round(next * 100)
+        if (pct !== lastPct) {
+          lastPct = pct
+          setExplodePct(pct)
+        }
+
+        const w = host.clientWidth
+        const h = host.clientHeight
+        const nextCallouts = next > 0.1 ? stage.computeCallouts(w, h) : []
+        const sig = nextCallouts.map((c) => `${c.id}:${Math.round(c.anchorX)}:${Math.round(c.labelY)}`).join('|')
+        if (sig !== lastCalloutSig) {
+          lastCalloutSig = sig
+          setViewportSize((v) => (v.width === w && v.height === h ? v : { width: w, height: h }))
+          setCallouts(nextCallouts)
+        }
+        needsRender = false
+      }
+
+      if (Math.abs(target - currentExplodeRef.current) >= 0.0005) {
+        rafId = requestAnimationFrame(tick)
+      }
+    }
+
+    const scheduleTick = () => {
+      if (!disposed && !rafId && stageRef.current && inView) {
+        lastFrameTime = performance.now()
+        rafId = requestAnimationFrame(tick)
+      }
+    }
+
+    const onScroll = () => {
+      targetExplodeRef.current = computeScrollTarget()
+      needsRender = true
+      scheduleTick()
+    }
+
+    const resizeObserver = new ResizeObserver((entries) => {
+      const entry = entries[0]
+      if (!entry || !stageRef.current) return
+      const { width, height } = entry.contentRect
+      if (width < 4 || height < 4) return
+      stageRef.current.resize(width, height)
+      setViewportSize({ width: Math.round(width), height: Math.round(height) })
+      needsRender = true
+      scheduleTick()
+    })
+    resizeObserver.observe(host)
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? true
+        if (inView) {
+          needsRender = true
+          scheduleTick()
+        }
+      },
+      { threshold: 0.01 }
+    )
+    if (trackRef.current) intersectionObserver.observe(trackRef.current)
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    const themeHost = trackRef.current ?? host
+    createDroneBlueprintStage(host, resolveSkytrackTheme(themeHost), controller.signal)
+      .then((stage) => {
+        if (disposed) {
+          stage.dispose()
+          return
+        }
+        stageRef.current = stage
+        targetExplodeRef.current = computeScrollTarget()
+        currentExplodeRef.current = targetExplodeRef.current
+        setExplodePct(Math.round(targetExplodeRef.current * 100))
+        setReady(true)
+        needsRender = true
+        scheduleTick()
+      })
+      .catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === 'AbortError') return
+        setErrorMsg(err instanceof Error ? err.message : 'Unable to load 3D blueprint')
+      })
+
+    return () => {
+      disposed = true
+      controller.abort()
+      if (rafId) cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', onScroll)
+      resizeObserver.disconnect()
+      intersectionObserver.disconnect()
+      stageRef.current?.dispose()
+      stageRef.current = null
+    }
+  }, [reducedMotion])
+
+  useEffect(() => {
+    const syncTheme = () => {
+      const stage = stageRef.current
+      const host = trackRef.current ?? canvasHostRef.current
+      if (!stage || !host) return
+      stage.setTheme(resolveSkytrackTheme(host))
+      stage.render(0)
+    }
+    const frame = requestAnimationFrame(syncTheme)
+    const observer = new MutationObserver(syncTheme)
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+    return () => {
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+    }
+  }, [dark, ready])
+
+  const calloutOpacity = Math.min(1, Math.max(0, (explodePct - 10) / 25))
+
+  return (
+    <section
+      ref={trackRef}
+      aria-label='SkyTrack UI Interactive Blueprint Hero'
+      className={reducedMotion ? 'relative w-full min-h-[540px]' : 'relative w-full h-[220vh]'}
+    >
+      <div className='sticky top-14 grid h-[calc(100vh-3.5rem)] min-h-[560px] w-full grid-cols-1 overflow-hidden border-b border-border lg:grid-cols-[minmax(360px,40%)_1fr]'>
+        <div className='relative z-20 flex flex-col justify-between overflow-visible border-b border-border bg-background p-8 sm:p-10 lg:border-r lg:border-b-0'>
+          <div
+            aria-hidden='true'
+            className='pointer-events-none absolute top-0 -right-px hidden h-10 w-6 border-b border-l border-border bg-muted lg:block'
+          >
+            <span className='absolute -bottom-0.5 -left-0.5 size-1 bg-foreground' />
+          </div>
+          <div
+            aria-hidden='true'
+            className='pointer-events-none absolute -right-px bottom-0 hidden h-10 w-6 border-t border-l border-border bg-muted lg:block'
+          >
+            <span className='absolute -top-0.5 -left-0.5 size-1 bg-foreground' />
+          </div>
+
+          <div className='flex items-center justify-between gap-4 lg:pr-6'>
+            <div className='font-mono text-xs tracking-wider text-muted-foreground'>{SKYTRACK_UI_VERSION}</div>
+            <span className='font-mono text-[11px] tracking-wider text-muted-foreground'>
+              {componentCount} COMPONENTS
+            </span>
+          </div>
+
+          <div className='my-auto space-y-8 py-6'>
+            <div className='relative min-h-16 select-none sm:min-h-20'>
+              <div
+                aria-hidden='true'
+                className='pointer-events-none absolute inset-y-0 -right-10 left-0 hidden opacity-60 lg:block'
+                style={{
+                  backgroundImage:
+                    'repeating-linear-gradient(-45deg, var(--border) 0, var(--border) 1px, transparent 1px, transparent 6px)'
+                }}
+              />
+            </div>
+            <h1 className='h1 leading-tight'>Design system for autonomous flight telemetry and <br/> mission control</h1>
+            <div className='flex flex-wrap items-center gap-3'>
+              <Button size='lg' onClick={onBrowseCatalog}>
+                <ArrowCircleDownIcon />
+                Browse components
+              </Button>
+              <Button size='lg' variant='outline' onClick={onOpenShowcase}>
+                Open showcase
+              </Button>
+            </div>
+          </div>
+
+          <div className='space-y-2'>
+            <div className='text-xs sub-heading'>
+              {errorMsg
+                ? errorMsg
+                : !ready
+                  ? 'LOADING...'
+                  : reducedMotion
+                    ? 'STATIC VIEW'
+                    : explodePct === 0
+                      ? 'SCROLL TO EXPLODE'
+                      : `EXPLODE ${explodePct}%`}
+            </div>
+            <div className='space-y-3'>
+              <div className='h-0.5 w-full overflow-hidden bg-border'>
+                <div
+                  ref={progressBarRef}
+                  className='h-full w-full origin-left bg-primary will-change-transform'
+                  style={{ transform: `scaleX(${reducedMotion ? 0.55 : 0})` }}
+                />
+              </div>
+              <div
+                aria-hidden='true'
+                className='h-10 w-28 opacity-80'
+                style={{
+                  backgroundImage: 'radial-gradient(circle, var(--border) 1px, transparent 1px)',
+                  backgroundSize: '8px 8px'
+                }}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div
+          className='relative z-10 flex h-full min-h-[380px] flex-col justify-end overflow-hidden bg-muted'
+          style={{
+            backgroundImage: 'radial-gradient(circle, var(--border) 1px, transparent 1px)',
+            backgroundSize: '18px 18px'
+          }}
+        >
+          <div ref={canvasHostRef} className='absolute inset-0' aria-hidden='true' />
+
+          {viewportSize.width > 0 && callouts.length > 0 && calloutOpacity > 0.01 && (
+            <svg
+              aria-hidden='true'
+              className='pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-300 ease-out'
+              style={{ opacity: calloutOpacity }}
+              viewBox={`0 0 ${viewportSize.width} ${viewportSize.height}`}
+            >
+              {callouts.map((c) => {
+                const textAnchor = c.side === 'right' ? 'start' : 'end'
+                const labelX = c.side === 'right' ? c.shelfX + 8 : c.shelfX - 8
+                return (
+                  <g key={c.id}>
+                    <circle cx={c.anchorX} cy={c.anchorY} r={2.5} fill='var(--border)' />
+                    <polyline
+                      points={`${c.anchorX},${c.anchorY} ${c.elbowX},${c.elbowY} ${c.shelfX},${c.labelY}`}
+                      fill='none'
+                      stroke='var(--border)'
+                      strokeWidth={0.75}
+                    />
+                    <text
+                      x={labelX}
+                      y={c.labelY + 3.5}
+                      textAnchor={textAnchor}
+                      fill='var(--muted-foreground)'
+                      className='font-mono text-[10px] font-medium tracking-wider'
+                    >
+                      {c.label}
+                    </text>
+                  </g>
+                )
+              })}
+            </svg>
+          )}
+
+          {/* <div className='pointer-events-none relative z-10 flex items-center justify-center px-6 pb-4'>
+            <div className='rounded-(--radius) border border-border/70 bg-background/80 px-2.5 py-1 font-mono text-[10px] tracking-wider text-muted-foreground backdrop-blur-sm tabular-nums'>
+              {errorMsg
+                ? errorMsg
+                : !ready
+                  ? 'LOADING...'
+                  : reducedMotion
+                    ? 'STATIC VIEW'
+                    : explodePct < 4
+                      ? 'SCROLL TO EXPLODE'
+                      : `EXPLODE ${explodePct}%`}
+            </div>
+          </div> */}
+        </div>
+      </div>
+    </section>
+  )
+}
