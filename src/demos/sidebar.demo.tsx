@@ -69,7 +69,7 @@ function WorkspaceSidebar({ variant = 'sidebar' }: { variant?: 'sidebar' | 'inse
               <span className='flex min-w-0 flex-1 flex-col items-start gap-0.5 group-data-[icon-collapsed=true]/sidebar:hidden'>
                 <span
                   aria-hidden='true'
-                  className='block h-5 [&>svg]:block [&>svg]:h-full [&>svg]:w-full'
+                  className='block h-5 w-[92px] [&>svg]:block [&>svg]:h-full [&>svg]:w-full'
                   dangerouslySetInnerHTML={{ __html: skytrackLogo }}
                 />
               </span>
@@ -243,6 +243,42 @@ function InsetExample() {
   )
 }
 
+function SizingExample() {
+  const sizes = ['xs', 'sm', 'default', 'lg'] as const
+
+  return (
+    <SidebarProvider className='relative h-112 min-h-0 w-full overflow-hidden'>
+      <Sidebar
+        collapsible='icon'
+        gapClassName='!h-full !min-h-0'
+        containerClassName='!absolute !h-full'
+      >
+        <SidebarHeader className='flex-row items-center justify-end'>
+          <SidebarTrigger />
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarGroupLabel>Item size</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {sizes.map((size) => (
+                  <SidebarMenuItem key={size}>
+                    <div className='px-2 pb-1 text-xs text-muted-foreground'>{size}</div>
+                    <SidebarMenuButton size={size} isActive={size === 'default'}>
+                      <HouseIcon />
+                      <span>Overview</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+    </SidebarProvider>
+  )
+}
+
 export const demo: DemoMeta = {
   id: 'sidebar',
   title: 'Sidebar',
@@ -251,6 +287,7 @@ export const demo: DemoMeta = {
   variants: [
     { name: 'Icon collapse', render: () => <SidebarExample /> },
     { name: 'Right side', render: () => <ControlledExample /> },
-    { name: 'Inset layout', render: () => <InsetExample /> }
+    { name: 'Inset layout', render: () => <InsetExample /> },
+    { name: 'Item sizing', render: () => <SizingExample /> }
   ]
 }

@@ -74,7 +74,7 @@ export function ComponentsCatalog({
                     className='cursor-pointer overflow-hidden rounded-(--radius) border border-border bg-card text-left hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-primary'
                   >
                     <div
-                      className={`showcase-thumbnail thumbnail-${d.id} flex h-64 items-center justify-center overflow-hidden bg-(--canvas) p-6`}
+                      className={`showcase-thumbnail thumbnail-${d.id} flex h-64 items-center justify-center overflow-hidden bg-card-nested p-6`}
                     >
                       <div
                         className={`pointer-events-none flex w-full items-center justify-center ${
@@ -85,9 +85,8 @@ export function ComponentsCatalog({
                       </div>
                     </div>
                     <div className='flex items-center justify-between gap-3 border-t border-border p-4'>
-                      <span className='font-medium'>{d.title}</span>
+                      <div className='font-medium'>{d.title}</div>
                       <Badge
-                        size='sm'
                         count={
                           guidelinesBySlug[d.id] || designerGuidelinesBySlug[d.id] ? 'Guidelines' : 'No guidelines'
                         }

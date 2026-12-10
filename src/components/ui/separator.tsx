@@ -2,12 +2,33 @@ import * as React from 'react'
 import { Separator as BaseSeparator } from '@base-ui/react/separator'
 import { cn } from '@/lib/utils'
 
-function Separator({ className, orientation = 'horizontal', ...props }: React.ComponentProps<typeof BaseSeparator>) {
+type SeparatorProps = React.ComponentProps<typeof BaseSeparator> & {
+  variant?: 'default' | 'section'
+  shadowPosition?: 'top' | 'bottom'
+}
+
+function Separator({
+  className,
+  orientation = 'horizontal',
+  variant = 'default',
+  shadowPosition = 'top',
+  ...props
+}: SeparatorProps) {
+  const sectionClasses =
+    variant === 'section' && orientation === 'horizontal'
+      ? cn(
+          'h-2 w-full bg-secondary',
+          shadowPosition === 'top' ? 'border-t-2 border-border' : 'border-b-2 border-border'
+        )
+      : orientation === 'horizontal'
+        ? 'h-px w-full'
+        : 'h-full w-px'
+
   return (
     <BaseSeparator
       data-slot='separator'
       orientation={orientation}
-      className={cn('shrink-0 bg-border', orientation === 'horizontal' ? 'h-px w-full' : 'h-full w-px', className)}
+      className={cn('shrink-0 bg-border', sectionClasses, className)}
       {...props}
     />
   )

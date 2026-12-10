@@ -2,6 +2,7 @@ import * as React from 'react'
 import { Button as BaseButton } from '@base-ui/react/button'
 import { SidebarSimpleIcon } from '@phosphor-icons/react'
 import { cn } from '@/lib/utils'
+import { CONTROL_FONT_SIZE_CLASSES, type ControlSize } from '@/lib/control-sizes'
 import {
   Drawer as MobileDrawer,
   DrawerBackdrop as MobileDrawerBackdrop,
@@ -27,6 +28,13 @@ type SidebarState = 'expanded' | 'collapsed'
 type SidebarSide = 'left' | 'right'
 type SidebarVariant = 'sidebar' | 'floating' | 'inset'
 type SidebarCollapsible = 'offcanvas' | 'icon' | 'none'
+
+const SIDEBAR_MENU_ICON_CLASSES: Record<ControlSize, string> = {
+  xs: "[&>svg:not([class*='size-'])]:size-3.5",
+  sm: "[&>svg:not([class*='size-'])]:size-4",
+  default: "[&>svg:not([class*='size-'])]:size-4",
+  lg: "[&>svg:not([class*='size-'])]:size-5"
+}
 
 type SidebarContextValue = {
   state: SidebarState
@@ -514,7 +522,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<'li'>) {
 
 export type SidebarMenuButtonProps = React.ComponentProps<typeof BaseButton> & {
   isActive?: boolean
-  size?: 'default' | 'sm' | 'lg'
+  size?: ControlSize
   variant?: 'default' | 'outline'
   tooltip?: string
 }
@@ -537,10 +545,13 @@ function SidebarMenuButton({
       aria-current={isActive ? 'page' : undefined}
       type='button'
       className={cn(
-        'peer/menu-button group/sidebar-menu-button flex w-full min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-(--radius) px-2 text-left text-sm outline-none transition-[width,height,padding,color,background-color,border-color] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0 [&>span:last-child]:truncate',
+        'peer/menu-button group/sidebar-menu-button flex w-full min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-(--radius) px-2 text-left text-sm outline-none transition-[width,height,padding,color,background-color,border-color] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0 [&>span:last-child]:truncate',
+        CONTROL_FONT_SIZE_CLASSES[size],
+        SIDEBAR_MENU_ICON_CLASSES[size],
+        size === 'xs' && 'h-6 gap-1.5',
         size === 'default' && 'h-8',
-        size === 'sm' && 'h-7 text-xs',
-        size === 'lg' && 'h-12 text-sm group-data-[icon-collapsed=true]/sidebar:!p-0',
+        size === 'sm' && 'h-7',
+        size === 'lg' && 'h-12 group-data-[icon-collapsed=true]/sidebar:!p-0',
         variant === 'outline' && 'border border-sidebar-border bg-background hover:bg-sidebar-accent',
         'data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground',
         'group-data-[icon-collapsed=true]/sidebar:size-8 group-data-[icon-collapsed=true]/sidebar:justify-center group-data-[icon-collapsed=true]/sidebar:p-2 group-data-[icon-collapsed=true]/sidebar:[&>span]:sr-only',

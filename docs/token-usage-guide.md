@@ -12,7 +12,7 @@ Short reference for choosing the right semantic token when designing or implemen
 | **Floating overlay** | `bg-popover` | `--popover` | `Popover`, `Menu`, `Select`, `Combobox`, `Command` popups. |
 | **Nested panel inside Card (L2)** | `bg-card-nested` | `--card-nested` | Secondary group inside a `Card` (`~#fafafa` Light, `~#303030` Dark). Pair with `text-card-nested-foreground`. |
 | **Interactive hover / highlight** | `hover:bg-accent`, `bg-accent` | `--accent` | Foreground-tinted alpha overlay (7% Light, 10% Dark) for `Menu`, `Select`, `Command`, ghost `Button`, and nested row hover/selection across `bg-canvas`, `bg-card`, `bg-card-nested`, and `bg-muted`. Pair with `text-accent-foreground`. |
-| **Secondary fill (chip / button)** | `bg-secondary` | `--secondary` | Secondary `Button`, `ComboboxChip`, active tab pill (`#f5f5f5` Light, `#404040` Dark). Pair with `text-secondary-foreground`. |
+| **Secondary fill (chip / button)** | `bg-secondary` | `--secondary` | Secondary `Button`, `ComboboxChip`, active tab pill (`#e5e5e5` Light, `#404040` Dark). Pair with `text-secondary-foreground`. |
 | **Subdued track / header fill** | `bg-muted` | `--muted` | `Slider` / `Progress` / `Meter` / `Switch` tracks, table `<thead>`, skeletons. Pair with `text-muted-foreground`. |
 | **Standard menu hover** | — | — | Unified into `--accent` above (do not add extra opacity modifiers like `bg-accent/50`). |
 | **Primary text & icon** | `text-foreground` | `--foreground` | Headings, body copy, primary icons. |

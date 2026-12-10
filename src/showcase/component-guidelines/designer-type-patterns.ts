@@ -443,6 +443,12 @@ export const designerTypePatternsByDemoId: Record<string, DesignerTypePattern[]>
       'Match the divider direction to the layout: horizontal between stacked groups and vertical between side-by-side groups.',
       ['Horizontal', 'Separate stacked groups'],
       ['Vertical', 'Separate adjacent groups']
+    ),
+    pattern(
+      'Section shadow position',
+      'Place the section divider edge at the top or bottom of the boundary.',
+      ['Section · top shadow', 'Shadow above section boundary'],
+      ['Section · bottom shadow', 'Shadow below section boundary']
     )
   ],
   sidebar: [

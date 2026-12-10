@@ -3,7 +3,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js'
 import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js'
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js'
-import { createContourPass } from './blueprint-shaders'
+import { createContourPass, getContourBufferSize } from './blueprint-shaders'
 import { projectBlueprintCallouts, type CalloutPartSource } from './callout-projection'
 import {
   CM_TO_M,
@@ -97,10 +97,14 @@ export async function createDroneBlueprintStage(
     color: new THREE.Color(initialTheme.strokeHex).getHex(),
     linewidth: BLUEPRINT_STROKE.creaseWidthPx,
     worldUnits: false,
-    alphaToCoverage: true,
+    transparent: true,
+    depthWrite: false,
     resolution: new THREE.Vector2(width, height),
     toneMapped: false
   })
+  creaseMat.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replaceAll('#ifdef USE_ALPHA_TO_COVERAGE', '#if 1')
+  }
   disposables.push(hlrMat, creaseMat)
 
   const containerNode =
@@ -286,13 +290,6 @@ export async function createDroneBlueprintStage(
   }
   updateCameraFraming(width, height, 0)
 
-  const getContourBufferSize = (cssW: number, cssH: number) => {
-    const scale = Math.max(2, (window.devicePixelRatio || 1) * 1.5)
-    return {
-      rtW: Math.min(3840, Math.max(1, Math.round(cssW * scale))),
-      rtH: Math.min(3840, Math.max(1, Math.round(cssH * scale)))
-    }
-  }
   const { rtW: bw, rtH: bh } = getContourBufferSize(width, height)
   const { rt: normalDepthRT, normalDepthMat, contourMat, contourScene, contourCam, disposables: passDisposables } =
     createContourPass(bw, bh, initialTheme.strokeHex, orthoCam.near, orthoCam.far, boundRadius)

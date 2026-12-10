@@ -42,9 +42,9 @@ export const CONTOUR_FRAG = /* glsl */ `
     return uNear + fragZ * (uFar - uNear);
   }
 
-  void main() {
-    vec4 c = texture2D(tNormal, vUv);
-    if (c.a < 0.5) discard;
+  float evalEdge(vec2 uv) {
+    vec4 c = texture2D(tNormal, uv);
+    if (c.a < 0.5) return 0.0;
 
     vec2 px = vec2(max(1.0, uStepPx * 0.72)) / max(uResolution, vec2(1.0));
     vec2 dirs[8];
@@ -59,14 +59,14 @@ export const CONTOUR_FRAG = /* glsl */ `
 
     float skyMiss = 0.0;
     for (int i = 0; i < 8; i++) {
-      if (texture2D(tNormal, vUv + dirs[i]).a < 0.5) {
+      if (texture2D(tNormal, uv + dirs[i]).a < 0.5) {
         skyMiss += (i < 4) ? 1.0 : 0.7;
       }
     }
-    float skyAlpha = smoothstep(0.35, 1.75, skyMiss);
+    float skyAlpha = smoothstep(0.3, 1.65, skyMiss);
 
     vec2 seamPx = vec2(max(1.0, uStepPx)) / max(uResolution, vec2(1.0));
-    float dC = linearize(texture2D(tDepth, vUv).x);
+    float dC = linearize(texture2D(tDepth, uv).x);
     vec3 nC = normalize(c.rgb * 2.0 - 1.0);
     float depthUnit = max(0.012, uBoundRadius * 0.042);
 
@@ -80,7 +80,7 @@ export const CONTOUR_FRAG = /* glsl */ `
     float maxNormalDiff = 0.0;
     float seamSky = 0.0;
     for (int i = 0; i < 4; i++) {
-      vec2 sampleUv = vUv + seamOffsets[i];
+      vec2 sampleUv = uv + seamOffsets[i];
       vec4 nSample = texture2D(tNormal, sampleUv);
       float w = (i < 2) ? 1.0 : 0.75;
       if (nSample.a < 0.5) {
@@ -94,16 +94,34 @@ export const CONTOUR_FRAG = /* glsl */ `
     }
 
     float seamAlpha = max(
-      smoothstep(0.35, 1.35, seamSky),
-      max(smoothstep(0.75, 1.55, maxDepthJump), smoothstep(0.2, 0.44, maxNormalDiff))
+      smoothstep(0.3, 1.25, seamSky),
+      max(smoothstep(0.7, 1.5, maxDepthJump), smoothstep(0.18, 0.42, maxNormalDiff))
     );
-    float edgeAlpha = clamp(max(skyAlpha, seamAlpha), 0.0, 1.0);
-    if (edgeAlpha < 0.02) discard;
+    return clamp(max(skyAlpha, seamAlpha), 0.0, 1.0);
+  }
+
+  void main() {
+    // 4-sample rotated-grid SSAA across the supersampled normal/depth buffer
+    vec2 sub = vec2(max(0.75, uStepPx * 0.42)) / max(uResolution, vec2(1.0));
+    float a0 = evalEdge(vUv + vec2(-0.35 * sub.x, -0.85 * sub.y));
+    float a1 = evalEdge(vUv + vec2(0.85 * sub.x, -0.35 * sub.y));
+    float a2 = evalEdge(vUv + vec2(-0.85 * sub.x, 0.35 * sub.y));
+    float a3 = evalEdge(vUv + vec2(0.35 * sub.x, 0.85 * sub.y));
+    float edgeAlpha = (a0 + a1 + a2 + a3) * 0.25;
+    if (edgeAlpha < 0.015) discard;
 
     gl_FragColor = vec4(uColor, edgeAlpha);
     #include <colorspace_fragment>
   }
 `
+
+export function getContourBufferSize(cssW: number, cssH: number) {
+  const scale = Math.max(3, (window.devicePixelRatio || 1) * 1.5)
+  return {
+    rtW: Math.min(3840, Math.max(1, Math.round(cssW * scale))),
+    rtH: Math.min(3840, Math.max(1, Math.round(cssH * scale)))
+  }
+}
 
 export function createContourPass(
   width: number,

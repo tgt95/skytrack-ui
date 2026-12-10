@@ -292,7 +292,7 @@ export function DroneBlueprintHero ({ dark, componentCount, onBrowseCatalog, onO
                 Browse components
               </Button>
               <Button size='lg' variant='outline' onClick={onOpenShowcase}>
-                Open showcase
+                Showcase
               </Button>
             </div>
           </div>
@@ -319,7 +319,7 @@ export function DroneBlueprintHero ({ dark, componentCount, onBrowseCatalog, onO
               </div>
               <div
                 aria-hidden='true'
-                className='h-10 w-28 opacity-80'
+                className='h-20 w-28 opacity-80'
                 style={{
                   backgroundImage: 'radial-gradient(circle, var(--border) 1px, transparent 1px)',
                   backgroundSize: '8px 8px'
