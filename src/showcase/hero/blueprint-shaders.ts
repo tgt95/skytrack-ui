@@ -46,51 +46,61 @@ export const CONTOUR_FRAG = /* glsl */ `
     vec4 c = texture2D(tNormal, vUv);
     if (c.a < 0.5) discard;
 
-    vec2 skyPx = vec2(max(1.0, uStepPx * 0.65)) / max(uResolution, vec2(1.0));
-    vec2 skyOffsets[4];
-    skyOffsets[0] = vec2(skyPx.x, 0.0);
-    skyOffsets[1] = vec2(-skyPx.x, 0.0);
-    skyOffsets[2] = vec2(0.0, skyPx.y);
-    skyOffsets[3] = vec2(0.0, -skyPx.y);
+    vec2 px = vec2(max(1.0, uStepPx * 0.72)) / max(uResolution, vec2(1.0));
+    vec2 dirs[8];
+    dirs[0] = vec2(px.x, 0.0);
+    dirs[1] = vec2(-px.x, 0.0);
+    dirs[2] = vec2(0.0, px.y);
+    dirs[3] = vec2(0.0, -px.y);
+    dirs[4] = vec2(px.x, px.y);
+    dirs[5] = vec2(-px.x, px.y);
+    dirs[6] = vec2(px.x, -px.y);
+    dirs[7] = vec2(-px.x, -px.y);
 
-    bool hit = false;
+    float skyMiss = 0.0;
+    for (int i = 0; i < 8; i++) {
+      if (texture2D(tNormal, vUv + dirs[i]).a < 0.5) {
+        skyMiss += (i < 4) ? 1.0 : 0.7;
+      }
+    }
+    float skyAlpha = smoothstep(0.35, 1.75, skyMiss);
+
+    vec2 seamPx = vec2(max(1.0, uStepPx)) / max(uResolution, vec2(1.0));
+    float dC = linearize(texture2D(tDepth, vUv).x);
+    vec3 nC = normalize(c.rgb * 2.0 - 1.0);
+    float depthUnit = max(0.012, uBoundRadius * 0.042);
+
+    vec2 seamOffsets[4];
+    seamOffsets[0] = vec2(seamPx.x, 0.0);
+    seamOffsets[1] = vec2(0.0, seamPx.y);
+    seamOffsets[2] = vec2(seamPx.x, seamPx.y);
+    seamOffsets[3] = vec2(seamPx.x, -seamPx.y);
+
+    float maxDepthJump = 0.0;
+    float maxNormalDiff = 0.0;
+    float seamSky = 0.0;
     for (int i = 0; i < 4; i++) {
-      if (texture2D(tNormal, vUv + skyOffsets[i]).a < 0.5) {
-        hit = true;
-        break;
+      vec2 sampleUv = vUv + seamOffsets[i];
+      vec4 nSample = texture2D(tNormal, sampleUv);
+      float w = (i < 2) ? 1.0 : 0.75;
+      if (nSample.a < 0.5) {
+        seamSky += w;
+        continue;
       }
+      float dN = linearize(texture2D(tDepth, sampleUv).x);
+      maxDepthJump = max(maxDepthJump, (abs(dC - dN) / depthUnit) * w);
+      vec3 nN = normalize(nSample.rgb * 2.0 - 1.0);
+      maxNormalDiff = max(maxNormalDiff, (1.0 - max(-1.0, dot(nC, nN))) * w);
     }
 
-    if (!hit) {
-      vec2 seamPx = vec2(max(1.0, uStepPx)) / max(uResolution, vec2(1.0));
-      float dC = linearize(texture2D(tDepth, vUv).x);
-      vec3 nC = normalize(c.rgb * 2.0 - 1.0);
-      float depthUnit = max(0.012, uBoundRadius * 0.042);
+    float seamAlpha = max(
+      smoothstep(0.35, 1.35, seamSky),
+      max(smoothstep(0.75, 1.55, maxDepthJump), smoothstep(0.2, 0.44, maxNormalDiff))
+    );
+    float edgeAlpha = clamp(max(skyAlpha, seamAlpha), 0.0, 1.0);
+    if (edgeAlpha < 0.02) discard;
 
-      vec2 seamOffsets[2];
-      seamOffsets[0] = vec2(seamPx.x, 0.0);
-      seamOffsets[1] = vec2(0.0, seamPx.y);
-
-      for (int i = 0; i < 2; i++) {
-        vec2 sampleUv = vUv + seamOffsets[i];
-        vec4 nSample = texture2D(tNormal, sampleUv);
-        if (nSample.a < 0.5) {
-          hit = true;
-          break;
-        }
-        float dN = linearize(texture2D(tDepth, sampleUv).x);
-        float depthJump = abs(dC - dN) / depthUnit;
-        vec3 nN = normalize(nSample.rgb * 2.0 - 1.0);
-        float nDiff = 1.0 - max(-1.0, dot(nC, nN));
-        if (depthJump > 1.15 || nDiff > 0.32) {
-          hit = true;
-          break;
-        }
-      }
-    }
-
-    if (!hit) discard;
-    gl_FragColor = vec4(uColor, 1.0);
+    gl_FragColor = vec4(uColor, edgeAlpha);
     #include <colorspace_fragment>
   }
 `

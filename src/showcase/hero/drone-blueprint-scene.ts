@@ -97,6 +97,7 @@ export async function createDroneBlueprintStage(
     color: new THREE.Color(initialTheme.strokeHex).getHex(),
     linewidth: BLUEPRINT_STROKE.creaseWidthPx,
     worldUnits: false,
+    alphaToCoverage: true,
     resolution: new THREE.Vector2(width, height),
     toneMapped: false
   })
@@ -285,8 +286,14 @@ export async function createDroneBlueprintStage(
   }
   updateCameraFraming(width, height, 0)
 
-  const bw = Math.max(1, renderer.domElement.width)
-  const bh = Math.max(1, renderer.domElement.height)
+  const getContourBufferSize = (cssW: number, cssH: number) => {
+    const scale = Math.max(2, (window.devicePixelRatio || 1) * 1.5)
+    return {
+      rtW: Math.min(3840, Math.max(1, Math.round(cssW * scale))),
+      rtH: Math.min(3840, Math.max(1, Math.round(cssH * scale)))
+    }
+  }
+  const { rtW: bw, rtH: bh } = getContourBufferSize(width, height)
   const { rt: normalDepthRT, normalDepthMat, contourMat, contourScene, contourCam, disposables: passDisposables } =
     createContourPass(bw, bh, initialTheme.strokeHex, orthoCam.near, orthoCam.far, boundRadius)
   disposables.push(...passDisposables)
@@ -341,7 +348,8 @@ export async function createDroneBlueprintStage(
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
       renderer.setSize(safeW, safeH)
       creaseMat.resolution.set(safeW, safeH)
-      normalDepthRT.setSize(renderer.domElement.width, renderer.domElement.height)
+      const { rtW, rtH } = getContourBufferSize(safeW, safeH)
+      normalDepthRT.setSize(rtW, rtH)
       updateCameraFraming(safeW, safeH, 0)
     },
     render: (yawOffsetDeg = 0) => {
@@ -368,10 +376,11 @@ export async function createDroneBlueprintStage(
       renderer.clear()
       renderer.render(scene, orthoCam)
 
-      contourMat.uniforms.uResolution.value.set(renderer.domElement.width, renderer.domElement.height)
+      const rtScale = normalDepthRT.width / Math.max(1, w)
+      contourMat.uniforms.uResolution.value.set(normalDepthRT.width, normalDepthRT.height)
       contourMat.uniforms.uNear.value = orthoCam.near
       contourMat.uniforms.uFar.value = orthoCam.far
-      contourMat.uniforms.uStepPx.value = Math.max(1, renderer.getPixelRatio() * BLUEPRINT_STROKE.contourWidthPx)
+      contourMat.uniforms.uStepPx.value = Math.max(1, rtScale * BLUEPRINT_STROKE.contourWidthPx)
       renderer.autoClear = false
       renderer.render(contourScene, contourCam)
       renderer.autoClear = true
