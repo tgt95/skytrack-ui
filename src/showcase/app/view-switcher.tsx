@@ -12,10 +12,14 @@ import {
   SelectValue
 } from '@/components/ui/select'
 import { Toggle } from '@/components/ui/toggle'
-import { ToggleGroup } from '@/components/ui/toggle-group'
-import { VIEWS, type View } from './registry'
+import { TOP_LEVEL_VIEWS, VIEWS, type View } from './registry'
 
-const VIEW_ITEMS = VIEWS.map(([value, label]) => ({ value, label }))
+const VIEW_ITEMS = VIEWS.filter(([value]) => value !== 'sheet' && value !== 'showcase').map(([value, label]) => ({
+  value,
+  label
+}))
+
+const primaryViewFor = (view: View): View => (view === 'sheet' ? 'tools' : view === 'showcase' ? 'home' : view)
 
 /**
  * Switches the showcase view. The view labels plus the search field and audience tabs do not fit
@@ -25,22 +29,22 @@ const VIEW_ITEMS = VIEWS.map(([value, label]) => ({ value, label }))
 export function ViewSwitcher({ view, onSelect }: { view: View; onSelect: (view: View) => void }) {
   return (
     <>
-      <ToggleGroup
-        className='hidden shrink-0 gap-1 border-none sm:flex sm:w-full sm:min-w-0 sm:flex-1'
-        variant='default'
-        aria-label='Showcase views'
-        value={[view]}
+      <nav
+        aria-label='Primary navigation'
+        className='hidden min-w-0 shrink-0 items-center gap-1 sm:flex sm:w-full sm:flex-1'
       >
-        {VIEWS.map(([id, label]) => (
-          <Toggle key={id} onClick={() => onSelect(id)} value={id}>
+        {TOP_LEVEL_VIEWS.map(([id, label]) => (
+          <Toggle key={id} size='default' pressed={view === id} onPressedChange={(pressed) => pressed && onSelect(id)}>
             {label}
           </Toggle>
         ))}
-      </ToggleGroup>
-      <Select items={VIEW_ITEMS} value={view} onValueChange={(next) => onSelect(next as View)}>
-        <SelectTrigger size='sm' className='w-auto shrink-0 sm:hidden' aria-label='Showcase view'>
+      </nav>
+      <Select items={VIEW_ITEMS} value={primaryViewFor(view)} onValueChange={(next) => onSelect(next as View)}>
+        <SelectTrigger size='default' className='w-auto shrink-0 sm:hidden' aria-label='Showcase view'>
           <SelectValue>
-            {(value: View | null) => <span>{VIEW_ITEMS.find((item) => item.value === value)?.label}</span>}
+            {() => (
+              <span>{VIEW_ITEMS.find((item) => item.value === primaryViewFor(view))?.label}</span>
+            )}
           </SelectValue>
           <SelectIcon />
         </SelectTrigger>

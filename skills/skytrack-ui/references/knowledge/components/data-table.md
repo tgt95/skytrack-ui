@@ -82,6 +82,7 @@ Supported visual and functional states include:
 
 - `align`: Specified per column via `meta: { align: 'left' | 'center' | 'right' }`.
 - `wrap`: Set `meta: { wrap: true }` to allow cell content to wrap; cells stay `whitespace-nowrap` by default.
+- `width`: Set a column width on both its header and body cells via `meta: { width: measuredWidth }`. The value accepts a CSS width in pixels or another CSS unit.
 - `sorting`: Columns support ascending, descending, or unsorted states.
 - `filtering`: Global search input filters rows using TanStack Table's global filtering via `includesString`; there is no `searchKey` prop. The input placeholder is customizable via `searchPlaceholder` (default `'Search records'`).
 - `visibility`: Dropdown menu toggles column visibility checkboxes dynamically.
@@ -93,6 +94,28 @@ Supported visual and functional states include:
 - `loading`: marks the table busy, renders placeholder rows, disables built-in toolbar controls, and announces loading.
 
 **Live demo variant:** `DENSE RECORDS`
+
+### Column widths
+
+Estimate each column from its rendered header and representative cell content. Quantify a target in
+CSS pixels as the greater of (header content width + horizontal header padding) and (widest rendered
+value + horizontal cell padding). Include sort/action icons, localization, and wrapping behavior.
+Use a compact width for short categories or action controls so longer text columns retain room;
+avoid equal-width columns unless the content and task call for them. The `meta.width` value sets
+the width on the column's header and cells. For changing data, measure the actual rendered text with
+the applied font and padding, then pass the result in pixels:
+
+```tsx
+const columns: DataTableColumnDef<FlightRecord>[] = [
+  { accessorKey: 'callsign', header: 'Callsign' },
+  { accessorKey: 'destination', header: 'Destination' },
+  { accessorKey: 'status', header: 'Status', meta: { width: measuredStatusWidth } }
+]
+```
+
+Check the table at the target viewport after assigning widths. Preserve enough width for a value to
+be read; choose wrapping or horizontal scrolling for longer content rather than letting a narrow
+width clip it.
 
 ## Accessibility
 

@@ -911,9 +911,10 @@ export const SPEC_OVERRIDES: ComponentSpecOverride[] = [
       { name: 'collapsible', values: ['offcanvas', 'icon', 'none'], default: 'offcanvas' },
       {
         name: 'menu button size',
-        values: ['default', 'sm', 'lg'],
+        values: CONTROL_SIZE_VALUES,
+        default: 'default',
         source: 'size',
-        note: 'Maps to SidebarMenuButton size.'
+        note: 'Maps to the shared control scale for row height, typography, horizontal padding, icon size and gap.'
       },
       {
         name: 'menu button variant',
@@ -929,7 +930,7 @@ export const SPEC_OVERRIDES: ComponentSpecOverride[] = [
       }
     ],
     states: ['expanded', 'collapsed', 'mobile drawer', 'active menu item', 'focus-visible'],
-    sizes: 'Widths: sidebar 16rem · mobile 18rem · icon rail 3rem.',
+    sizes: 'Menu items use the shared xs/sm/default/lg control scale. Widths: sidebar 16rem · mobile 18rem · icon rail 3rem.',
     note: 'SidebarProvider owns controlled/uncontrolled desktop state and mobile drawer state. ⌘/Ctrl+B toggles the sidebar.'
   }
 ]

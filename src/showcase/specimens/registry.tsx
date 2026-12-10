@@ -229,6 +229,9 @@ export const SPECIMENS: Record<string, ComponentSpecimens> = {
     side: (value) => <SidebarSpecimen side={value as 'left' | 'right'} />,
     variant: (value) => <SidebarSpecimen variant={value as 'sidebar' | 'floating' | 'inset'} />,
     collapsible: (value) => <SidebarSpecimen collapsible={value as 'offcanvas' | 'icon' | 'none'} />,
+    'menu button size': (value) => <SidebarSpecimen menuButtonSize={value as ControlSize} />,
+    'menu button variant': (value) => <SidebarSpecimen menuButtonVariant={value as 'default' | 'outline'} />,
+    'submenu button size': (value) => <SidebarSpecimen submenuButtonSize={value as 'sm' | 'md'} />,
     states: (state) => <SidebarSpecimen state={state} />
   },
   tabs: {
@@ -677,6 +680,9 @@ export function renderConfiguredSpecimen(specId: string, settings: SpecimenSetti
           side={setting(settings, 'side', 'left') as 'left' | 'right'}
           variant={setting(settings, 'variant', 'sidebar') as 'sidebar' | 'floating' | 'inset'}
           collapsible={setting(settings, 'collapsible', 'offcanvas') as 'offcanvas' | 'icon' | 'none'}
+          menuButtonSize={setting(settings, 'menu button size', 'default') as ControlSize}
+          menuButtonVariant={setting(settings, 'menu button variant', 'default') as 'default' | 'outline'}
+          submenuButtonSize={setting(settings, 'submenu button size', 'md') as 'sm' | 'md'}
         />
       )
     default:

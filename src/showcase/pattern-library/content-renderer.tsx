@@ -112,7 +112,11 @@ function PageSection({
   })
 
   return (
-    <section id={id} className='min-w-0 scroll-mt-24 space-y-3 py-5' aria-labelledby={`${id}-heading`}>
+    <section
+      id={id}
+      className={`min-w-0 scroll-mt-24 space-y-3 ${node.level === 2 ? 'border-t border-border/60 pt-24' : 'py-8'}`}
+      aria-labelledby={`${id}-heading`}
+    >
       {createElement(
         Heading,
         { id: `${id}-heading`, className: `${headingClass(node.level)} text-foreground` },
@@ -338,12 +342,15 @@ export function PatternSourceContent({ page }: { page: PatternPageDraft }) {
   return (
     <>
       {headings.length > 4 && <PatternTableOfContents page={page} headings={headings} />}
-      <div className='min-w-0 divide-y divide-border border-y border-border' data-pattern-guidance>
+      <div className='min-w-0 space-y-24' data-pattern-guidance>
         {page.sections.map((node) => (
           <PageSection key={node.id} page={page} node={node} allDemos={page.demos} />
         ))}
         {page.demos.filter((demo) => demo.sectionId === 'UNMAPPED').length > 0 && (
-          <section className='space-y-3 py-5' aria-labelledby={`local-examples-${page.id}`}>
+          <section
+            className='space-y-3 border-t border-border/60 pt-24'
+            aria-labelledby={`local-examples-${page.id}`}
+          >
             <h3 id={`local-examples-${page.id}`} className='h4 text-foreground'>
               Local examples
             </h3>
@@ -360,7 +367,7 @@ export function PatternSourceContent({ page }: { page: PatternPageDraft }) {
         {page.notes?.map((note, index) => {
           if (note.kind === 'implementation') return null
           return (
-            <section key={`${note.kind}-${index}`} className='space-y-2 py-5'>
+            <section key={`${note.kind}-${index}`} className='space-y-2 border-t border-border/60 pt-24'>
               <p className='text-xs font-semibold uppercase tracking-wide text-muted-foreground'>
                 {note.kind === 'source-limit'
                   ? 'Source limits'

@@ -7,7 +7,7 @@ import { PATTERNS, type PatternId } from './catalog'
 import { PatternDemo } from './demos'
 import { PATTERN_EXAMPLE_TEACHING } from './example-copy'
 import { PatternSourceContent } from './content-renderer'
-import { PatternLibrary } from './index'
+import { PatternsPage } from './index'
 import { PATTERN_PAGE_CONTENT, type PatternPageDraft, type SectionNode } from './page-content'
 
 afterEach(cleanup)
@@ -180,7 +180,7 @@ describe('Pattern Library teaching content', () => {
   })
 
   it('renders source headings and on-page navigation instead of generic page headings', () => {
-    render(<PatternLibrary query='' audience='designer' onClearSearch={() => undefined} />)
+    render(<PatternsPage query='' audience='designer' onClearSearch={() => undefined} />)
 
     expect(screen.getByRole('heading', { level: 1, name: 'Design patterns' })).toBeTruthy()
     expect(screen.getAllByRole('heading', { name: 'Add' })).toHaveLength(1)
@@ -205,25 +205,18 @@ describe('Pattern Library teaching content', () => {
     expect(addTocLink?.getAttribute('aria-haspopup')).toBe('dialog')
     expect(addTocLink?.getAttribute('aria-controls')).toBe('pattern-outline-common-actions')
     expect(addTocLink?.getAttribute('aria-expanded')).toBe('false')
-    const groupFilters = screen.getByRole('tablist', { name: 'Filter patterns by source group' })
     const patternNavigation = screen.getByRole('navigation', { name: 'Pattern catalog navigation' })
-    expect(groupFilters.getAttribute('data-variant')).toBe('filled')
-    expect(groupFilters.closest('aside')).toBeTruthy()
-    expect(groupFilters.compareDocumentPosition(patternNavigation) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.queryByRole('tablist', { name: 'Filter patterns by source group' })).toBeNull()
     const patternNavCard = patternNavigation.closest('aside')
     expect(patternNavCard).toBeTruthy()
     expect(patternNavCard?.parentElement?.className).toContain('xl:sticky')
     expect(patternNavCard?.parentElement?.className).toContain('xl:top-18')
     expect(patternNavCard?.parentElement?.className).toContain('xl:h-[calc(100dvh-6rem)]')
     expect(patternNavCard?.parentElement?.className).toContain('xl:self-start')
-    const navCardPosition = patternNavCard?.compareDocumentPosition(groupFilters) ?? 0
-    expect(navCardPosition & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(patternNavCard?.className).toContain('overflow-hidden')
     expect(patternNavCard?.className).toContain('xl:h-full')
     expect(patternNavCard?.className).toContain('xl:min-h-0')
     expect(patternNavigation.parentElement?.className).toContain('xl:overflow-y-auto')
-    expect(groupFilters.className).toContain('bg-card-nested')
-    expect(groupFilters.className).toContain('shrink-0')
 
     const patternTitle = document.querySelector<HTMLElement>('#selected-pattern-title')
     const addSection = document.querySelector<HTMLElement>('#pattern-section-common-actions-add')
@@ -261,7 +254,7 @@ describe('Pattern Library teaching content', () => {
 
   it('navigates through every catalog entry and renders all of its examples', async () => {
     const user = userEvent.setup()
-    render(<PatternLibrary query='' audience='designer' onClearSearch={() => undefined} />)
+    render(<PatternsPage query='' audience='designer' onClearSearch={() => undefined} />)
     const navigation = screen.getByRole('navigation', { name: 'Pattern catalog navigation' })
 
     for (const pattern of PATTERNS) {
@@ -279,43 +272,29 @@ describe('Pattern Library teaching content', () => {
     }
   })
 
-  it('filters Core and Community entries and exposes no-result recovery actions', async () => {
+  it('shows both source groups and exposes shared-search recovery', async () => {
     const user = userEvent.setup()
     let clearSearchCount = 0
     const clearSearch = () => {
       clearSearchCount += 1
     }
-    const view = render(<PatternLibrary query='' audience='designer' onClearSearch={clearSearch} />)
-
-    const groupTabs = screen.getByRole('tablist', { name: 'Filter patterns by source group' })
-    expect(groupTabs.querySelectorAll('[role="tab"]')).toHaveLength(3)
-    expect(groupTabs.getAttribute('data-variant')).toBe('filled')
-    expect(groupTabs.closest('aside')).toBeTruthy()
-    const initialNavigation = screen.getByRole('navigation', { name: 'Pattern catalog navigation' })
-    expect(groupTabs.compareDocumentPosition(initialNavigation) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-
-    await user.click(groupTabs.querySelectorAll<HTMLElement>('[role="tab"]')[1])
+    const view = render(<PatternsPage query='' audience='designer' onClearSearch={clearSearch} />)
+    expect(screen.queryByRole('tablist', { name: 'Filter patterns by source group' })).toBeNull()
     let navigation = screen.getByRole('navigation', { name: 'Pattern catalog navigation' })
     expect(within(navigation).getByText('Core patterns')).toBeTruthy()
-    expect(within(navigation).queryByText('Community patterns')).toBeNull()
-
-    await user.click(groupTabs.querySelectorAll<HTMLElement>('[role="tab"]')[2])
-    navigation = screen.getByRole('navigation', { name: 'Pattern catalog navigation' })
     expect(within(navigation).getByText('Community patterns')).toBeTruthy()
-    expect(within(navigation).queryByText('Core patterns')).toBeNull()
 
-    view.rerender(<PatternLibrary query='API key' audience='designer' onClearSearch={clearSearch} />)
+    view.rerender(<PatternsPage query='API key' audience='designer' onClearSearch={clearSearch} />)
     expect(screen.getByText(/matching patterns/)).toBeTruthy()
     navigation = screen.getByRole('navigation', { name: 'Pattern catalog navigation' })
     expect(within(navigation).getByRole('button', { name: /Generate an API key/i })).toBeTruthy()
 
-    view.rerender(<PatternLibrary query='unmatched catalog phrase' audience='designer' onClearSearch={clearSearch} />)
+    view.rerender(<PatternsPage query='unmatched catalog phrase' audience='designer' onClearSearch={clearSearch} />)
     expect(screen.getByRole('heading', { name: 'No patterns match' })).toBeTruthy()
-    await user.click(screen.getByRole('button', { name: 'Show all groups' }))
     await user.click(screen.getByRole('button', { name: 'Clear search' }))
     expect(clearSearchCount).toBe(1)
 
-    view.rerender(<PatternLibrary query='' audience='designer' onClearSearch={clearSearch} />)
+    view.rerender(<PatternsPage query='' audience='designer' onClearSearch={clearSearch} />)
   })
 
   it('renders interactive demos inside the section they explain', () => {

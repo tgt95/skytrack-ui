@@ -71,7 +71,7 @@ const dataTableFeatures = tableFeatures({
 type DataTableAlignment = 'left' | 'center' | 'right'
 export type DataTableSelectionMode = 'multiple' | 'single'
 export type DataTableSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
-type DataTableColumnMeta = { align?: DataTableAlignment; wrap?: boolean }
+type DataTableColumnMeta = { align?: DataTableAlignment; wrap?: boolean; width?: React.CSSProperties['width'] }
 
 const alignmentClasses: Record<DataTableAlignment, string> = {
   left: 'text-left',
@@ -335,6 +335,7 @@ function DataTable<TData extends RowData>({
             return (
               <td
                 key={cell.id}
+                style={{ width: meta?.width }}
                 className={cn(
                   meta?.wrap ? 'whitespace-normal' : 'whitespace-nowrap',
                   'align-middle',
@@ -375,7 +376,10 @@ function DataTable<TData extends RowData>({
       ) : null}
 
       <div className={cn('w-full overflow-x-auto rounded-(--radius) border border-border', tableContainerClassName)}>
-        <table aria-busy={loading || undefined} className='w-max min-w-full border-collapse text-left text-sm'>
+        <table
+          aria-busy={loading || undefined}
+          className='w-full min-w-full table-fixed border-collapse text-left text-sm'
+        >
           <thead className='sticky top-0 z-10 bg-card-nested text-muted-foreground'>
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id} className='border-b border-border'>
@@ -402,14 +406,22 @@ function DataTable<TData extends RowData>({
                 {headerGroup.headers.map((header) => {
                   const sorted = header.column.getIsSorted()
                   const SortIcon = sorted === 'asc' ? CaretUpIcon : sorted === 'desc' ? CaretDownIcon : CaretUpDownIcon
-                  const align = (header.column.columnDef.meta as DataTableColumnMeta | undefined)?.align ?? 'left'
+                  const meta = header.column.columnDef.meta as DataTableColumnMeta | undefined
+                  const align = meta?.align ?? 'left'
                   return (
                     <th
                       key={header.id}
                       scope='col'
                       colSpan={header.colSpan}
                       aria-sort={sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : undefined}
-                      className={cn('whitespace-nowrap font-medium', cellSizeClasses[size], alignmentClasses[align])}
+                      style={{ width: meta?.width }}
+                      className={cn(
+                        'whitespace-nowrap bg-card-nested font-medium',
+                        cellSizeClasses[size],
+                        alignmentClasses[align],
+                        sorted && 'bg-accent text-foreground',
+                        header.column.getCanSort() && 'transition-colors hover:bg-accent'
+                      )}
                     >
                       {header.isPlaceholder ? null : header.column.getCanSort() ? (
                         <Button
@@ -417,7 +429,7 @@ function DataTable<TData extends RowData>({
                           variant='ghost'
                           size='sm'
                           className={cn(
-                            'h-auto w-full cursor-pointer gap-1.5 p-0 !px-0 font-medium hover:text-foreground focus-visible:underline',
+                            'h-auto w-full cursor-pointer gap-1.5 p-0 !px-0 font-medium hover:bg-transparent hover:text-inherit focus-visible:underline',
                             sortButtonAlignmentClasses[align]
                           )}
                           onClick={header.column.getToggleSortingHandler()}

@@ -63,4 +63,4 @@ L0  bg-canvas           (page background behind cards)
 - **Never place `bg-secondary` on opaque `bg-muted` in Dark mode**: both resolve to `#404040` and disappear into each other. Use `bg-card-nested` for L2 containers and `hover:bg-accent` (alpha overlay; avoid `bg-accent/50`) for interactive items.
 - **Avoid raw palette classes for semantic meaning**: use `text-warning` / `bg-warning-subtle` instead of `text-amber-600` or `bg-orange-100`.
 - **Dark mode**: class-based (`<html class="dark">`). In consumer apps importing `skytrack-ui/styles.css`, use semantic `<code>` / `<pre>` (or explicit `"IBM Plex Mono"`) rather than `font-mono` unless the app runs its own Tailwind scan.
-- **Interactive explorer**: open `?view=sheet&panel=picker` in the showcase for the guided **Token picker**.
+- **Interactive tools**: use `/tools/token-browser` to inspect aliases and resolved values, `/tools/token-guide` for short role/component notes, and `/tools/token-picker` for guided token selection.

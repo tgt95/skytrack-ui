@@ -1,3 +1,5 @@
+import { HouseIcon, RocketLaunchIcon } from '@phosphor-icons/react'
+import type { ControlSize } from '@/lib/control-sizes'
 import {
   Sidebar,
   SidebarContent,
@@ -8,6 +10,9 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
   SidebarProvider,
   SidebarTrigger
 } from '@/components/ui/sidebar'
@@ -16,11 +21,17 @@ export function SidebarSpecimen({
   side = 'left',
   variant = 'sidebar',
   collapsible = 'offcanvas',
+  menuButtonSize = 'default',
+  menuButtonVariant = 'default',
+  submenuButtonSize = 'md',
   state
 }: {
   side?: 'left' | 'right'
   variant?: 'sidebar' | 'floating' | 'inset'
   collapsible?: 'offcanvas' | 'icon' | 'none'
+  menuButtonSize?: ControlSize
+  menuButtonVariant?: 'default' | 'outline'
+  submenuButtonSize?: 'sm' | 'md'
   state?: string
 }) {
   const isCollapsed = state === 'collapsed'
@@ -43,7 +54,7 @@ export function SidebarSpecimen({
           <div className='z-10 h-full w-56 border-r border-sidebar-border bg-sidebar p-2 text-sidebar-foreground shadow-2xl'>
             <SidebarContent>
               <SidebarGroup>
-                <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+          <SidebarGroupLabel>Workspace</SidebarGroupLabel>
                 <SidebarGroupContent>
                   <SidebarMenu>
                     <SidebarMenuItem>
@@ -82,11 +93,13 @@ export function SidebarSpecimen({
       >
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+            <SidebarGroupLabel size={menuButtonSize}>Workspace</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton
+                    size={menuButtonSize}
+                    variant={menuButtonVariant}
                     isActive={isActiveMenuItem}
                     autoFocus={isFocusVisible}
                     data-focus-visible={isFocusVisible ? '' : undefined}
@@ -94,11 +107,20 @@ export function SidebarSpecimen({
                       isFocusVisible ? 'ring-2 ring-sidebar-ring ring-offset-2 ring-offset-sidebar' : undefined
                     }
                   >
-                    Overview
+                    <HouseIcon />
+                    <span>Overview</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton>Missions</SidebarMenuButton>
+                  <SidebarMenuButton size={menuButtonSize} variant={menuButtonVariant}>
+                    <RocketLaunchIcon />
+                    <span>Missions</span>
+                  </SidebarMenuButton>
+                  <SidebarMenuSub>
+                    <SidebarMenuSubItem>
+                      <SidebarMenuSubButton size={submenuButtonSize}>Mission plan</SidebarMenuSubButton>
+                    </SidebarMenuSubItem>
+                  </SidebarMenuSub>
                 </SidebarMenuItem>
               </SidebarMenu>
             </SidebarGroupContent>

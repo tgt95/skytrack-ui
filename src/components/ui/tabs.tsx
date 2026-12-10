@@ -28,7 +28,7 @@ const tabsListVariants = cva('group/tabs-list relative z-0 flex items-center tex
   variants: {
     variant: {
       line: 'gap-4 rounded-none border-b border-border bg-transparent p-0 data-[orientation=vertical]:border-b-0 data-[orientation=vertical]:border-l data-[orientation=vertical]:border-border data-[orientation=vertical]:data-[indicator-side=right]:border-l-0 data-[orientation=vertical]:data-[indicator-side=right]:border-r data-[orientation=vertical]:data-[indicator-side=right]:border-border',
-      filled: 'gap-1 rounded-(--radius) bg-card-nested p-0.5 dark:bg-background',
+      filled: 'gap-1 rounded-(--radius) bg-muted p-0.5 dark:bg-black/30',
       pill: 'gap-1 rounded-none bg-transparent p-0'
     },
     width: {

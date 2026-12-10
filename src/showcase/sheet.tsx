@@ -13,6 +13,9 @@ import sharedTokensCss from '../styles/shared-tokens.css?raw'
 import { cn } from '@/lib/utils'
 import { DataTable, type DataTableColumnDef } from '@/components/ui/data-table'
 import { Badge } from '@/components/ui/badge'
+import { PageBreadcrumbs } from './app/page-breadcrumbs'
+import { PageHeader } from './app/page-header'
+import { ShowcaseGridFrame } from './app/showcase-grid-frame'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { ChoiceButton, ChoiceGroup } from '@/components/ui/choice-button'
@@ -837,7 +840,15 @@ function SheetLegend() {
   )
 }
 
-export function Sheet({ className, onOpenTokenPicker }: { className?: string; onOpenTokenPicker?: () => void }) {
+export function Sheet({
+  className,
+  onOpenTokenPicker,
+  onBackToTools
+}: {
+  className?: string
+  onOpenTokenPicker?: () => void
+  onBackToTools?: () => void
+}) {
   const [urlState] = useState(() => readSheetUrl(window.location.search, SPECS))
   const [query, setQuery] = useState('')
   const [selectedComponentIds, setSelectedComponentIds] = useState<string[]>(() =>
@@ -895,183 +906,200 @@ export function Sheet({ className, onOpenTokenPicker }: { className?: string; on
   const monoFamily = firstFamily(THEME['--font-mono'], 'IBM Plex Mono')
 
   return (
-    <div className={cn('flex flex-col gap-48', className)}>
-      <header className='flex flex-col gap-4'>
-        <div className='flex flex-col gap-2'>
-          <div className='h1'>UI sheet</div>
-          <div className='max-w-2xl text-base text-muted-foreground'>
+    <div className={cn('flex min-w-0 flex-col', className)}>
+      <PageHeader
+        top={
+          <PageBreadcrumbs
+            items={[{ label: 'Tools', href: '/tools', onClick: onBackToTools }, { label: 'UI sheet' }]}
+          />
+        }
+        title='UI sheet'
+        description={
+          <span className='block max-w-2xl'>
             See each component&apos;s configurable variants, prop values and combination count. <br />
             Change a value to inspect the combined preview before adding a one-off style.
-          </div>
-        </div>
-        <dl className='grid grid-cols-2 border border-border bg-card sm:grid-cols-4'>
-          {[
-            [String(SPECS.length), 'components'],
-            [String(AXIS_COUNT), 'configurable props'],
-            [String(OPTION_COUNT), 'prop values'],
-            [String(COLOR_TOKEN_COUNT), 'colour tokens']
-          ].map(([value, label]) => (
-            <div
-              key={label}
-              className='flex flex-col justify-between aspect-2/1 p-6 not-last:border-r not-last:border-border'
-            >
-              <dt className='text-xs sub-heading'>{label}</dt>
-              <dd className='h2 tabular-nums'>{value}</dd>
-            </div>
-          ))}
-        </dl>
-      </header>
-
-      <section className='flex flex-col gap-16'>
-        <div className='flex flex-col gap-4'>
-          <SheetSection
-            title='Tokens'
-            description='Semantic CSS variables. Use the matching Tailwind utility (bg-primary, text-muted-foreground, border-border, ring-ring) instead of a raw colour. Dark values apply when .dark sits on an ancestor.'
-          />
-          {onOpenTokenPicker && (
-            <div>
-              <Button variant='outline' size='sm' onClick={onOpenTokenPicker}>
-                Open Token Picker
-              </Button>
-            </div>
-          )}
-        </div>
-
-        {TOKEN_GROUPS.map((group) => (
-          <div key={group.id} className='grid scroll-mt-20 gap-3 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
-            <div>
-              <div className='h3'>{group.title}</div>
-              <p className='mt-2 text-base text-muted-foreground'>{group.description}</p>
-            </div>
-            <TokenTable tokens={group.tokens} />
-          </div>
-        ))}
-
-        <div className='grid scroll-mt-20 gap-3 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
-          <div>
-            <div className='h3'>Surface layering</div>
-            <p className='mt-2 text-base text-muted-foreground'>
-              Nesting hierarchy for dense layouts: start on <code>bg-canvas</code> (L0), step into <code>bg-card</code>{' '}
-              (L1), use <code>bg-card-nested</code> for sub-panels (L2), then alternate back to <code>bg-card</code>{' '}
-              (L3). Nested hover and active states use alpha-based <code>bg-accent</code>.
-            </p>
-          </div>
-          <SurfaceLayering />
-        </div>
-
-        <div className='grid scroll-mt-20 gap-3 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
-          <div>
-            <div className='h3'>Radius</div>
-            <p className='mt-2 text-base text-muted-foreground'>Component corner radius: 2px (`var(--radius)`).</p>
-          </div>
-          <RadiusScale />
-        </div>
-
-        <div className='grid scroll-mt-20 gap-3 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
-          <div>
-            <div className='h3'>Typeface</div>
-          </div>
-          <div className='grid grid-cols-3 border border-border'>
-            <div className='flex flex-col justify-between aspect-4/3 bg-card p-6 not-last:border-r not-last:border-border'>
-              <div className='text-xs sub-heading'>Heading</div>
-              <div className='text-2xl heading'>{headingFamily}</div>
-            </div>
-            <div className='flex flex-col justify-between aspect-4/3 bg-card p-6 not-last:border-r not-last:border-border'>
-              <div className='text-xs sub-heading'>Sans</div>
-              <div className='text-2xl'>{sansFamily}</div>
-            </div>
-            <div className='flex flex-col justify-between aspect-4/3 bg-card p-6 not-last:border-r not-last:border-border'>
-              <div className='text-xs sub-heading'>Mono</div>
-              <code className='text-2xl'>{monoFamily}</code>
-            </div>
-          </div>
-        </div>
-
-        <div className='grid scroll-mt-20 gap-3 py-6 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
-          <div>
-            <div className='h3'>Type scale</div>
-            <p className='mt-2 text-base text-muted-foreground'>
-              Sizes in px at the default 16 px root. Showcase headings pair a ramp size with semibold and
-              tracking-tight.
-            </p>
-          </div>
-          <TypographyTable />
-        </div>
-      </section>
-
-      <section className='flex flex-col gap-6'>
-        <SheetSection
-          title='Component levels'
-          description='Each component lists its library-defined design axes (variant, size, orientation, structure, placement, adornment and activation) plus selected states. Base UI pass-through props are not exhaustively listed. Values are copied from component definitions; shaded values are defaults.'
-        />
-
-        <div className='grid scroll-mt-20 gap-3 py-6 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
-          <div className='w-full sm:max-w-64'>
-            <Input
-              startAdornment={<MagnifyingGlassIcon />}
-              endAdornment={
-                query !== '' && (
-                  <Button size='icon-xs' variant='ghost' aria-label='Clear filter' onClick={() => setQuery('')}>
-                    <XIcon />
-                  </Button>
-                )
-              }
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder='Filter components/ values'
-            />
-          </div>
-          <div className='flex flex-col gap-3'>
-            <div id='component-filter-group' data-component-filter-anchor>
-              <ToggleGroup
-                multiple
-                aria-label='Filter components'
-                value={selectedComponentIds}
-                className='h-auto flex-wrap items-center gap-1.5 rounded-none border-0'
-                onValueChange={(values) => {
-                  const nextValues = values.map(String)
-                  const nextSelection = nextValues.includes('all')
-                    ? selectedComponentIds.includes('all') && nextValues.length > 1
-                      ? nextValues.filter((value) => value !== 'all')
-                      : ['all']
-                    : nextValues.length > 0
-                      ? nextValues
-                      : ['all']
-                  const anchorElement = document.getElementById('component-filter-group')
-                  pendingScrollAnchor.current = anchorElement
-                    ? { id: anchorElement.id, top: anchorElement.getBoundingClientRect().top }
-                    : null
-                  setSelectedComponentIds(nextSelection)
-                }}
+          </span>
+        }
+        bottom={
+          <dl className='grid grid-cols-2 border border-border bg-card sm:grid-cols-4'>
+            {[
+              [String(SPECS.length), 'components'],
+              [String(AXIS_COUNT), 'configurable props'],
+              [String(OPTION_COUNT), 'prop values'],
+              [String(COLOR_TOKEN_COUNT), 'colour tokens']
+            ].map(([value, label]) => (
+              <div
+                key={label}
+                className='flex flex-col justify-between aspect-2/1 p-6 not-last:border-r not-last:border-border'
               >
-                <ChoiceStyleToggle value='all' selected={selectedComponentIds.includes('all')}>
-                  All
-                </ChoiceStyleToggle>
-                {specs.map((spec) => (
-                  <ChoiceStyleToggle key={spec.id} value={spec.id} selected={selectedComponentIds.includes(spec.id)}>
-                    {spec.title}
-                  </ChoiceStyleToggle>
-                ))}
-              </ToggleGroup>
+                <dt className='text-xs sub-heading'>{label}</dt>
+                <dd className='h2 tabular-nums'>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        }
+      />
+
+      <ShowcaseGridFrame>
+        <div className='mx-auto w-full max-w-7xl divide-y divide-border/60 px-8'>
+          <section className='flex flex-col gap-16 py-14'>
+            <div className='flex flex-col gap-4'>
+              <SheetSection
+                title='Tokens'
+                description='Semantic CSS variables. Use the matching Tailwind utility (bg-primary, text-muted-foreground, border-border, ring-ring) instead of a raw colour. Dark values apply when .dark sits on an ancestor.'
+              />
+              {onOpenTokenPicker && (
+                <div>
+                  <Button variant='outline' size='sm' onClick={onOpenTokenPicker}>
+                    Open Token Picker
+                  </Button>
+                </div>
+              )}
             </div>
-            <SheetLegend />
-          </div>
-        </div>
 
-        {specs.length === 0 && <p className='text-sm text-muted-foreground'>No component matches “{query}”.</p>}
+            {TOKEN_GROUPS.map((group) => (
+              <div key={group.id} className='grid scroll-mt-20 gap-3 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
+                <div>
+                  <div className='h3'>{group.title}</div>
+                  <p className='mt-2 text-base text-muted-foreground'>{group.description}</p>
+                </div>
+                <TokenTable tokens={group.tokens} />
+              </div>
+            ))}
 
-        <div className='flex flex-col gap-10'>
-          {visibleSpecs.map((spec) => (
-            <ComponentLevelRow
-              key={spec.id}
-              spec={spec}
-              initialAxes={urlState.componentId === spec.id ? urlState.axes : undefined}
-              initialState={urlState.componentId === spec.id ? urlState.state : undefined}
-              onConfigurationChange={(componentId, axes, state) => replaceSheetUrl({ componentId, axes, state }, SPECS)}
+            <div className='grid scroll-mt-20 gap-3 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
+              <div>
+                <div className='h3'>Surface layering</div>
+                <p className='mt-2 text-base text-muted-foreground'>
+                  Nesting hierarchy for dense layouts: start on <code>bg-canvas</code> (L0), step into{' '}
+                  <code>bg-card</code> (L1), use <code>bg-card-nested</code> for sub-panels (L2), then alternate back to{' '}
+                  <code>bg-card</code> (L3). Nested hover and active states use alpha-based <code>bg-accent</code>.
+                </p>
+              </div>
+              <SurfaceLayering />
+            </div>
+
+            <div className='grid scroll-mt-20 gap-3 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
+              <div>
+                <div className='h3'>Radius</div>
+                <p className='mt-2 text-base text-muted-foreground'>Component corner radius: 2px (`var(--radius)`).</p>
+              </div>
+              <RadiusScale />
+            </div>
+
+            <div className='grid scroll-mt-20 gap-3 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
+              <div>
+                <div className='h3'>Typeface</div>
+              </div>
+              <div className='grid grid-cols-3 border border-border'>
+                <div className='flex flex-col justify-between aspect-4/3 bg-card p-6 not-last:border-r not-last:border-border'>
+                  <div className='text-xs sub-heading'>Heading</div>
+                  <div className='text-2xl heading'>{headingFamily}</div>
+                </div>
+                <div className='flex flex-col justify-between aspect-4/3 bg-card p-6 not-last:border-r not-last:border-border'>
+                  <div className='text-xs sub-heading'>Sans</div>
+                  <div className='text-2xl'>{sansFamily}</div>
+                </div>
+                <div className='flex flex-col justify-between aspect-4/3 bg-card p-6 not-last:border-r not-last:border-border'>
+                  <div className='text-xs sub-heading'>Mono</div>
+                  <code className='text-2xl'>{monoFamily}</code>
+                </div>
+              </div>
+            </div>
+
+            <div className='grid scroll-mt-20 gap-3 py-6 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
+              <div>
+                <div className='h3'>Type scale</div>
+                <p className='mt-2 text-base text-muted-foreground'>
+                  Sizes in px at the default 16 px root. Showcase headings pair a ramp size with semibold and
+                  tracking-tight.
+                </p>
+              </div>
+              <TypographyTable />
+            </div>
+          </section>
+
+          <section className='flex flex-col gap-6 py-14'>
+            <SheetSection
+              title='Component levels'
+              description='Each component lists its library-defined design axes (variant, size, orientation, structure, placement, adornment and activation) plus selected states. Base UI pass-through props are not exhaustively listed. Values are copied from component definitions; shaded values are defaults.'
             />
-          ))}
+
+            <div className='grid scroll-mt-20 gap-3 py-6 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
+              <div className='w-full sm:max-w-64'>
+                <Input
+                  startAdornment={<MagnifyingGlassIcon />}
+                  endAdornment={
+                    query !== '' && (
+                      <Button size='icon-xs' variant='ghost' aria-label='Clear filter' onClick={() => setQuery('')}>
+                        <XIcon />
+                      </Button>
+                    )
+                  }
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder='Filter components/ values'
+                />
+              </div>
+              <div className='flex flex-col gap-3'>
+                <div id='component-filter-group' data-component-filter-anchor>
+                  <ToggleGroup
+                    multiple
+                    aria-label='Filter components'
+                    value={selectedComponentIds}
+                    className='h-auto flex-wrap items-center gap-1.5 rounded-none border-0'
+                    onValueChange={(values) => {
+                      const nextValues = values.map(String)
+                      const nextSelection = nextValues.includes('all')
+                        ? selectedComponentIds.includes('all') && nextValues.length > 1
+                          ? nextValues.filter((value) => value !== 'all')
+                          : ['all']
+                        : nextValues.length > 0
+                          ? nextValues
+                          : ['all']
+                      const anchorElement = document.getElementById('component-filter-group')
+                      pendingScrollAnchor.current = anchorElement
+                        ? { id: anchorElement.id, top: anchorElement.getBoundingClientRect().top }
+                        : null
+                      setSelectedComponentIds(nextSelection)
+                    }}
+                  >
+                    <ChoiceStyleToggle value='all' selected={selectedComponentIds.includes('all')}>
+                      All
+                    </ChoiceStyleToggle>
+                    {specs.map((spec) => (
+                      <ChoiceStyleToggle
+                        key={spec.id}
+                        value={spec.id}
+                        selected={selectedComponentIds.includes(spec.id)}
+                      >
+                        {spec.title}
+                      </ChoiceStyleToggle>
+                    ))}
+                  </ToggleGroup>
+                </div>
+                <SheetLegend />
+              </div>
+            </div>
+
+            {specs.length === 0 && <p className='text-sm text-muted-foreground'>No component matches “{query}”.</p>}
+
+            <div className='flex flex-col gap-10'>
+              {visibleSpecs.map((spec) => (
+                <ComponentLevelRow
+                  key={spec.id}
+                  spec={spec}
+                  initialAxes={urlState.componentId === spec.id ? urlState.axes : undefined}
+                  initialState={urlState.componentId === spec.id ? urlState.state : undefined}
+                  onConfigurationChange={(componentId, axes, state) =>
+                    replaceSheetUrl({ componentId, axes, state }, SPECS)
+                  }
+                />
+              ))}
+            </div>
+          </section>
         </div>
-      </section>
+      </ShowcaseGridFrame>
     </div>
   )
 }

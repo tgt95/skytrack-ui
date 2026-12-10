@@ -1,6 +1,8 @@
 import changelogMarkdown from '../../../CHANGELOG.md?raw'
 import { Badge, type BadgeProps } from '@/components/ui/badge'
 import { renderInlineMarkdown } from '../component-guidelines/markdown-renderer'
+import { PageHeader } from '../app/page-header'
+import { ShowcaseGridFrame } from '../app/showcase-grid-frame'
 import { parseChangelog, type ChangelogGroup, type ChangelogRelease } from './parser'
 
 const changelog = parseChangelog(changelogMarkdown)
@@ -28,10 +30,10 @@ const GROUP_STATUS: Record<string, BadgeProps['status']> = {
 
 function ReleaseGroup({ group }: { group: ChangelogGroup }) {
   return (
-    <section className='grid gap-2 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-6'>
+    <section className='grid gap-2 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6 not-last:border-b not-last:border-border not-last:pb-6'>
       <h3 className='flex items-center gap-2 self-start text-xs sub-heading sm:pt-1'>
+        <Badge status={GROUP_STATUS[group.title] ?? 'default'} count={group.items.length} size='sm' className='!w-6'/>
         {group.title}
-        <Badge status={GROUP_STATUS[group.title] ?? 'default'} count={group.items.length} size='sm' />
       </h3>
       <ul className='space-y-3'>
         {group.items.map((item, index) => (
@@ -49,27 +51,35 @@ function ReleaseSection({ release }: { release: ChangelogRelease }) {
   const date = formatReleaseDate(release.date)
 
   return (
-    <section id={`release-${release.id}`} className='scroll-mt-24'>
-      <div className='flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-border pb-3'>
-        <h2 className='h2'>{release.version}</h2>
-        {release.unreleased && <Badge status='processing' count='In progress' size='sm' />}
+    <section
+      id={`release-${release.id}`}
+      className='grid scroll-mt-24 grid-cols-[7rem_minmax(0,1fr)] not-first:border-t not-first:border-border not-first:pt-8 sm:grid-cols-[13rem_minmax(0,1fr)]'
+    >
+      <aside className='space-y-1 p-6 sm:p-8 sm:border-r sm:border-border' aria-label={`Release ${release.version}`}>
+        <div className='flex flex-wrap items-center gap-2'>
+          <h2 className='h5 text-foreground'>{release.version}</h2>
+          {release.unreleased && <Badge status='processing' count='In progress' size='sm' />}
+        </div>
         {date && (
-          <time dateTime={release.date ?? undefined} className='ml-auto text-sm text-muted-foreground tabular-nums'>
+          <time dateTime={release.date ?? undefined} className='block text-xs text-muted-foreground tabular-nums'>
             {date}
           </time>
         )}
-      </div>
-      {release.notes.length > 0 && (
-        <div className='mt-4 space-y-2 text-muted-foreground'>
-          {release.notes.map((note) => (
-            <p key={note}>{renderInlineMarkdown(note)}</p>
+      </aside>
+
+      <div className='min-w-0 p-6 sm:p-8'>
+        {release.notes.length > 0 && (
+          <div className='space-y-2 text-muted-foreground'>
+            {release.notes.map((note) => (
+              <p key={note}>{renderInlineMarkdown(note)}</p>
+            ))}
+          </div>
+        )}
+        <div className='not-first:mt-6 space-y-6'>
+          {release.groups.map((group) => (
+            <ReleaseGroup key={group.title} group={group} />
           ))}
         </div>
-      )}
-      <div className='mt-6 space-y-6'>
-        {release.groups.map((group) => (
-          <ReleaseGroup key={group.title} group={group} />
-        ))}
       </div>
     </section>
   )
@@ -81,63 +91,23 @@ function ReleaseSection({ release }: { release: ChangelogRelease }) {
  */
 export function ChangelogPage() {
   return (
-    <div className='mx-auto max-w-6xl px-6 py-10 sm:px-8'>
-      <header className='max-w-2xl space-y-1'>
-        <h1 className='h1'>Changelogs</h1>
-        <p className='text-muted-foreground'>
-          Changes to SkyTrack UI, grouped by release. Entries are written from the commit history before each release
-          and rendered from the package changelog.
-        </p>
-      </header>
-
-      {changelog.releases.length === 0 ? (
-        <p className='mt-10 text-muted-foreground'>No changelog entries yet.</p>
-      ) : (
-        <div className='mt-8 grid gap-10 lg:grid-cols-[13rem_minmax(0,1fr)]'>
-          <nav aria-label='Changelog releases' className='hidden lg:block'>
-            <div className='sticky top-20 space-y-1'>
-              <div className='px-2 pb-1 text-xs sub-heading'>Releases</div>
-              {changelog.releases.map((release) => {
-                const date = formatReleaseDate(release.date)
-                return (
-                  <a
-                    key={release.id}
-                    href={`#release-${release.id}`}
-                    className='block rounded-(--radius) px-2 py-1.5 text-sm text-muted-foreground hover:bg-muted hover:text-foreground'
-                  >
-                    <span className='block'>{release.version}</span>
-                    <span className='mt-0.5 block text-xs text-muted-foreground tabular-nums'>
-                      {date ?? 'In progress'}
-                    </span>
-                  </a>
-                )
-              })}
+    <div className='flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto'>
+      <PageHeader
+        title='Changelogs'
+      />
+      <ShowcaseGridFrame>
+        <div className='mx-auto w-full max-w-7xl space-y-8'>
+          {changelog.releases.length === 0 ? (
+            <p className='mt-10 text-muted-foreground'>No changelog entries yet.</p>
+          ) : (
+            <div className='min-w-0 space-y-8'>
+              {changelog.releases.map((release) => (
+                <ReleaseSection key={release.id} release={release} />
+              ))}
             </div>
-          </nav>
-
-          <div className='flex gap-2 overflow-x-auto pb-1 lg:hidden'>
-            {changelog.releases.map((release) => {
-              const date = formatReleaseDate(release.date)
-              return (
-                <a
-                  key={release.id}
-                  href={`#release-${release.id}`}
-                  className='shrink-0 rounded-(--radius) border border-border px-2.5 py-1 text-sm text-muted-foreground hover:bg-muted hover:text-foreground'
-                >
-                  <span className='block'>{release.version}</span>
-                  <span className='block text-xs tabular-nums'>{date ?? 'In progress'}</span>
-                </a>
-              )
-            })}
-          </div>
-
-          <div className='min-w-0 space-y-16'>
-            {changelog.releases.map((release) => (
-              <ReleaseSection key={release.id} release={release} />
-            ))}
-          </div>
+          )}
         </div>
-      )}
+      </ShowcaseGridFrame>
     </div>
   )
 }

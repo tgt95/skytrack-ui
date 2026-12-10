@@ -17,8 +17,8 @@ function Separator({
   const sectionClasses =
     variant === 'section' && orientation === 'horizontal'
       ? cn(
-          'h-2 w-full bg-secondary',
-          shadowPosition === 'top' ? 'border-t-2 border-border' : 'border-b-2 border-border'
+          'h-2 w-full bg-border',
+          shadowPosition === 'top' ? 'border-t-2 border-black/10 dark:border-black/25' : 'border-b-2 border-black/10 dark:border-black/25'
         )
       : orientation === 'horizontal'
         ? 'h-px w-full'

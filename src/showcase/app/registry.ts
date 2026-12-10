@@ -36,12 +36,18 @@ export const demosMap = demos.reduce<Record<string, DemoMeta>>((acc, d) => {
 }, {})
 
 export const VIEWS = [
+  ['home', 'Home'],
+  ['foundations', 'Foundations'],
   ['components', 'Components'],
   ['sheet', 'Sheet'],
   ['showcase', 'Showcase'],
   ['pattern', 'Patterns'],
-  ['changelog', 'Changelogs']
+  ['changelog', 'Changelogs'],
+  ['tools', 'Tools']
 ] as const
+
+export const TOP_LEVEL_VIEWS = [VIEWS[1], VIEWS[2], VIEWS[5], VIEWS[6], VIEWS[7]] as const
+export const HOME_VIEWS = [VIEWS[1], VIEWS[2], VIEWS[4], VIEWS[5], VIEWS[6], VIEWS[7]] as const
 
 /** `Overview` and `Dashboard` are two tabs of the merged `showcase` route, not routes of their own. */
 
@@ -59,12 +65,44 @@ export const SHOWCASE_PANELS = [
 
 export type ShowcasePanel = (typeof SHOWCASE_PANELS)[number][0]
 
-export const SHEET_PANELS = [
-  ['reference', '01', 'Reference sheet'],
-  ['picker', '02', 'Token picker']
-] as const
+export type SheetPanel = 'reference'
+export type ToolsPanel = 'sheet' | 'token-browser' | 'token-picker' | 'token-guide'
 
-export type SheetPanel = (typeof SHEET_PANELS)[number][0]
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '')
+
+function currentRoutePath(): string {
+  const pathname = window.location.pathname
+  const appPath = BASE_PATH && pathname.startsWith(BASE_PATH) ? pathname.slice(BASE_PATH.length) : pathname
+  return appPath.replace(/\/$/, '') || '/'
+}
+
+export function pathForView(view: View, panel?: ShowcasePanel | SheetPanel, componentId?: string | null): string {
+  const routes: Record<View, string> = {
+    home: '/',
+    components: componentId ? `/components/${encodeURIComponent(componentId)}` : '/components',
+    sheet: '/components/sheet/reference',
+    showcase: `/components/showcase/${panel === 'dashboard' ? 'dashboard' : 'overview'}`,
+    foundations: '/foundations',
+    pattern: '/patterns',
+    changelog: '/changelogs',
+    tools: '/tools'
+  }
+  return `${BASE_PATH}${routes[view]}`
+}
+
+export function pathForTools(panel?: ToolsPanel): string {
+  const route =
+    panel === 'sheet'
+      ? '/tools/sheet'
+      : panel === 'token-browser'
+      ? '/tools/token-browser'
+      : panel === 'token-picker'
+        ? '/tools/token-picker'
+        : panel === 'token-guide'
+          ? '/tools/token-guide'
+          : '/tools'
+  return `${BASE_PATH}${route}`
+}
 
 /** Legacy routes that now resolve to the merged `showcase` route. */
 const LEGACY_VIEW_ALIASES: Record<string, ShowcasePanel> = {
@@ -73,7 +111,8 @@ const LEGACY_VIEW_ALIASES: Record<string, ShowcasePanel> = {
 }
 
 export function readComponentFromUrl(): string | null {
-  const id = new URLSearchParams(window.location.search).get('component')
+  const routeId = currentRoutePath().match(/^\/components\/([^/]+)$/)?.[1]
+  const id = routeId ? decodeURIComponent(routeId) : new URLSearchParams(window.location.search).get('component')
   return id && demosMap[id] ? id : null
 }
 
@@ -82,9 +121,55 @@ export function readComponentFromUrl(): string | null {
  * so old links keep working.
  */
 export function readViewFromUrl(): View {
-  const route = new URLSearchParams(window.location.search).get('view')
+  const params = new URLSearchParams(window.location.search)
+  const pathname = currentRoutePath()
+  const legacyTokenPicker =
+    pathname === '/components/sheet/picker' ||
+    pathname === '/sheet/picker' ||
+    ((pathname === '/components/sheet' || pathname === '/sheet') &&
+      (params.get('panel') === 'picker' || params.get('isTokenPickerOpen') === 'true'))
+  if (legacyTokenPicker) return 'tools'
+
+  const route = params.get('view')
   if (route && route in LEGACY_VIEW_ALIASES) return 'showcase'
-  return VIEWS.some(([id]) => id === route) ? (route as View) : 'components'
+  if (route && VIEWS.some(([id]) => id === route)) return route as View
+
+  if (pathname === '/') return 'home'
+  if (/^\/components\/showcase(?:\/|$)/.test(pathname) || /^\/showcase(?:\/|$)/.test(pathname)) return 'showcase'
+  if (/^\/components\/sheet(?:\/|$)/.test(pathname) || /^\/sheet(?:\/|$)/.test(pathname)) return 'sheet'
+  if (pathname === '/foundations') return 'foundations'
+  if (pathname === '/patterns') return 'pattern'
+  if (pathname === '/changelogs') return 'changelog'
+  if (
+    pathname === '/tools' ||
+    pathname === '/tools/sheet' ||
+    pathname === '/tools/design-tokens' ||
+    pathname === '/tools/token-browser' ||
+    pathname === '/tools/token-picker' ||
+    pathname === '/tools/token-guide'
+  ) {
+    return 'tools'
+  }
+  if (/^\/components(?:\/|$)/.test(pathname)) return 'components'
+  return 'components'
+}
+
+export function readToolsPanelFromUrl(): ToolsPanel | null {
+  const pathname = currentRoutePath()
+  const params = new URLSearchParams(window.location.search)
+  if (pathname === '/tools/sheet') return 'sheet'
+  if (pathname === '/tools/design-tokens' || pathname === '/tools/token-browser') return 'token-browser'
+  if (pathname === '/tools/token-guide') return 'token-guide'
+  if (
+    pathname === '/tools/token-picker' ||
+    pathname === '/components/sheet/picker' ||
+    pathname === '/sheet/picker' ||
+    ((pathname === '/components/sheet' || pathname === '/sheet') &&
+      (params.get('panel') === 'picker' || params.get('isTokenPickerOpen') === 'true'))
+  ) {
+    return 'token-picker'
+  }
+  return null
 }
 
 /**
@@ -95,16 +180,24 @@ export function readShowcasePanelFromUrl(): ShowcasePanel {
   const params = new URLSearchParams(window.location.search)
   const legacy = LEGACY_VIEW_ALIASES[params.get('view') ?? '']
   if (legacy) return legacy
+  if (currentRoutePath() === '/components/showcase/dashboard' || currentRoutePath() === '/showcase/dashboard') {
+    return 'dashboard'
+  }
   return params.get('panel') === 'dashboard' ? 'dashboard' : 'overview'
 }
 
 export function readSheetPanelFromUrl(): SheetPanel {
-  const params = new URLSearchParams(window.location.search)
-  return params.get('panel') === 'picker' || params.get('isTokenPickerOpen') === 'true' ? 'picker' : 'reference'
+  return 'reference'
 }
 
 /** True when the URL still points at one of the routes merged into `showcase`. */
 export function hasLegacyView(): boolean {
-  const route = new URLSearchParams(window.location.search).get('view')
-  return route != null && route in LEGACY_VIEW_ALIASES
+  const params = new URLSearchParams(window.location.search)
+  const path = currentRoutePath()
+  return (
+    ['view', 'component', 'panel', 'isTokenPickerOpen'].some((key) => params.has(key)) ||
+    /^\/(?:sheet|showcase)(?:\/|$)/.test(path) ||
+    path === '/components/sheet/picker' ||
+    path === '/tools/design-tokens'
+  )
 }

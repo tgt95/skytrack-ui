@@ -2,7 +2,13 @@ import * as React from 'react'
 import { Button as BaseButton } from '@base-ui/react/button'
 import { SidebarSimpleIcon } from '@phosphor-icons/react'
 import { cn } from '@/lib/utils'
-import { CONTROL_FONT_SIZE_CLASSES, type ControlSize } from '@/lib/control-sizes'
+import {
+  CONTROL_FONT_SIZE_CLASSES,
+  CONTROL_GAP_CLASSES,
+  CONTROL_HEIGHT_CLASSES,
+  CONTROL_PADDING_X_CLASSES,
+  type ControlSize
+} from '@/lib/control-sizes'
 import {
   Drawer as MobileDrawer,
   DrawerBackdrop as MobileDrawerBackdrop,
@@ -442,11 +448,13 @@ type SidebarGroupLabelProps = Pick<
   'children' | 'className' | 'id' | 'title' | 'aria-label' | 'aria-labelledby'
 > & {
   render?: React.ReactElement
+  size?: ControlSize
 }
 
-function SidebarGroupLabel({ className, render, children, ...props }: SidebarGroupLabelProps) {
+function SidebarGroupLabel({ className, render, children, size = 'default', ...props }: SidebarGroupLabelProps) {
   const labelClassName = cn(
-    'flex h-8 shrink-0 items-center rounded-(--radius) px-2 text-xs sub-heading text-sidebar-foreground/70 outline-none ring-sidebar-ring transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 group-data-[icon-collapsed=true]/sidebar:-mt-8 group-data-[icon-collapsed=true]/sidebar:opacity-0',
+    'flex h-8 shrink-0 items-center rounded-(--radius) text-xs sub-heading text-sidebar-foreground/70 outline-none ring-sidebar-ring transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 group-data-[icon-collapsed=true]/sidebar:-mt-8 group-data-[icon-collapsed=true]/sidebar:opacity-0',
+    CONTROL_PADDING_X_CLASSES[size],
     render && 'cursor-pointer',
     className
   )
@@ -503,7 +511,7 @@ function SidebarMenu({ className, ...props }: React.ComponentProps<'ul'>) {
     <ul
       data-slot='sidebar-menu'
       data-sidebar='menu'
-      className={cn('flex w-full min-w-0 flex-col gap-1', className)}
+      className={cn('flex w-full min-w-0 flex-col gap-0.5', className)}
       {...props}
     />
   )
@@ -545,13 +553,13 @@ function SidebarMenuButton({
       aria-current={isActive ? 'page' : undefined}
       type='button'
       className={cn(
-        'peer/menu-button group/sidebar-menu-button flex w-full min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-(--radius) px-2 text-left text-sm outline-none transition-[width,height,padding,color,background-color,border-color] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0 [&>span:last-child]:truncate',
+        'peer/menu-button group/sidebar-menu-button flex w-full min-w-0 cursor-pointer items-center overflow-hidden rounded-(--radius) text-left outline-none transition-[width,height,padding,color,background-color,border-color] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0 [&>span:last-child]:truncate',
+        CONTROL_HEIGHT_CLASSES[size],
         CONTROL_FONT_SIZE_CLASSES[size],
+        CONTROL_PADDING_X_CLASSES[size],
+        CONTROL_GAP_CLASSES[size],
         SIDEBAR_MENU_ICON_CLASSES[size],
-        size === 'xs' && 'h-6 gap-1.5',
-        size === 'default' && 'h-8',
-        size === 'sm' && 'h-7',
-        size === 'lg' && 'h-12 group-data-[icon-collapsed=true]/sidebar:!p-0',
+        size === 'lg' && 'group-data-[icon-collapsed=true]/sidebar:!p-0',
         variant === 'outline' && 'border border-sidebar-border bg-background hover:bg-sidebar-accent',
         'data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground',
         'group-data-[icon-collapsed=true]/sidebar:size-8 group-data-[icon-collapsed=true]/sidebar:justify-center group-data-[icon-collapsed=true]/sidebar:p-2 group-data-[icon-collapsed=true]/sidebar:[&>span]:sr-only',
@@ -683,7 +691,8 @@ function SidebarMenuSubButton({ className, isActive = false, size = 'md', ...pro
       aria-current={isActive ? 'page' : undefined}
       type='button'
       className={cn(
-        'flex h-7 min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-(--radius) px-2 text-sidebar-foreground outline-none ring-sidebar-ring transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0 [&>span:last-child]:truncate data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground',
+        'flex h-7 min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-(--radius) text-sidebar-foreground outline-none ring-sidebar-ring transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0 [&>span:last-child]:truncate data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground',
+        CONTROL_PADDING_X_CLASSES[size === 'sm' ? 'sm' : 'default'],
         size === 'sm' && 'text-xs',
         size === 'md' && 'text-sm',
         className

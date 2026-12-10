@@ -46,7 +46,7 @@ function SectionSeparatorPreview({ shadowPosition }: { shadowPosition: 'top' | '
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
-          <Separator variant='section' shadowPosition={shadowPosition} className='border-sidebar-border' />
+          <Separator variant='section' shadowPosition={shadowPosition}/>
           <SidebarGroup>
             <div className='flex items-center gap-1'>
               <SidebarGroupLabel className='flex-1 text-xs sub-heading'>Workspaces</SidebarGroupLabel>
@@ -58,7 +58,7 @@ function SectionSeparatorPreview({ shadowPosition }: { shadowPosition: 'top' | '
               <SidebarMenu>
                 {workspaces.map((workspace, index) => (
                   <SidebarMenuItem key={workspace.name}>
-                    {index > 0 && <Separator className='bg-sidebar-border' />}
+                    {index > 0 && <Separator />}
                     <SidebarMenuButton>
                       <span>{workspace.name}</span>
                     </SidebarMenuButton>

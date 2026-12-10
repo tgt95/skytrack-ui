@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { ArrowCircleDownIcon } from '@phosphor-icons/react'
 import packageJsonRaw from '../../../package.json?raw'
 import { Button } from '@/components/ui/button'
@@ -20,7 +20,7 @@ export interface DroneBlueprintHeroProps {
   onOpenShowcase: () => void
 }
 
-function resolveSkytrackTheme (el: HTMLElement): BlueprintThemeColors {
+function resolveSkytrackTheme(el: HTMLElement): BlueprintThemeColors {
   const styles = getComputedStyle(el)
   const bgRaw = styles.getPropertyValue('--canvas').trim() || styles.backgroundColor
   const borderRaw = styles.getPropertyValue('--muted-foreground').trim()
@@ -54,7 +54,7 @@ function resolveSkytrackTheme (el: HTMLElement): BlueprintThemeColors {
   return { fillHex, strokeHex, guideHex: strokeHex }
 }
 
-function usePrefersReducedMotion (): boolean {
+function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )
@@ -67,9 +67,15 @@ function usePrefersReducedMotion (): boolean {
   return reduced
 }
 
-export function DroneBlueprintHero ({ dark, componentCount, onBrowseCatalog, onOpenShowcase }: DroneBlueprintHeroProps) {
+export function DroneBlueprintHero({ dark, componentCount, onBrowseCatalog, onOpenShowcase }: DroneBlueprintHeroProps) {
   const trackRef = useRef<HTMLElement>(null)
   const canvasHostRef = useRef<HTMLDivElement>(null)
+  const crosshairSvgRef = useRef<SVGSVGElement>(null)
+  const crosshairHorizontalRef = useRef<SVGPathElement>(null)
+  const crosshairVerticalRef = useRef<SVGPathElement>(null)
+  const crosshairBracketsRef = useRef<SVGPathElement>(null)
+  const crosshairCenterRef = useRef<SVGCircleElement>(null)
+  const crosshairCenterDotRef = useRef<SVGCircleElement>(null)
   const progressBarRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<DroneBlueprintStage | null>(null)
   const reducedMotion = usePrefersReducedMotion()
@@ -79,6 +85,8 @@ export function DroneBlueprintHero ({ dark, componentCount, onBrowseCatalog, onO
   const [explodePct, setExplodePct] = useState(reducedMotion ? 55 : 0)
   const [callouts, setCallouts] = useState<ProjectedCallout[]>([])
   const [viewportSize, setViewportSize] = useState({ width: 0, height: 0 })
+  const [crosshairVisible, setCrosshairVisible] = useState(false)
+  const [crosshairLocked, setCrosshairLocked] = useState(false)
 
   const targetExplodeRef = useRef(reducedMotion ? 0.55 : 0)
   const currentExplodeRef = useRef(reducedMotion ? 0.55 : 0)
@@ -245,14 +253,126 @@ export function DroneBlueprintHero ({ dark, componentCount, onBrowseCatalog, onO
 
   const calloutOpacity = Math.min(1, Math.max(0, (explodePct - 10) / 25))
 
+  const handleCrosshairMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'touch') return
+
+    const rect = event.currentTarget.getBoundingClientRect()
+    const x = event.clientX - rect.left
+    const y = event.clientY - rect.top
+    const bracketOuter = 24
+    const bracketArm = 9
+    const isLocked = event.target instanceof Element && Boolean(event.target.closest('button, a, [role="button"]'))
+    const axisGap = isLocked ? bracketOuter : 10
+    const horizontalGapStart = Math.max(0, x - axisGap)
+    const horizontalGapEnd = Math.min(rect.width, x + axisGap)
+    const verticalGapStart = Math.max(0, y - axisGap)
+    const verticalGapEnd = Math.min(rect.height, y + axisGap)
+    const left = x - bracketOuter
+    const right = x + bracketOuter
+    const top = y - bracketOuter
+    const bottom = y + bracketOuter
+    const bracketPath = [
+      `M ${left} ${top + bracketArm} V ${top} H ${left + bracketArm}`,
+      `M ${right - bracketArm} ${top} H ${right} V ${top + bracketArm}`,
+      `M ${right} ${bottom - bracketArm} V ${bottom} H ${right - bracketArm}`,
+      `M ${left + bracketArm} ${bottom} H ${left} V ${bottom - bracketArm}`
+    ].join(' ')
+    const horizontalTicks = Array.from({ length: Math.floor(rect.width / 32) }, (_, index) => {
+      const tickX = (index + 1) * 32
+      if (Math.abs(tickX - x) < axisGap) return ''
+      const tickHalfHeight = (index + 1) % 3 === 0 ? 6 : 3
+      return `M ${tickX} ${y - tickHalfHeight} V ${y + tickHalfHeight}`
+    }).join(' ')
+    const verticalTicks = Array.from({ length: Math.floor(rect.height / 32) }, (_, index) => {
+      const tickY = (index + 1) * 32
+      if (Math.abs(tickY - y) < axisGap) return ''
+      const tickHalfWidth = (index + 1) % 3 === 0 ? 6 : 3
+      return `M ${x - tickHalfWidth} ${tickY} H ${x + tickHalfWidth}`
+    }).join(' ')
+
+    crosshairSvgRef.current?.setAttribute('viewBox', `0 0 ${rect.width} ${rect.height}`)
+    crosshairHorizontalRef.current?.setAttribute(
+      'd',
+      `M 0 ${y} H ${horizontalGapStart} M ${horizontalGapEnd} ${y} H ${rect.width} ${horizontalTicks}`
+    )
+    crosshairVerticalRef.current?.setAttribute(
+      'd',
+      `M ${x} 0 V ${verticalGapStart} M ${x} ${verticalGapEnd} V ${rect.height} ${verticalTicks}`
+    )
+    crosshairBracketsRef.current?.setAttribute('d', bracketPath)
+    crosshairCenterRef.current?.setAttribute('cx', String(x))
+    crosshairCenterRef.current?.setAttribute('cy', String(y))
+    crosshairCenterDotRef.current?.setAttribute('cx', String(x))
+    crosshairCenterDotRef.current?.setAttribute('cy', String(y))
+    setCrosshairVisible(true)
+    setCrosshairLocked(isLocked)
+  }
+
+  const handleCrosshairLeave = () => {
+    setCrosshairVisible(false)
+    setCrosshairLocked(false)
+  }
+
   return (
     <section
       ref={trackRef}
       aria-label='SkyTrack UI Interactive Blueprint Hero'
       className={reducedMotion ? 'relative w-full min-h-[540px]' : 'relative w-full h-[220vh]'}
     >
-      <div className='sticky top-14 grid h-[calc(100vh-3.5rem)] min-h-[560px] w-full grid-cols-1 overflow-hidden border-b border-border lg:grid-cols-[minmax(360px,40%)_1fr]'>
-        <div className='relative z-20 flex flex-col justify-between overflow-visible border-b border-border bg-background p-8 sm:p-10 lg:border-r lg:border-b-0'>
+      <div
+        className='sticky top-14 grid h-[calc(100vh-3.5rem)] min-h-[560px] w-full grid-cols-1 cursor-none overflow-hidden border-b border-border [&_*]:cursor-none lg:grid-cols-[minmax(360px,40%)_1fr]'
+        onPointerMove={handleCrosshairMove}
+        onPointerLeave={handleCrosshairLeave}
+      >
+        <div
+          aria-hidden='true'
+          className={`pointer-events-none absolute inset-0 z-30 overflow-hidden ${reducedMotion ? '' : 'transition-opacity duration-150'} ${crosshairVisible ? 'opacity-100' : 'opacity-0'}`}
+        >
+          <svg ref={crosshairSvgRef} className='absolute size-full' viewBox='0 0 1 1' preserveAspectRatio='none'>
+            <g
+              fill='none'
+              stroke='var(--foreground)'
+              strokeOpacity='0.5'
+              strokeWidth='0.75'
+              vectorEffect='non-scaling-stroke'
+            >
+              <path ref={crosshairHorizontalRef} />
+              <path ref={crosshairVerticalRef} />
+            </g>
+            <g
+              fill='none'
+              stroke='var(--foreground)'
+              strokeOpacity='0.88'
+              strokeWidth='1.25'
+              style={{
+                opacity: crosshairLocked ? 1 : 0,
+                transform: crosshairLocked ? 'scale(1)' : 'scale(1.22)',
+                transformBox: 'fill-box',
+                transformOrigin: 'center',
+                transition: reducedMotion
+                  ? 'none'
+                  : 'opacity 180ms ease-out, transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1)'
+              }}
+            >
+              <path ref={crosshairBracketsRef} />
+            </g>
+            <g
+              fill='none'
+              stroke='var(--foreground)'
+              strokeOpacity='0.5'
+              strokeWidth='0.75'
+              style={{
+                opacity: crosshairLocked ? 0 : 1,
+                transition: reducedMotion ? 'none' : 'opacity 140ms ease-out'
+              }}
+            >
+              <circle ref={crosshairCenterRef} r='9' />
+              <circle ref={crosshairCenterDotRef} r='1.5' fill='var(--foreground)' />
+            </g>
+          </svg>
+        </div>
+
+        <div className='relative z-20 flex flex-col justify-between overflow-visible border-b border-border bg-background p-8 sm:pl-16 sm:p-12 lg:border-r lg:border-b-0'>
           <div
             aria-hidden='true'
             className='pointer-events-none absolute top-0 -right-px hidden h-10 w-10 border-b border-l border-border bg-canvas lg:block'
@@ -266,11 +386,9 @@ export function DroneBlueprintHero ({ dark, componentCount, onBrowseCatalog, onO
             <span className='absolute -top-0.5 -left-0.5 size-1 bg-foreground' />
           </div>
 
-          <div className='flex items-center justify-between gap-4 lg:pr-6'>
-            <div className='font-mono text-xs tracking-wider text-muted-foreground'>{SKYTRACK_UI_VERSION}</div>
-            <span className='font-mono text-[11px] tracking-wider text-muted-foreground'>
-              {componentCount} COMPONENTS
-            </span>
+          <div className='flex items-center justify-between gap-4 lg:pr-8'>
+            <div className='text-xs sub-heading'>{SKYTRACK_UI_VERSION}</div>
+            <span className='text-xs sub-heading'>{componentCount} COMPONENTS</span>
           </div>
 
           <div className='my-auto space-y-8 py-6'>
@@ -285,7 +403,9 @@ export function DroneBlueprintHero ({ dark, componentCount, onBrowseCatalog, onO
                 }}
               />
             </div>
-            <h1 className='h1 leading-tight'>Design system for <br/> autonomous flight telemetry <br/> and mission control</h1>
+            <h1 className='h1 leading-tight'>
+              Design system for <br /> autonomous flight telemetry <br /> and mission control
+            </h1>
             <div className='flex flex-wrap items-center gap-3'>
               <Button size='lg' onClick={onBrowseCatalog}>
                 <ArrowCircleDownIcon />
