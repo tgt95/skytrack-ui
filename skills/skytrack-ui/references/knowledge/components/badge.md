@@ -74,10 +74,15 @@ The `status` prop defines semantic colors:
 - `default`: Neutral muted background with contrasting text (`bg-muted text-foreground`).
 - `success`: Success fill for online drones or completed missions (`bg-success text-(--foreground-inverse)`).
 - `processing`: Primary fill for active syncing or in-flight operations (`bg-primary text-primary-foreground`).
-- `secondary`: Secondary fill for low-priority or auxiliary indicators (`bg-secondary text-secondary-foreground`).
+- `info`: Informational telemetry state (`bg-info text-(--foreground-inverse)`).
 - `error`: Destructive red fill for critical battery, collision, or lost-link alerts (`bg-destructive text-(--foreground-inverse)`).
 - `warning`: Warning fill for cautionary alerts (`bg-warning text-(--foreground-inverse)`).
-- `outline`: Border-only pill with background fill (`border border-input bg-background text-foreground`).
+
+The `variant` prop switches visual treatment:
+
+- `default`: Solid fill defined by `status`.
+- `outline`: Border-only pill (`border border-input bg-background text-foreground`).
+- `subtle`: Low-emphasis tinted surface (`bg-*-subtle`) with a 30% semantic border and matching semantic text (`text-success`, `text-warning`, `text-destructive`, `text-info`, `text-primary`). Dot badges keep solid fills for legibility.
 
 Modifiers:
 

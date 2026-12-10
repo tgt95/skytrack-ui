@@ -60,28 +60,33 @@ import {
 import skytrackLogo from '../../public/skytrack-logo-full.svg?raw'
 import {
   GROUP_ORDER,
+  SHEET_PANELS,
   demos,
   demosMap,
   View,
   Audience,
   SHOWCASE_PANELS,
   ShowcasePanel,
+  SheetPanel,
   readComponentFromUrl,
   readViewFromUrl,
   readShowcasePanelFromUrl,
+  readSheetPanelFromUrl,
   hasLegacyView
 } from './app/registry'
+import { TokenPicker } from './token-picker'
 import { ComponentsCatalog } from './components-catalog'
 import { resetDocumentScroll } from '@/lib/reset-document-scroll'
 import { ViewSwitcher } from './app/view-switcher'
 import { SearchTrigger } from './app/search-trigger'
 
-export function App () {
+export function App() {
   const [dark, setDark] = useState(() => localStorage.getItem('skytrack-ui-theme') === 'dark')
   const [query, setQuery] = useState('')
   const [view, setView] = useState<View>(readViewFromUrl)
   const [componentId, setComponentId] = useState<string | null>(readComponentFromUrl)
   const [showcasePanel, setShowcasePanel] = useState<ShowcasePanel>(readShowcasePanelFromUrl)
+  const [sheetPanel, setSheetPanel] = useState<SheetPanel>(readSheetPanelFromUrl)
   const [audience, setAudience] = useState<Audience>('designer')
   const [commandOpen, setCommandOpen] = useState(false)
   const [commandQuery, setCommandQuery] = useState('')
@@ -91,6 +96,7 @@ export function App () {
     url.searchParams.set('view', nextView)
     url.searchParams.delete('component')
     if (nextView === 'showcase') url.searchParams.set('panel', showcasePanel)
+    else if (nextView === 'sheet') url.searchParams.set('panel', sheetPanel)
     else url.searchParams.delete('panel')
     window.history.pushState({ view: nextView }, '', url)
     setView(nextView)
@@ -109,6 +115,17 @@ export function App () {
     setShowcasePanel(panel)
   }
 
+  const selectSheetPanel = (panel: SheetPanel) => {
+    const url = new URL(window.location.href)
+    url.searchParams.set('view', 'sheet')
+    url.searchParams.delete('component')
+    url.searchParams.set('panel', panel)
+    window.history.pushState({ view: 'sheet', panel }, '', url)
+    setView('sheet')
+    setComponentId(null)
+    setSheetPanel(panel)
+  }
+
   const navigateToComponent = (id: string | null) => {
     const url = new URL(window.location.href)
     url.searchParams.set('view', 'components')
@@ -125,6 +142,7 @@ export function App () {
       setView(readViewFromUrl())
       setComponentId(readComponentFromUrl())
       setShowcasePanel(readShowcasePanelFromUrl())
+      setSheetPanel(readSheetPanelFromUrl())
     }
     window.addEventListener('popstate', syncViewFromUrl)
     return () => window.removeEventListener('popstate', syncViewFromUrl)
@@ -171,7 +189,7 @@ export function App () {
     }
   }, [view, showcasePanel])
 
-  useLayoutEffect(resetDocumentScroll, [view, componentId, showcasePanel])
+  useLayoutEffect(resetDocumentScroll, [view, componentId, showcasePanel, sheetPanel])
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark)
@@ -191,7 +209,7 @@ export function App () {
   }, [query])
 
   const renderViewContent = (selectedAudience: Audience) =>
-    view === 'showcase' ? null : view === 'components' ? (
+    view === 'showcase' || view === 'sheet' ? null : view === 'components' ? (
       componentId ? (
         (() => {
           const d = demosMap[componentId]
@@ -205,7 +223,7 @@ export function App () {
               <header className='space-y-2'>
                 <h1 className='h1'>{d.title}</h1>
                 <p className='text-muted-foreground'>
-                  {selectedAudience === 'designer' ? designerGuideline?.description ?? d.description : d.description}
+                  {selectedAudience === 'designer' ? (designerGuideline?.description ?? d.description) : d.description}
                 </p>
               </header>
               {selectedAudience === 'designer' && designerGuideline ? (
@@ -242,19 +260,17 @@ export function App () {
       <PatternLibrary query={query} audience={selectedAudience} onClearSearch={() => setQuery('')} />
     ) : view === 'changelog' ? (
       <ChangelogPage />
-    ) : (
-      <Sheet className='mx-auto bg-(--canvas) px-8 py-10' />
-    )
+    ) : null
 
   return (
     <SidebarProvider className='min-h-screen w-full bg-background'>
       {view === 'components' && (
-        <Sidebar className='md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0'>
+        <Sidebar className='md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0 bg-card'>
           <SidebarHeader className='gap-0 p-0'>
             <div className='flex h-14 items-center gap-2 border-b border-sidebar-border px-5'>
               <ShowcaseBrandLink logo={skytrackLogo} />
               <div className='relative flex items-center justify-centerh-5'>
-                <Badge count='ui' status='outline' className='text-sm font-semibold border-primary shrink-0' />
+                <Badge count='ui' variant='outline' className='text-sm font-semibold border-primary shrink-0' />
                 <div className='absolute h-2 w-2 bg-background border-primary border top-0 right-0 translate-x-1/2 -translate-y-1/2' />
                 <div className='absolute h-2 w-2 bg-background border-primary border top-0 left-0 -translate-x-1/2 -translate-y-1/2' />
                 <div className='absolute h-2 w-2 bg-background border-primary border bottom-0 right-0 translate-x-1/2 translate-y-1/2' />
@@ -297,9 +313,10 @@ export function App () {
         </Sidebar>
       )}
       <Tabs
-        value={view === 'showcase' ? showcasePanel : audience}
+        value={view === 'showcase' ? showcasePanel : view === 'sheet' ? sheetPanel : audience}
         onValueChange={(value) => {
           if (value === 'overview' || value === 'dashboard') selectShowcasePanel(value)
+          else if (value === 'reference' || value === 'picker') selectSheetPanel(value)
           else setAudience(value as Audience)
         }}
         className='w-full min-w-0 flex-1 gap-0'
@@ -385,11 +402,16 @@ export function App () {
               </div>
             </>
           )}
-          {view === 'showcase' && (
+          {(view === 'showcase' || view === 'sheet') && (
             <div className='flex flex-row items-center gap-2'>
               <div className='hidden text-xs text-muted-foreground sm:block'>Show:</div>
-              <TabsList variant='filled' width='hug' aria-label='Showcase view' className='shrink-0'>
-                {SHOWCASE_PANELS.map(([panel, index, label]) => (
+              <TabsList
+                variant='filled'
+                width='hug'
+                aria-label={view === 'sheet' ? 'Sheet view' : 'Showcase view'}
+                className='shrink-0'
+              >
+                {(view === 'sheet' ? SHEET_PANELS : SHOWCASE_PANELS).map(([panel, index, label]) => (
                   <TooltipProvider key={panel}>
                     <Tooltip>
                       <TooltipTrigger
@@ -434,12 +456,32 @@ export function App () {
               <OverviewDashboard />
             </div>
           </TabsPanel>
+          <TabsPanel value='reference' className='min-w-0 outline-none bg-canvas'>
+            <Sheet className='mx-auto bg-canvas px-8 py-10' onOpenTokenPicker={() => selectSheetPanel('picker')} />
+          </TabsPanel>
+          <TabsPanel value='picker' className='min-w-0 outline-none bg-canvas'>
+            <TokenPicker onBackToSheet={() => selectSheetPanel('reference')} />
+          </TabsPanel>
         </main>
       </Tabs>
       <CommandDialog open={commandOpen} onOpenChange={setCommandOpen}>
         <CommandInput value={commandQuery} onValueChange={setCommandQuery} placeholder='Search components...' />
         <CommandList>
           <CommandEmpty>No components found.</CommandEmpty>
+          {'token picker surface color border'.includes(commandQuery.trim().toLowerCase()) && (
+            <CommandGroup heading='Tools'>
+              <CommandItem
+                value='Token picker'
+                onSelect={() => {
+                  setQuery('')
+                  setCommandOpen(false)
+                  selectSheetPanel('picker')
+                }}
+              >
+                Token picker
+              </CommandItem>
+            </CommandGroup>
+          )}
           {GROUP_ORDER.map((group) => {
             const items = demos.filter(
               (demo) =>

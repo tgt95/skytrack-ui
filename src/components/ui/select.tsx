@@ -172,7 +172,7 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
     <BaseSelect.Item
       data-slot='select-item'
       className={cn(
-        'relative grid cursor-pointer grid-cols-[1rem_1fr] items-center gap-2 rounded-(--radius) px-2 py-1.5 text-sm select-none',
+        'relative grid cursor-pointer grid-cols-[1rem_1fr] items-center gap-2 rounded-(--radius) px-2 py-1.5 text-sm transition-colors select-none',
         'data-highlighted:bg-accent data-highlighted:text-accent-foreground',
         'data-disabled:pointer-events-none data-disabled:opacity-50',
         focusRing,

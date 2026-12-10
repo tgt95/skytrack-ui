@@ -444,9 +444,9 @@ function PreviewStyle0() {
         </p>
       </div>
       <div className='flex flex-wrap items-center gap-2'>
-        <Badge status='outline' count='Survey' />
-        <Badge status='outline' count='Mapping' />
-        <Badge status='outline' count='Inspection' />
+        <Badge variant='outline' count='Survey' />
+        <Badge variant='outline' count='Mapping' />
+        <Badge variant='outline' count='Inspection' />
       </div>
       <div className='flex items-center justify-between gap-4 p-3 -mx-2 bg-muted'>
         <div className='space-y-2'>
@@ -570,7 +570,7 @@ function PreviewStyle1() {
             <p className='text-8xl heading tabular-nums pb-2'>A8</p>
             <div className='flex items-center justify-between border-t border-primary-foreground/30 pt-2 text-sm'>
               <span className='w-full text-center'>Quadcopter</span>
-              {/* <Badge status='secondary' count='Verified' /> */}
+              {/* <Badge status='default' count='Verified' /> */}
             </div>
           </div>
         </div>
@@ -863,8 +863,8 @@ export function OverviewStyle({ className = '' }: { className?: string }) {
         />
         <div className='flex flex-wrap items-center gap-2 text-xs font-semibold'>
           <Badge status='processing' count='Badge' />
-          <Badge status='secondary' count='Secondary' />
-          <Badge status='outline' count='Outline' />
+          <Badge status='processing' variant='subtle' count='Subtle' />
+          <Badge variant='outline' count='Outline' />
         </div>
 
         <div className='flex items-center gap-8'>
@@ -1025,7 +1025,7 @@ export function OverviewStyle({ className = '' }: { className?: string }) {
       <Card>
         <div className='flex items-center gap-2'>
           <CardTitle>Contributors</CardTitle>
-          <Badge status='secondary' count='312' />
+          <Badge status='default' count='312' />
         </div>
         <div className='flex flex-wrap gap-2'>
           {[
@@ -1066,7 +1066,7 @@ export function OverviewStyle({ className = '' }: { className?: string }) {
         <div className='flex flex-col gap-0.5'>
           <div className='flex items-center justify-between gap-2'>
             <CardTitle>Invoice #INV-2847</CardTitle>
-            <Badge status='outline' count='Pending' />
+            <Badge variant='outline' count='Pending' />
           </div>
           <CardSub>Due March 30, 2026</CardSub>
         </div>

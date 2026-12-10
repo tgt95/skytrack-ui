@@ -171,7 +171,7 @@ function PatternOutlineLinks({
             href={`#pattern-section-${pageId}-${node.id}`}
             aria-current={activeHeading === node.id ? 'location' : undefined}
             onClick={() => onNavigate(node.id)}
-            className={`text-sm block rounded-(--radius) -mx-2 px-2 py-0.5 hover:bg-accent/60 focus-visible:bg-accent/60 ${
+            className={`text-sm block rounded-(--radius) -mx-2 px-2 py-0.5 hover:bg-accent focus-visible:bg-accent ${
               activeHeading === node.id ? 'bg-accent text-accent-foreground' : 'text-muted-foreground'
             }`}
           >

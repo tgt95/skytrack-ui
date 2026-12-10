@@ -111,7 +111,7 @@ function PatternNavigation({
                   {pattern.sourceStatus !== 'Universal' && (
                     <Badge
                       count={group === 'Community' ? 'Community' : 'Local'}
-                      status='outline'
+                      variant='outline'
                       className='rounded-(--radius)'
                     />
                   )}
@@ -126,7 +126,7 @@ function PatternNavigation({
 }
 
 function SourceStatusBadge({ pattern }: { pattern: PatternDefinition }) {
-  return <Badge count={pattern.sourceStatus} status='outline' className='rounded-(--radius)' />
+  return <Badge count={pattern.sourceStatus} variant='outline' className='rounded-(--radius)' />
 }
 
 export function PatternLibrary({ query, audience, onClearSearch }: PatternLibraryProps) {

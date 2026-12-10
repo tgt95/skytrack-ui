@@ -537,12 +537,11 @@ function SidebarMenuButton({
       aria-current={isActive ? 'page' : undefined}
       type='button'
       className={cn(
-        'peer/menu-button group/sidebar-menu-button flex w-full min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-(--radius) px-2 text-left text-sm outline-none transition-[width,height,padding] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0 [&>span:last-child]:truncate',
+        'peer/menu-button group/sidebar-menu-button flex w-full min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-(--radius) px-2 text-left text-sm outline-none transition-[width,height,padding,color,background-color,border-color] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0 [&>span:last-child]:truncate',
         size === 'default' && 'h-8',
         size === 'sm' && 'h-7 text-xs',
         size === 'lg' && 'h-12 text-sm group-data-[icon-collapsed=true]/sidebar:!p-0',
-        variant === 'outline' &&
-          'border border-sidebar-border bg-background shadow-[0_0_0_1px_var(--sidebar-border)] hover:bg-sidebar-accent hover:shadow-[0_0_0_1px_var(--sidebar-accent)]',
+        variant === 'outline' && 'border border-sidebar-border bg-background hover:bg-sidebar-accent',
         'data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground',
         'group-data-[icon-collapsed=true]/sidebar:size-8 group-data-[icon-collapsed=true]/sidebar:justify-center group-data-[icon-collapsed=true]/sidebar:p-2 group-data-[icon-collapsed=true]/sidebar:[&>span]:sr-only',
         className
@@ -673,7 +672,7 @@ function SidebarMenuSubButton({ className, isActive = false, size = 'md', ...pro
       aria-current={isActive ? 'page' : undefined}
       type='button'
       className={cn(
-        'flex h-7 min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-(--radius) px-2 text-sidebar-foreground outline-none ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0 [&>span:last-child]:truncate data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground',
+        'flex h-7 min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-(--radius) px-2 text-sidebar-foreground outline-none ring-sidebar-ring transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0 [&>span:last-child]:truncate data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground',
         size === 'sm' && 'text-xs',
         size === 'md' && 'text-sm',
         className

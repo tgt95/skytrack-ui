@@ -96,7 +96,7 @@ function CommandItem({ className, ...props }: React.ComponentProps<typeof Comman
     <CommandPrimitive.Item
       data-slot='command-item'
       className={cn(
-        'relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none select-none',
+        'relative flex cursor-default items-center gap-2 rounded-(--radius) px-2 py-1.5 text-sm outline-none transition-colors select-none',
         'data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50',
         className
       )}

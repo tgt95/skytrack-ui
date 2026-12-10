@@ -47,12 +47,12 @@ export const toggleSizeClasses: Record<ControlSize | 'icon' | 'icon-xs' | 'icon-
 export const toggleVariantConfig = {
   variants: {
     variant: {
-      default: 'bg-transparent hover:bg-muted hover:text-foreground',
-      outline: 'border border-input bg-transparent hover:bg-accent',
+      default: 'bg-transparent hover:bg-accent hover:text-accent-foreground',
+      outline: 'border border-input bg-transparent hover:bg-accent hover:text-accent-foreground',
       segmented:
-        'flex-1 justify-center rounded-(--radius) bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground data-pressed:bg-card data-pressed:text-foreground data-pressed:shadow-sm',
+        'flex-1 justify-center rounded-(--radius) bg-transparent text-muted-foreground hover:bg-accent hover:text-accent-foreground data-pressed:bg-background dark:data-pressed:bg-secondary data-pressed:text-foreground data-pressed:shadow-xs',
       brand:
-        'bg-transparent hover:bg-muted hover:text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground'
+        'bg-transparent hover:bg-accent hover:text-accent-foreground data-pressed:bg-primary data-pressed:text-primary-foreground'
     },
     size: {
       default: toggleSizeClasses.default,

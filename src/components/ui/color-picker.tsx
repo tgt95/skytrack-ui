@@ -185,7 +185,7 @@ function ColorPickerTrigger({
           className={cn(
             'inline-flex w-full min-w-0 cursor-pointer items-center justify-start rounded-(--radius) border border-input bg-background text-left text-foreground shadow-xs transition-colors',
             CONTROL_SIZE_CLASSES[size],
-            'hover:bg-accent/40 disabled:cursor-not-allowed disabled:opacity-50',
+            'hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50',
             'data-[invalid]:border-destructive data-[invalid]:ring-destructive/20',
             focusRing,
             className

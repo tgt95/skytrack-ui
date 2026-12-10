@@ -5,13 +5,12 @@ import { cn } from '@/lib/utils'
 export const badgeVariants = cva('uppercase tracking-wide', {
   variants: {
     status: {
-      default: 'bg-muted text-foreground', // AntD default badge is red
+      default: 'bg-muted text-foreground',
       success: 'bg-success text-(--foreground-inverse)',
       warning: 'bg-warning text-(--foreground-inverse)',
       error: 'bg-destructive text-(--foreground-inverse)',
-      processing: 'bg-primary text-primary-foreground',
-      secondary: 'bg-secondary text-secondary-foreground',
-      outline: 'border border-input bg-background text-foreground'
+      info: 'bg-info text-(--foreground-inverse)',
+      processing: 'bg-primary text-primary-foreground'
     },
     size: {
       default: 'h-5 min-w-5 px-1.5 text-xs',
@@ -21,10 +20,23 @@ export const badgeVariants = cva('uppercase tracking-wide', {
   defaultVariants: { status: 'default', size: 'default' }
 })
 
+type BadgeStatusKey = NonNullable<VariantProps<typeof badgeVariants>['status']>
+
+const SUBTLE_STATUS_CLASSES: Record<BadgeStatusKey, string> = {
+  default: 'border border-border bg-card-nested text-muted-foreground',
+  success: 'border border-success/30 bg-success-subtle text-success',
+  warning: 'border border-warning/30 bg-warning-subtle text-warning',
+  error: 'border border-destructive/30 bg-destructive-subtle text-destructive',
+  info: 'border border-info/30 bg-info-subtle text-info',
+  processing: 'border border-primary/30 bg-primary/10 text-primary'
+}
+
+const OUTLINE_STATUS_CLASS = 'border border-input bg-background text-foreground'
+
 export type BadgeProps = React.ComponentProps<'span'> &
   VariantProps<typeof badgeVariants> & {
-    /** Visual variant alias for standalone badges. */
-    variant?: 'default' | 'outline'
+    /** Visual style of the badge: solid (`default`), bordered (`outline`), or tinted (`subtle`). */
+    variant?: 'default' | 'outline' | 'subtle'
     /** Count rendered inside the pill. Omit it when using `dot`. */
     count?: React.ReactNode
     /** A numeric count above this renders as `{maxCount}+`. Default 99. */
@@ -73,10 +85,14 @@ function Badge({
       data-slot='badge-count'
       className={cn(
         'relative inline-flex items-center justify-center leading-none font-medium tabular-nums',
-        // Dot keeps the status color but drops the size variant so `size-1.5` wins.
+        // Dot keeps the solid status color and drops size so `size-1.5` wins.
         dot
           ? cn('size-1.5 p-0 rounded-full', badgeVariants({ status, size: null }))
-          : cn('', badgeVariants({ status: variant === 'outline' ? 'outline' : status, size })),
+          : variant === 'outline'
+            ? cn(OUTLINE_STATUS_CLASS, badgeVariants({ status: null, size }))
+            : variant === 'subtle'
+              ? cn(SUBTLE_STATUS_CLASSES[status ?? 'default'], badgeVariants({ status: null, size }))
+              : cn('', badgeVariants({ status, size })),
         className
       )}
       {...props}

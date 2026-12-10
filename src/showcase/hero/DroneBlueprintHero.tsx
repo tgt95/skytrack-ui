@@ -22,7 +22,7 @@ export interface DroneBlueprintHeroProps {
 
 function resolveSkytrackTheme (el: HTMLElement): BlueprintThemeColors {
   const styles = getComputedStyle(el)
-  const bgRaw = styles.getPropertyValue('--muted').trim() || styles.backgroundColor
+  const bgRaw = styles.getPropertyValue('--canvas').trim() || styles.backgroundColor
   const borderRaw = styles.getPropertyValue('--muted-foreground').trim()
 
   const canvas = document.createElement('canvas')
@@ -255,13 +255,13 @@ export function DroneBlueprintHero ({ dark, componentCount, onBrowseCatalog, onO
         <div className='relative z-20 flex flex-col justify-between overflow-visible border-b border-border bg-background p-8 sm:p-10 lg:border-r lg:border-b-0'>
           <div
             aria-hidden='true'
-            className='pointer-events-none absolute top-0 -right-px hidden h-10 w-6 border-b border-l border-border bg-muted lg:block'
+            className='pointer-events-none absolute top-0 -right-px hidden h-10 w-10 border-b border-l border-border bg-canvas lg:block'
           >
             <span className='absolute -bottom-0.5 -left-0.5 size-1 bg-foreground' />
           </div>
           <div
             aria-hidden='true'
-            className='pointer-events-none absolute -right-px bottom-0 hidden h-10 w-6 border-t border-l border-border bg-muted lg:block'
+            className='pointer-events-none absolute -right-px bottom-0 hidden h-10 w-10 border-t border-l border-border bg-canvas lg:block'
           >
             <span className='absolute -top-0.5 -left-0.5 size-1 bg-foreground' />
           </div>
@@ -275,6 +275,7 @@ export function DroneBlueprintHero ({ dark, componentCount, onBrowseCatalog, onO
 
           <div className='my-auto space-y-8 py-6'>
             <div className='relative min-h-16 select-none sm:min-h-20'>
+              {/* <div className='h3 leading-tight relative z-1'>Design system</div> */}
               <div
                 aria-hidden='true'
                 className='pointer-events-none absolute inset-y-0 -right-10 left-0 hidden opacity-60 lg:block'
@@ -284,7 +285,7 @@ export function DroneBlueprintHero ({ dark, componentCount, onBrowseCatalog, onO
                 }}
               />
             </div>
-            <h1 className='h1 leading-tight'>Design system for autonomous flight telemetry and <br/> mission control</h1>
+            <h1 className='h1 leading-tight'>Design system for <br/> autonomous flight telemetry <br/> and mission control</h1>
             <div className='flex flex-wrap items-center gap-3'>
               <Button size='lg' onClick={onBrowseCatalog}>
                 <ArrowCircleDownIcon />
@@ -329,7 +330,7 @@ export function DroneBlueprintHero ({ dark, componentCount, onBrowseCatalog, onO
         </div>
 
         <div
-          className='relative z-10 flex h-full min-h-[380px] flex-col justify-end overflow-hidden bg-muted'
+          className='relative z-10 flex h-full min-h-[380px] flex-col justify-end overflow-hidden bg-canvas'
           style={{
             backgroundImage: 'radial-gradient(circle, var(--border) 1px, transparent 1px)',
             backgroundSize: '18px 18px'

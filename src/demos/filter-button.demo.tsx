@@ -5,13 +5,13 @@ import { FilterButton } from '@/components/ui/filter-button'
 import type { DemoMeta } from '@/showcase/demo'
 
 const STATUS_OPTIONS = [
-  { value: 'planned', label: 'Planned'},
-  { value: 'active', label: 'Active'},
-  { value: 'closed', label: 'Closed'},
-  { value: 'archived', label: 'Archived'}
+  { value: 'planned', label: 'Planned' },
+  { value: 'active', label: 'Active' },
+  { value: 'closed', label: 'Closed' },
+  { value: 'archived', label: 'Archived' }
   // { value: 'planned', label: <Badge count='Planned' status='processing' /> },
   // { value: 'active', label: <Badge count='Active' status='success' /> },
-  // { value: 'closed', label: <Badge count='Closed' status='secondary' /> },
+  // { value: 'closed', label: <Badge count='Closed' status='default' /> },
   // { value: 'archived', label: <Badge count='Archived' status='error' /> }
 ]
 
@@ -36,7 +36,7 @@ const SIZES = [
   { size: 'lg', label: 'Large' }
 ] as const
 
-function StatusFilterButton () {
+function StatusFilterButton() {
   const [value, setValue] = React.useState<string[]>(['active'])
 
   return (
@@ -48,7 +48,7 @@ function StatusFilterButton () {
   )
 }
 
-function AssigneeFilterButton () {
+function AssigneeFilterButton() {
   const [value, setValue] = React.useState<string[]>([])
 
   return (
@@ -59,7 +59,7 @@ function AssigneeFilterButton () {
   )
 }
 
-function SizedFilterButton ({ size }: { size: 'xs' | 'sm' | 'default' | 'lg' }) {
+function SizedFilterButton({ size }: { size: 'xs' | 'sm' | 'default' | 'lg' }) {
   const [value, setValue] = React.useState<string[]>([])
 
   return (
@@ -70,7 +70,7 @@ function SizedFilterButton ({ size }: { size: 'xs' | 'sm' | 'default' | 'lg' }) 
   )
 }
 
-function VariantFilterButton ({ variant }: { variant: 'default' | 'outline' | 'secondary' }) {
+function VariantFilterButton({ variant }: { variant: 'default' | 'outline' | 'secondary' }) {
   const [value, setValue] = React.useState<string[]>([])
 
   return (
@@ -88,7 +88,7 @@ function VariantFilterButton ({ variant }: { variant: 'default' | 'outline' | 's
   )
 }
 
-function DisabledOptionsFilterButton () {
+function DisabledOptionsFilterButton() {
   const [value, setValue] = React.useState<string[]>(['east'])
 
   return (

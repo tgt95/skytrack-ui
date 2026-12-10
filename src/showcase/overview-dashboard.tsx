@@ -427,7 +427,7 @@ export function OverviewDashboard() {
             <span className='size-1.5 rounded-full bg-chart-2' />
             Pending Setup
           </span> */}
-          <Badge status='outline' count='Pending Setup' />
+          <Badge variant='outline' count='Pending Setup' />
         </div>
         <div className='flex flex-col bg-muted/60 px-4 py-3 text-sm'>
           <div className='flex items-center justify-between py-1'>
@@ -675,7 +675,7 @@ export function OverviewDashboard() {
             <CardTitle>Visitors</CardTitle>
             <CardSub>Last 6 months</CardSub>
           </div>
-          <Badge status='secondary' count='+2% vs last month' />
+          <Badge status='default' count='+2% vs last month' />
         </div>
         <AreaSpark id='spark-visitors' points={[0.16, 0.85, 0.46, 0.6, 0.3, 0.32]} />
       </Card>

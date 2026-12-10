@@ -42,15 +42,33 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --canvas: color-mix(in oklab, var(--muted) 50%, transparent);
+  /* Align --secondary* with Tailwind neutral (instead of zinc in shared-tokens.css). */
+  --secondary: var(--color-neutral-100); /* #f5f5f5 | old: #f4f4f5 */
+  --secondary-foreground: var(--color-neutral-900); /* #171717 | old: #18181b */
+  --accent: color-mix(in oklch, var(--foreground) 7%, transparent); /* old: #f5f5f5 */
+  --accent-foreground: var(--color-neutral-900); /* #171717 | old: #171717 */
+
+  --canvas: var(--color-neutral-100); /* #f5f5f5 | old: color-mix(in oklab, var(--muted) 50%, transparent) */
+  --card-nested: color-mix(in oklch, var(--muted) 55%, var(--card));
+  --card-nested-foreground: var(--foreground);
+  --border-strong: var(--color-neutral-500);
   --foreground-static: var(--color-neutral-950);
   --foreground-inverse: var(--color-white);
   --foreground-inverse-static: var(--color-white);
 
-  /* Functional status colors derived from Tailwind's palette primitives. */
+  /* Functional status colors derived from Tailwind's palette primitives (WCAG AA >= 4.5:1 on white & canvas). */
+  --destructive: var(--color-red-700); /* #c10007 | old: #e7000b */
   --success: var(--color-green-700);
-  --warning: var(--color-orange-500);
+  --warning: var(--color-orange-700); /* #ca3500 | old: var(--color-orange-500) */
   --info: var(--color-blue-600);
+  --favorite: var(--color-amber-700); /* #bb4d00 | old: var(--color-amber-500) */
+
+  /* Subtle semantic surfaces tuned for >= 4.5:1 status text contrast. */
+  --success-subtle: color-mix(in oklch, var(--success) 7%, var(--card));
+  --warning-subtle: color-mix(in oklch, var(--warning) 7%, var(--card));
+  --info-subtle: color-mix(in oklch, var(--info) 7%, var(--card));
+  --destructive-subtle: color-mix(in oklch, var(--destructive) 7%, var(--card));
+  --favorite-subtle: color-mix(in oklch, var(--favorite) 7%, var(--card));
 
   /* Categorical chart series colors; keep these separate from functional status tokens. */
   --chart-1: var(--color-blue-600);
@@ -68,26 +86,43 @@
   --sidebar-foreground: var(--color-neutral-950);
   --sidebar-primary: oklch(0.541 0.281 293.009);
   --sidebar-primary-foreground: oklch(0.969 0.016 293.756);
-  --sidebar-accent: var(--color-neutral-100);
+  --sidebar-accent: color-mix(in oklch, var(--sidebar-foreground) 6%, transparent); /* old: var(--color-neutral-100) */
   --sidebar-accent-foreground: var(--color-neutral-900);
   --sidebar-border: var(--color-neutral-200);
   --sidebar-ring: var(--color-neutral-400);
-
-  /* Functional status */
-  --favorite: var(--color-amber-500);
 }
 
 .dark {
+  /* Lifted Shadcn dark surfaces (+1 Tailwind neutral step toward Carbon Gray 100; keeps Shadcn alpha borders/inputs). */
+  --background: var(--color-neutral-900); /* #171717 | old: #0a0a0a */
+  --card: var(--color-neutral-800); /* #262626 | old: #171717 */
+  --popover: var(--color-neutral-800); /* #262626 | old: #171717 */
+  --secondary: var(--color-neutral-700); /* #404040 | old: #27272a */
+  --secondary-foreground: var(--color-neutral-50); /* #fafafa | old: #fafafa */
+  --muted: var(--color-neutral-700); /* #404040 | old: #262626 */
+  --muted-foreground: var(--color-neutral-300); /* #d4d4d4 | old: #a1a1a1 */
+  --accent: color-mix(in oklch, var(--foreground) 10%, transparent); /* old: #262626 / #404040 */
+  --accent-foreground: var(--color-neutral-50); /* #fafafa | old: #fafafa */
+
   --canvas: color-mix(in oklab, var(--muted) 25%, var(--background) 100%);
+  --card-nested: color-mix(in oklch, var(--muted) 40%, var(--card));
+  --card-nested-foreground: var(--foreground);
+  --border-strong: var(--color-neutral-500);
   --foreground-static: var(--color-neutral-950);
   --foreground-inverse: var(--color-neutral-950);
   --foreground-inverse-static: var(--color-neutral-50);
 
+  --destructive: var(--color-red-400); /* #ff6467 */
   --success: var(--color-green-400);
   --warning: var(--color-orange-300);
   --info: var(--color-blue-400);
-
   --favorite: var(--color-amber-400);
+
+  --success-subtle: color-mix(in oklch, var(--success) 10%, var(--card));
+  --warning-subtle: color-mix(in oklch, var(--warning) 10%, var(--card));
+  --info-subtle: color-mix(in oklch, var(--info) 10%, var(--card));
+  --destructive-subtle: color-mix(in oklch, var(--destructive) 10%, var(--card));
+  --favorite-subtle: color-mix(in oklch, var(--favorite) 10%, var(--card));
 
   /* Alpha mix from white */
 
@@ -107,7 +142,7 @@
   --sidebar-foreground: var(--color-neutral-50);
   --sidebar-primary: oklch(0.606 0.25 292.717);
   --sidebar-primary-foreground: oklch(0.969 0.016 293.756);
-  --sidebar-accent: var(--color-neutral-800);
+  --sidebar-accent: color-mix(in oklch, var(--sidebar-foreground) 10%, transparent); /* old: var(--color-neutral-800) */
   --sidebar-accent-foreground: var(--color-neutral-50);
   --sidebar-border: color-mix(in oklch, var(--color-white) 10%, transparent);
   --sidebar-ring: var(--color-neutral-500);
@@ -125,6 +160,9 @@
      code/pre/kbd/samp rule; overriding it here makes both use IBM Plex Mono. */
   --font-mono:
     'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  --color-canvas: var(--canvas);
+  --color-card-nested: var(--card-nested);
+  --color-card-nested-foreground: var(--card-nested-foreground);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -141,6 +179,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-chart-1: var(--chart-1);
@@ -171,10 +210,18 @@
   --radius-2xl: var(--radius);
   --radius-3xl: var(--radius);
   /* Custom */
+  --color-foreground-static: var(--foreground-static);
+  --color-foreground-inverse: var(--foreground-inverse);
+  --color-foreground-inverse-static: var(--foreground-inverse-static);
   --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
   --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
   --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
+  --color-destructive-subtle: var(--destructive-subtle);
   --color-favorite: var(--favorite);
+  --color-favorite-subtle: var(--favorite-subtle);
 }
 
 @keyframes progress-indeterminate {

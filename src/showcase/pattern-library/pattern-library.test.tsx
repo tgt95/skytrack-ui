@@ -222,7 +222,7 @@ describe('Pattern Library teaching content', () => {
     expect(patternNavCard?.className).toContain('xl:h-full')
     expect(patternNavCard?.className).toContain('xl:min-h-0')
     expect(patternNavigation.parentElement?.className).toContain('xl:overflow-y-auto')
-    expect(groupFilters.className).toContain('bg-muted')
+    expect(groupFilters.className).toContain('bg-card-nested')
     expect(groupFilters.className).toContain('shrink-0')
 
     const patternTitle = document.querySelector<HTMLElement>('#selected-pattern-title')

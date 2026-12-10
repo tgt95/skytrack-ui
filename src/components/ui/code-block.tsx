@@ -33,7 +33,7 @@ const codeBlockVariants = cva(
     variants: {
       variant: {
         default: 'border-border bg-card',
-        destructive: 'border-destructive/50 bg-destructive/5'
+        destructive: 'border-destructive/40 border-l-2 border-l-destructive bg-card'
       }
     },
     defaultVariants: { variant: 'default' }
@@ -120,7 +120,11 @@ function CodeBlockHeader({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot='code-block-header'
-      className={cn('flex min-w-0 items-center gap-2 border-b border-border bg-muted/20 px-3 py-2', className)}
+      className={cn(
+        'flex min-w-0 items-center gap-2 border-b border-border bg-card-nested px-3 py-2',
+        'group-data-[variant=destructive]/code-block:border-destructive/20 group-data-[variant=destructive]/code-block:bg-destructive-subtle group-data-[variant=destructive]/code-block:text-destructive',
+        className
+      )}
       {...props}
     />
   )
@@ -130,7 +134,10 @@ function CodeBlockTitle({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot='code-block-title'
-      className={cn('min-w-0 flex-1 truncate font-medium text-foreground', className)}
+      className={cn(
+        'min-w-0 flex-1 truncate font-medium text-foreground group-data-[variant=destructive]/code-block:text-destructive',
+        className
+      )}
       {...props}
     />
   )
@@ -340,8 +347,8 @@ function CodeBlockLine({ variant = 'default', lineNumber, className, children, .
       className={cn(
         'flex min-w-full',
         codeBlockLineHeight[size],
-        variant === 'added' && 'bg-success/10',
-        variant === 'removed' && 'bg-destructive/10',
+        variant === 'added' && 'bg-success/12 shadow-[inset_2px_0_0_var(--success)]',
+        variant === 'removed' && 'bg-destructive/12 shadow-[inset_2px_0_0_var(--destructive)]',
         variant === 'highlighted' && 'bg-primary/10',
         className
       )}
@@ -352,12 +359,12 @@ function CodeBlockLine({ variant = 'default', lineNumber, className, children, .
           aria-hidden='true'
           data-slot='code-block-line-number'
           className={cn(
-            'sticky left-0 z-1 inline-flex shrink-0 select-none justify-end border-r border-border font-mono text-muted-foreground/60 transition-colors',
+            'sticky left-0 z-1 inline-flex shrink-0 select-none justify-end border-r border-border font-mono text-muted-foreground transition-colors',
             'bg-card pr-3.5 pl-3',
             size === 'sm' && 'pr-2.5 pl-2 text-xs',
             size === 'xs' && 'pr-2 pl-1.5 text-[11px]',
-            variant === 'added' && 'bg-success/15 text-success',
-            variant === 'removed' && 'bg-destructive/15 text-destructive',
+            variant === 'added' && 'bg-success/20 text-success',
+            variant === 'removed' && 'bg-destructive/20 text-destructive',
             variant === 'highlighted' && 'bg-primary/15 text-primary'
           )}
           style={{ width: 'var(--code-block-gutter-width, 3.5rem)' }}

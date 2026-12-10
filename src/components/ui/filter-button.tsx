@@ -121,7 +121,7 @@ function FilterButton({
                 return (
                   <label
                     key={option.value}
-                    className='flex cursor-pointer select-none items-center gap-2 rounded-(--radius) px-2 py-1.5 hover:bg-accent'
+                    className='flex cursor-pointer select-none items-center gap-2 rounded-(--radius) px-2 py-1.5 transition-colors hover:bg-accent'
                   >
                     <CheckboxRoot
                       checked={checked}

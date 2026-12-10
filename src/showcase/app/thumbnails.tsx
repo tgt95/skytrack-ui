@@ -177,7 +177,7 @@ const thumbnailCustomerColumns: DataTableColumnDef<ThumbnailCustomer>[] = [
     cell: ({ row }) => (
       <Badge
         count={row.original.status}
-        status={row.original.status === 'Active' ? 'success' : 'secondary'}
+        status={row.original.status === 'Active' ? 'success' : 'default'}
         size='sm'
         className='rounded-(--radius)'
       />

@@ -88,6 +88,8 @@ export function SaveBar() {
 }
 ```
 
+For choosing color, surface layering, border, and status tokens, see the [Token Usage Guide](docs/token-usage-guide.md).
+
 Per-component subpath — the same component, imported directly. Each subpath also exposes that
 component's own helper names unchanged (e.g. `createHandle`):
 

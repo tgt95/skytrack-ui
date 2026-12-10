@@ -7,6 +7,7 @@ Use this route for every UI implementation using SkyTrack UI. The repository roo
 | Decision | Read |
 |---|---|
 | Every UI implementation | [`implementation-gates.md`](implementation-gates.md) |
+| Visual Before/After audit preview before patching | [`visual-diff-preview.md`](visual-diff-preview.md) |
 | Information architecture, task flow, data presentation, charts, or vague references | Relevant section in [`implementation.md`](implementation.md) |
 | Product decisions, visual rules, typography, color, radius, content | Relevant section in [`UI_RULES.md`](UI_RULES.md) |
 | Candidate scan across the library | [`knowledge/COMPONENT_ROUTING.md`](knowledge/COMPONENT_ROUTING.md) |

@@ -24,11 +24,11 @@ function Tabs({ className, orientation = 'horizontal', ...props }: TabsRootProps
 
 /* ------------------------------------------------------------------ List */
 
-const tabsListVariants = cva('relative z-0 flex items-center text-muted-foreground', {
+const tabsListVariants = cva('group/tabs-list relative z-0 flex items-center text-muted-foreground', {
   variants: {
     variant: {
       line: 'gap-4 rounded-none border-b border-border bg-transparent p-0 data-[orientation=vertical]:border-b-0 data-[orientation=vertical]:border-l data-[orientation=vertical]:border-border data-[orientation=vertical]:data-[indicator-side=right]:border-l-0 data-[orientation=vertical]:data-[indicator-side=right]:border-r data-[orientation=vertical]:data-[indicator-side=right]:border-border',
-      filled: 'gap-1 rounded-(--radius) bg-muted/50 p-0.5',
+      filled: 'gap-1 rounded-(--radius) bg-card-nested p-0.5 dark:bg-background',
       pill: 'gap-1 rounded-none bg-transparent p-0'
     },
     width: {
@@ -84,6 +84,7 @@ function TabsList({
           <BaseTabs.List
             data-slot='tabs-list'
             data-variant={resolvedVariant}
+            data-indicator={showIndicator ? 'true' : 'false'}
             data-indicator-side={indicatorSide}
             data-orientation={orientation}
             data-size={size}
@@ -114,8 +115,9 @@ const tabsTabVariants = cva(
     variants: {
       variant: {
         line: 'rounded-none data-active:text-primary',
-        filled: 'data-active:border data-active:border-border data-active:bg-background dark:data-active:bg-secondary data-active:text-foreground data-active:shadow-xs',
-        pill: 'data-active:bg-secondary data-active:text-secondary-foreground dark:hover:bg-secondary/40 hover:bg-secondary/80'
+        filled:
+          'hover:not-data-active:bg-accent hover:not-data-active:text-accent-foreground data-active:text-foreground group-data-[indicator=false]/tabs-list:data-active:border group-data-[indicator=false]/tabs-list:data-active:border-border group-data-[indicator=false]/tabs-list:data-active:bg-background group-data-[indicator=false]/tabs-list:dark:data-active:bg-secondary group-data-[indicator=false]/tabs-list:data-active:shadow-xs',
+        pill: 'hover:not-data-active:bg-accent hover:not-data-active:text-accent-foreground data-active:text-secondary-foreground group-data-[indicator=false]/tabs-list:data-active:bg-secondary'
       },
       size: {
         xs: cn('px-2 py-0.5', CONTROL_FONT_SIZE_CLASSES.xs, CONTROL_CHILD_SVG_CLASSES.xs),
@@ -165,7 +167,7 @@ function TabsTab({
       data-indicator-side={indicatorSide}
       className={cn(
         tabsTabVariants({ variant: resolvedVariant, size: resolvedSize }),
-        verticalFilled && 'transition-[color,border-color]',
+        verticalFilled && 'transition-[color,background-color,border-color]',
         className
       )}
       style={mergedStyle}
@@ -181,7 +183,11 @@ const tabsIndicatorVariants = cva(
   {
     variants: {
       variant: {
-        pill: 'left-[var(--active-tab-left)] top-[var(--active-tab-top)] h-[var(--active-tab-height)] w-[var(--active-tab-width)] rounded-(--radius) bg-background',
+        pill: cn(
+          'left-[var(--active-tab-left)] top-[var(--active-tab-top)] h-[var(--active-tab-height)] w-[var(--active-tab-width)] rounded-(--radius)',
+          'group-data-[variant=filled]/tabs-list:border group-data-[variant=filled]/tabs-list:border-border group-data-[variant=filled]/tabs-list:bg-background group-data-[variant=filled]/tabs-list:dark:bg-secondary group-data-[variant=filled]/tabs-list:shadow-xs',
+          'group-data-[variant=pill]/tabs-list:bg-secondary'
+        ),
         /* Follow active tab edge: bottom for horizontal, left or right for vertical. */
         line: 'top-auto bottom-0 left-[var(--active-tab-left)] h-0.5 w-[var(--active-tab-width)] rounded-none bg-primary shadow-none data-[orientation=vertical]:left-0 data-[orientation=vertical]:top-[var(--active-tab-top)] data-[orientation=vertical]:bottom-auto data-[orientation=vertical]:h-[var(--active-tab-height)] data-[orientation=vertical]:w-0.5 data-[orientation=vertical]:data-[side=right]:left-auto data-[orientation=vertical]:data-[side=right]:right-0'
       }

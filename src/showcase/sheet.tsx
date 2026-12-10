@@ -37,6 +37,7 @@ import { ApiReference } from './api-reference'
 import { SheetPreviewGroup, type SheetPreviewTheme, type SheetPreviewViewport } from './sheet-preview'
 import { SheetDesignReview } from './sheet-design-review'
 import { downloadSheetRowPng } from './sheet-export'
+import { SurfaceLayering } from './surface-layering'
 
 /**
  * Sheet — a single reference page for the library: design tokens plus every
@@ -81,13 +82,16 @@ const TOKEN_GROUPS: { id: string; title: string; description: string; tokens: st
     title: 'Surfaces & structure',
     description: 'Page, card and overlay fills, plus the lines and focus ring that hold them together.',
     tokens: [
+      '--canvas',
       '--background',
       '--card',
+      '--card-nested',
       '--popover',
       '--muted',
       '--secondary',
       '--accent',
       '--border',
+      '--border-strong',
       '--input',
       '--ring'
     ]
@@ -103,7 +107,8 @@ const TOKEN_GROUPS: { id: string; title: string; description: string; tokens: st
       '--muted-foreground',
       '--secondary-foreground',
       '--accent-foreground',
-      '--primary-foreground'
+      '--primary-foreground',
+      '--card-nested-foreground'
     ]
   },
   {
@@ -111,7 +116,19 @@ const TOKEN_GROUPS: { id: string; title: string; description: string; tokens: st
     title: 'Semantic',
     description:
       'Primary is the brand accent. Destructive, success, warning and info carry status meaning; favourite is for starred state only.',
-    tokens: ['--primary', '--destructive', '--success', '--warning', '--info', '--favorite']
+    tokens: [
+      '--primary',
+      '--destructive',
+      '--destructive-subtle',
+      '--success',
+      '--success-subtle',
+      '--warning',
+      '--warning-subtle',
+      '--info',
+      '--info-subtle',
+      '--favorite',
+      '--favorite-subtle'
+    ]
   },
   {
     id: 'chart',
@@ -222,7 +239,7 @@ function ColorSwatch({ value, surface }: { value: string; surface: 'light' | 'da
   return (
     <span
       aria-hidden='true'
-      className='inline-block size-5 shrink-0 border border-border'
+      className={cn('inline-block size-5 shrink-0 border border-border', surface === 'dark' && 'dark')}
       style={{ backgroundColor: surface === 'light' ? LIGHT['--background'] : DARK_SURFACE }}
     >
       <span className='block size-full' style={{ backgroundColor: value }} />
@@ -820,7 +837,7 @@ function SheetLegend() {
   )
 }
 
-export function Sheet({ className }: { className?: string }) {
+export function Sheet({ className, onOpenTokenPicker }: { className?: string; onOpenTokenPicker?: () => void }) {
   const [urlState] = useState(() => readSheetUrl(window.location.search, SPECS))
   const [query, setQuery] = useState('')
   const [selectedComponentIds, setSelectedComponentIds] = useState<string[]>(() =>
@@ -906,10 +923,19 @@ export function Sheet({ className }: { className?: string }) {
       </header>
 
       <section className='flex flex-col gap-16'>
-        <SheetSection
-          title='Tokens'
-          description='Semantic CSS variables. Use the matching Tailwind utility (bg-primary, text-muted-foreground, border-border, ring-ring) instead of a raw colour. Dark values apply when .dark sits on an ancestor.'
-        />
+        <div className='flex flex-col gap-4'>
+          <SheetSection
+            title='Tokens'
+            description='Semantic CSS variables. Use the matching Tailwind utility (bg-primary, text-muted-foreground, border-border, ring-ring) instead of a raw colour. Dark values apply when .dark sits on an ancestor.'
+          />
+          {onOpenTokenPicker && (
+            <div>
+              <Button variant='outline' size='sm' onClick={onOpenTokenPicker}>
+                Open Token Picker
+              </Button>
+            </div>
+          )}
+        </div>
 
         {TOKEN_GROUPS.map((group) => (
           <div key={group.id} className='grid scroll-mt-20 gap-3 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
@@ -920,6 +946,18 @@ export function Sheet({ className }: { className?: string }) {
             <TokenTable tokens={group.tokens} />
           </div>
         ))}
+
+        <div className='grid scroll-mt-20 gap-3 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
+          <div>
+            <div className='h3'>Surface layering</div>
+            <p className='mt-2 text-base text-muted-foreground'>
+              Nesting hierarchy for dense layouts: start on <code>bg-canvas</code> (L0), step into <code>bg-card</code>{' '}
+              (L1), use <code>bg-card-nested</code> for sub-panels (L2), then alternate back to <code>bg-card</code>{' '}
+              (L3). Nested hover and active states use alpha-based <code>bg-accent</code>.
+            </p>
+          </div>
+          <SurfaceLayering />
+        </div>
 
         <div className='grid scroll-mt-20 gap-3 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
           <div>

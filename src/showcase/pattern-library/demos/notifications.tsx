@@ -98,7 +98,7 @@ export function NotificationsDemo() {
             <div className='space-y-1 p-3'>
               <div className='flex flex-wrap items-center gap-2'>
                 <p className='font-medium'>Work · Review requested</p>
-                <Badge count='Information' status='outline' />
+                <Badge count='Information' variant='outline' />
               </div>
               <p className='text-muted-foreground'>A sample item is ready for review.</p>
             </div>

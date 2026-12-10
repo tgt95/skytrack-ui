@@ -81,7 +81,7 @@ const emptyMediaVariants = cva(
   {
     variants: {
       variant: {
-        default: 'rounded-(--radius) bg-muted dark:bg-muted/40 p-3 [&>svg]:size-6',
+        default: 'rounded-(--radius) bg-card-nested p-3 [&>svg]:size-6',
         simple: 'p-0 [&>svg]:size-8'
       },
       size: {

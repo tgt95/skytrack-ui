@@ -31,7 +31,7 @@ const markerClasses: Record<ProgressStepStatus, string> = {
   current: 'border-primary bg-background text-primary',
   upcoming: 'border-border bg-background text-muted-foreground',
   error: 'border-destructive bg-background text-destructive',
-  disabled: 'border-border bg-muted text-muted-foreground'
+  disabled: 'border-border bg-card-nested text-muted-foreground'
 }
 
 function ProgressStepIndicator({

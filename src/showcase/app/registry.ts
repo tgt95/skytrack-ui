@@ -59,6 +59,13 @@ export const SHOWCASE_PANELS = [
 
 export type ShowcasePanel = (typeof SHOWCASE_PANELS)[number][0]
 
+export const SHEET_PANELS = [
+  ['reference', '01', 'Reference sheet'],
+  ['picker', '02', 'Token picker']
+] as const
+
+export type SheetPanel = (typeof SHEET_PANELS)[number][0]
+
 /** Legacy routes that now resolve to the merged `showcase` route. */
 const LEGACY_VIEW_ALIASES: Record<string, ShowcasePanel> = {
   'style-overview': 'overview',
@@ -89,6 +96,11 @@ export function readShowcasePanelFromUrl(): ShowcasePanel {
   const legacy = LEGACY_VIEW_ALIASES[params.get('view') ?? '']
   if (legacy) return legacy
   return params.get('panel') === 'dashboard' ? 'dashboard' : 'overview'
+}
+
+export function readSheetPanelFromUrl(): SheetPanel {
+  const params = new URLSearchParams(window.location.search)
+  return params.get('panel') === 'picker' || params.get('isTokenPickerOpen') === 'true' ? 'picker' : 'reference'
 }
 
 /** True when the URL still points at one of the routes merged into `showcase`. */

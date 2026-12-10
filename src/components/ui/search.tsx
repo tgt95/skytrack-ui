@@ -62,7 +62,7 @@ function Search({
           </Button>
         ) : undefined
       }
-      className={cn('w-full', appearance === 'fluid' && 'min-h-16 items-start bg-muted/30 py-2', className)}
+      className={cn('w-full', appearance === 'fluid' && 'min-h-16 items-start bg-card-nested py-2', className)}
     />
   )
 }

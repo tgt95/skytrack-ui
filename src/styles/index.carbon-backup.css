@@ -1,0 +1,313 @@
+/* UI family: IBM Plex Sans (owner request 2026-10-04). */
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans/700.css';
+/* Code/mono family. The official family is "IBM Plex Mono" — there is no
+   "IBM Plex Sans Mono" family in @fontsource (or Google Fonts). */
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+@import '@fontsource/ibm-plex-mono/700.css';
+@import 'tailwindcss';
+@import './styles/brand.css';
+/* Shared semantic subset generated from the token source in skytrack-ui-android. */
+@import './styles/shared-tokens.css';
+
+/* Keep the variable heading font in the packaged stylesheet. Import its WOFF2
+   assets directly because the generated Fontsource variable CSS trips Tailwind's parser. */
+@font-face {
+  font-family:   'Host Grotesk Variable';
+  font-style:    normal;
+  font-display:  swap;
+  font-weight:   300 800;
+  src:           url('@fontsource-variable/host-grotesk/files/host-grotesk-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family:   'Host Grotesk Variable';
+  font-style:    normal;
+  font-display:  swap;
+  font-weight:   300 800;
+  src:           url('@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Dark mode is class-based: add `.dark` to <html>. */
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Carbon-aligned Tailwind neutral overrides (temp test; source of truth remains shared-tokens.css). */
+  --secondary:                  var(--color-neutral-100); /* #f5f5f5 | old: #f4f4f5 */
+  --secondary-foreground:       var(--color-neutral-900); /* #171717 | old: #18181b */
+
+  --canvas:                     color-mix(in oklab, var(--muted) 50%, transparent);
+  --foreground-static:          var(--color-neutral-950);
+  --foreground-inverse:         var(--color-white);
+  --foreground-inverse-static:  var(--color-white);
+
+  /* Functional status colors derived from Tailwind's palette primitives. */
+  --success:                    var(--color-green-700);
+  --warning:                    var(--color-orange-500);
+  --info:                       var(--color-blue-600);
+
+  /* Categorical chart series colors; keep these separate from functional status tokens. */
+  --chart-1:                    var(--color-blue-600);
+  --chart-2:                    var(--color-orange-600);
+  --chart-3:                    var(--color-teal-600);
+  --chart-4:                    var(--color-purple-600);
+  --chart-5:                    var(--color-pink-600);
+  --chart-6:                    var(--color-blue-800);
+  --chart-7:                    var(--color-orange-800);
+  --chart-8:                    var(--color-teal-800);
+  --chart-9:                    var(--color-purple-800);
+  --chart-10:                   var(--color-pink-800);
+
+  --sidebar:                    var(--color-neutral-50);
+  --sidebar-foreground:         var(--color-neutral-950);
+  --sidebar-primary:            oklch(0.541 0.281 293.009);
+  --sidebar-primary-foreground: oklch(0.969 0.016 293.756);
+  --sidebar-accent:             var(--color-neutral-100);
+  --sidebar-accent-foreground:  var(--color-neutral-900);
+  --sidebar-border:             var(--color-neutral-200);
+  --sidebar-ring:               var(--color-neutral-400);
+
+  /* Functional status */
+  --favorite:                   var(--color-amber-500);
+}
+
+.dark {
+  /* Carbon Gray 100-aligned Tailwind neutral overrides (temp test; source of truth remains shared-tokens.css). */
+  --background:                 var(--color-neutral-900); /* #171717 | old: #0a0a0a */
+  --foreground:                 var(--color-neutral-50); /* #fafafa | old: #fafafa */
+  --card:                       var(--color-neutral-800); /* #262626 | old: #171717 */
+  --card-foreground:            var(--color-neutral-50); /* #fafafa | old: #fafafa */
+  --popover:                    var(--color-neutral-800); /* #262626 | old: #171717 */
+  --popover-foreground:         var(--color-neutral-50); /* #fafafa | old: #fafafa */
+  --primary-foreground:         var(--color-neutral-950); /* #0a0a0a | old: #0a0a0a */
+  --secondary:                  var(--color-neutral-700); /* #404040 | old: #27272a */
+  --secondary-foreground:       var(--color-neutral-50); /* #fafafa | old: #fafafa */
+  --muted:                      var(--color-neutral-700); /* #404040 | old: #262626 */
+  --muted-foreground:           var(--color-neutral-300); /* #d4d4d4 | old: #a1a1a1 */
+  --accent:                     var(--color-neutral-700); /* #404040 | old: #262626 */
+  --accent-foreground:          var(--color-neutral-50); /* #fafafa | old: #fafafa */
+  --border:                     var(--color-neutral-700); /* #404040 | old: #ffffff1a */
+  --input:                      var(--color-neutral-600); /* #525252 | old: #ffffff26 */
+  --ring:                       var(--color-neutral-500); /* #737373 | old: #737373 */
+
+  --canvas:                     color-mix(in oklab, var(--muted) 25%, var(--background) 100%);
+  --foreground-static:          var(--color-neutral-950);
+  --foreground-inverse:         var(--color-neutral-950);
+  --foreground-inverse-static:  var(--color-neutral-50);
+
+  --success:                    var(--color-green-400);
+  --warning:                    var(--color-orange-300);
+  --info:                       var(--color-blue-400);
+
+  --favorite:                   var(--color-amber-400);
+
+  /* Alpha mix from white */
+
+  /* Light Tailwind shades retain contrast on the dark chart surface. */
+  --chart-1:                    var(--color-blue-300);
+  --chart-2:                    var(--color-orange-300);
+  --chart-3:                    var(--color-teal-300);
+  --chart-4:                    var(--color-purple-300);
+  --chart-5:                    var(--color-pink-300);
+  --chart-6:                    var(--color-blue-400);
+  --chart-7:                    var(--color-orange-400);
+  --chart-8:                    var(--color-teal-400);
+  --chart-9:                    var(--color-purple-400);
+  --chart-10:                   var(--color-pink-400);
+
+  --sidebar:                    var(--color-neutral-900);
+  --sidebar-foreground:         var(--color-neutral-50);
+  --sidebar-primary:            oklch(0.606 0.25 292.717);
+  --sidebar-primary-foreground: oklch(0.969 0.016 293.756);
+  --sidebar-accent:             var(--color-neutral-800);
+  --sidebar-accent-foreground:  var(--color-neutral-50);
+  --sidebar-border:             var(
+    --color-neutral-700
+  ); /* #262626 | old: color-mix(in oklch, var(--color-white) 10%, transparent) */
+  --sidebar-ring:               var(--color-neutral-500);
+}
+
+/* Map CSS variables to Tailwind utilities (bg-primary, text-muted-foreground, rounded-(--radius), ...). */
+@theme inline {
+  --font-heading:                     'Host Grotesk Variable', 'Host Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans:                        var(--font-family), ui-sans-serif, system-ui, sans-serif;
+  --text-body:                        var(--font-body);
+  --text-label:                       var(--font-label);
+  --text-title:                       var(--font-title);
+  --text-headline:                    var(--font-headline);
+  /* Tailwind's default `--font-mono` resolves `font-mono` utilities and preflight's
+     code/pre/kbd/samp rule; overriding it here makes both use IBM Plex Mono. */
+  --font-mono:                        'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  --color-background:                 var(--background);
+  --color-foreground:                 var(--foreground);
+  --color-card:                       var(--card);
+  --color-card-foreground:            var(--card-foreground);
+  --color-popover:                    var(--popover);
+  --color-popover-foreground:         var(--popover-foreground);
+  --color-primary:                    var(--primary);
+  --color-primary-foreground:         var(--primary-foreground);
+  --color-secondary:                  var(--secondary);
+  --color-secondary-foreground:       var(--secondary-foreground);
+  --color-muted:                      var(--muted);
+  --color-muted-foreground:           var(--muted-foreground);
+  --color-accent:                     var(--accent);
+  --color-accent-foreground:          var(--accent-foreground);
+  --color-destructive:                var(--destructive);
+  --color-border:                     var(--border);
+  --color-input:                      var(--input);
+  --color-ring:                       var(--ring);
+  --color-chart-1:                    var(--chart-1);
+  --color-chart-2:                    var(--chart-2);
+  --color-chart-3:                    var(--chart-3);
+  --color-chart-4:                    var(--chart-4);
+  --color-chart-5:                    var(--chart-5);
+  --color-chart-6:                    var(--chart-6);
+  --color-chart-7:                    var(--chart-7);
+  --color-chart-8:                    var(--chart-8);
+  --color-chart-9:                    var(--chart-9);
+  --color-chart-10:                   var(--chart-10);
+  --color-sidebar:                    var(--sidebar);
+  --color-sidebar-foreground:         var(--sidebar-foreground);
+  --color-sidebar-primary:            var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent:             var(--sidebar-accent);
+  --color-sidebar-accent-foreground:  var(--sidebar-accent-foreground);
+  --color-sidebar-border:             var(--sidebar-border);
+  --color-sidebar-ring:               var(--sidebar-ring);
+  /* All rounded-* size utilities share the 2px component radius token. */
+  --radius-2xs:                       var(--radius);
+  --radius-xs:                        var(--radius);
+  --radius-sm:                        var(--radius);
+  --radius-md:                        var(--radius);
+  --radius-lg:                        var(--radius);
+  --radius-xl:                        var(--radius);
+  --radius-2xl:                       var(--radius);
+  --radius-3xl:                       var(--radius);
+  /* Custom */
+  --color-success:                    var(--success);
+  --color-warning:                    var(--warning);
+  --color-info:                       var(--info);
+  --color-favorite:                   var(--favorite);
+}
+
+@keyframes progress-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  /* Explicit global sans family: html sets the page default, body states it too so the
+     family survives any later body-level reset. Preflight gives native controls
+     (button, input, select, optgroup, textarea) `font: inherit`, so they inherit it. */
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Explicit mono family for code-like elements. Preflight references
+     `--default-mono-font-family`, which is only emitted as a `var()` chain in the
+     generated CSS, so the family is also stated directly here. */
+  code,
+  kbd,
+  samp,
+  pre {
+    @apply font-mono;
+  }
+}
+
+@layer components {
+  /* Opt-in heading styles. Native h1–h6 elements keep browser/Tailwind defaults. */
+  .h1 {
+    @apply text-4xl lg:text-5xl font-normal;
+  }
+
+  .h2 {
+    @apply text-3xl lg:text-4xl font-normal;
+  }
+
+  .h3 {
+    @apply text-2xl lg:text-3xl font-normal;
+  }
+
+  .h4 {
+    @apply text-xl lg:text-2xl font-medium;
+  }
+
+  .h5 {
+    @apply text-xl font-medium;
+  }
+
+  .h6 {
+    @apply text-lg font-medium;
+  }
+
+  .h1,
+  .h2,
+  .h3,
+  .h4,
+  .h5,
+  .h6,
+  .heading {
+    font-family: var(--font-heading);
+  }
+
+  .h1,
+  .h2,
+  .h3,
+  /* .h4,
+  .h5,
+  .h6, */
+  .heading {
+    @apply tracking-tight;
+  }
+}
+
+/**
+ * Sub-heading label style (uppercase, tracked, muted, medium).
+ *
+ * Declared as a utility, not a component class, so it works both as a plain
+ * class (`class="sub-heading"`) and with variants
+ * (`[&_[cmdk-group-heading]]:sub-heading`). `src/styles.css` pins it with
+ * `@source inline("sub-heading")` so the packaged stylesheet always ships it,
+ * even when no component in `src/components` references it.
+ */
+@utility sub-heading {
+  font-family: var(--font-sans);
+  @apply uppercase tracking-wider text-muted-foreground font-medium;
+}
+
+/* Keep live component previews legible inside the compact showcase card thumbnails. */
+.thumbnail-alert [data-slot='alert']:not(:nth-child(2)) {
+  display: none;
+}
+
+.thumbnail-button [data-slot='button']:not(:first-child) {
+  display: none;
+}
+
+.thumbnail-toolbar [data-slot='toolbar-input'],
+.thumbnail-toolbar [data-slot='toolbar-link'] {
+  display: none !important;
+}

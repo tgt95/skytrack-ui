@@ -173,42 +173,39 @@ function DataTable<TData extends RowData>({
   const selectedRowId = Object.keys(table.state.rowSelection).find((rowId) => table.state.rowSelection[rowId]) ?? ''
   const query = table.state.globalFilter ?? ''
   const renderProps: DataTableRenderProps<TData> = { table, rowCount, firstRow, lastRow }
-  const footerPagination = loading
-    ? null
-    : renderPagination
-      ? renderPagination(renderProps)
-      : (
-        <Pagination className='mx-0 w-auto justify-end'>
-          <PaginationContent>
-            <PaginationItem>
-              <PaginationPrevious
-                href='#'
-                aria-disabled={!table.getCanPreviousPage()}
-                onClick={(event) => {
-                  event.preventDefault()
-                  if (table.getCanPreviousPage()) table.previousPage()
-                }}
-              />
-            </PaginationItem>
-            <PaginationItem>
-              <span className='px-2 text-sm tabular-nums text-muted-foreground'>
-                Page {Math.min(pageIndex + 1, Math.max(table.getPageCount(), 1))} of{' '}
-                {Math.max(table.getPageCount(), 1)}
-              </span>
-            </PaginationItem>
-            <PaginationItem>
-              <PaginationNext
-                href='#'
-                aria-disabled={!table.getCanNextPage()}
-                onClick={(event) => {
-                  event.preventDefault()
-                  if (table.getCanNextPage()) table.nextPage()
-                }}
-              />
-            </PaginationItem>
-          </PaginationContent>
-        </Pagination>
-      )
+  const footerPagination = loading ? null : renderPagination ? (
+    renderPagination(renderProps)
+  ) : (
+    <Pagination className='mx-0 w-auto justify-end'>
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious
+            href='#'
+            aria-disabled={!table.getCanPreviousPage()}
+            onClick={(event) => {
+              event.preventDefault()
+              if (table.getCanPreviousPage()) table.previousPage()
+            }}
+          />
+        </PaginationItem>
+        <PaginationItem>
+          <span className='px-2 text-sm tabular-nums text-muted-foreground'>
+            Page {Math.min(pageIndex + 1, Math.max(table.getPageCount(), 1))} of {Math.max(table.getPageCount(), 1)}
+          </span>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationNext
+            href='#'
+            aria-disabled={!table.getCanNextPage()}
+            onClick={(event) => {
+              event.preventDefault()
+              if (table.getCanNextPage()) table.nextPage()
+            }}
+          />
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  )
   const toolbarSearch = renderSearch ? (
     renderSearch(renderProps)
   ) : (
@@ -299,8 +296,8 @@ function DataTable<TData extends RowData>({
         <tr
           data-selected={row.getIsSelected() || undefined}
           className={cn(
-            'group border-b border-border last:border-0 bg-background hover:bg-muted/40 data-[selected=true]:bg-accent/50',
-            striped && 'odd:bg-muted/20'
+            'group border-b border-border last:border-0 bg-background transition-colors hover:bg-accent data-[selected=true]:bg-accent',
+            striped && 'odd:bg-card-nested'
           )}
         >
           {renderExpandedRow && (
@@ -354,7 +351,7 @@ function DataTable<TData extends RowData>({
           <tr className='border-b border-border'>
             <td
               colSpan={table.getVisibleLeafColumns().length + Number(enableRowSelection) + 1}
-              className={cn('bg-muted/30 px-4 py-3', size === 'xs' || size === 'sm' ? 'text-sm' : undefined)}
+              className={cn('bg-card-nested px-4 py-3', size === 'xs' || size === 'sm' ? 'text-sm' : undefined)}
             >
               {renderExpandedRow({ ...renderProps, row })}
             </td>
@@ -379,7 +376,7 @@ function DataTable<TData extends RowData>({
 
       <div className={cn('w-full overflow-x-auto rounded-(--radius) border border-border', tableContainerClassName)}>
         <table aria-busy={loading || undefined} className='w-max min-w-full border-collapse text-left text-sm'>
-          <thead className='sticky top-0 z-10 bg-muted text-muted-foreground'>
+          <thead className='sticky top-0 z-10 bg-card-nested text-muted-foreground'>
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id} className='border-b border-border'>
                 {renderExpandedRow && headerGroup.id === table.getHeaderGroups()[0]?.id && (
@@ -459,7 +456,9 @@ function DataTable<TData extends RowData>({
       {(showRowCount || loading || footerPagination != null) && (
         <div className='flex flex-wrap items-center justify-between gap-3'>
           {loading ? (
-            <p role='status' className='whitespace-nowrap text-sm text-muted-foreground'>Loading records…</p>
+            <p role='status' className='whitespace-nowrap text-sm text-muted-foreground'>
+              Loading records…
+            </p>
           ) : showRowCount ? (
             <p className='whitespace-nowrap text-sm text-muted-foreground'>
               {`Showing ${firstRow}–${lastRow} of ${rowCount} rows${enableRowSelection ? ` · ${Object.keys(table.state.rowSelection).length} selected` : ''}`}

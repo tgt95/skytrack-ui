@@ -94,7 +94,7 @@ export function CanvasShellMock() {
 
           <div className='border-l border-border pl-3 flex items-center gap-2'>
             <span className='font-medium text-foreground'>Lead Qualification Pipeline</span>
-            <Badge size='sm' count='Saved' status='outline' />
+            <Badge size='sm' count='Saved' variant='outline' />
           </div>
         </div>
 
@@ -189,7 +189,7 @@ export function CanvasShellMock() {
                   <LightningIcon className='size-4 text-warning' weight='fill' />
                   <span>Webhook: New Form Lead</span>
                 </div>
-                <Badge size='sm' count='Trigger' status='outline' />
+                <Badge size='sm' count='Trigger' variant='outline' />
               </div>
               <p className='mt-1 text-[11px] text-muted-foreground font-mono'>POST /api/v1/intake</p>
             </div>
@@ -240,7 +240,7 @@ export function CanvasShellMock() {
               <Badge
                 size='sm'
                 count={selectedNode === 'trigger' ? 'Event Source' : 'Ready'}
-                status='outline'
+                variant='outline'
                 className='mt-1'
               />
             </div>

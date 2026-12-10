@@ -16,7 +16,7 @@ import {
 /** Adjust CAD stroke widths (CSS px) and explode spread multiplier here. */
 const BLUEPRINT_STROKE = {
   creaseWidthPx: 0.35,
-  contourWidthPx: 0.8
+  contourWidthPx: 0.6
 } as const
 
 const EXPLODE_DISTANCE_SCALE = 1.38

@@ -111,7 +111,7 @@ export function DisclosuresDemo() {
             {filteredMissions.map((mission) => (
               <li key={mission.name} className='flex flex-wrap items-center justify-between gap-2 py-2'>
                 <span>{mission.name}</span>
-                <Badge count={mission.category} status='outline' />
+                <Badge count={mission.category} variant='outline' />
               </li>
             ))}
           </ul>

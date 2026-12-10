@@ -36,7 +36,7 @@ const attachmentVariants = cva(
         idle: 'border-border',
         uploading: 'border-primary/40',
         processing: 'border-primary/40',
-        error: 'border-destructive/50 bg-destructive/5',
+        error: 'border-destructive/30 bg-destructive-subtle',
         done: 'border-border'
       }
     },
@@ -84,10 +84,10 @@ function AttachmentMedia({ variant = 'icon', className, ...props }: AttachmentMe
       data-slot='attachment-media'
       data-variant={variant}
       className={cn(
-        'relative z-10 flex shrink-0 items-center justify-center overflow-hidden bg-muted text-muted-foreground [&>svg]:size-5 [&>svg]:shrink-0',
+        'relative z-10 flex shrink-0 items-center justify-center overflow-hidden bg-card-nested text-muted-foreground [&>svg]:size-5 [&>svg]:shrink-0',
         variant === 'icon' && 'size-12',
         variant === 'image' && 'aspect-square w-16 [&>img]:size-full [&>img]:object-cover',
-        size === 'default' || (size === 'sm' && 'rounded-(--radius)'),
+        (size === 'default' || size === 'sm') && 'rounded-(--radius)',
         size === 'sm' && variant === 'icon' && 'size-11',
         size === 'xs' && variant === 'icon' && 'size-10',
         orientation === 'vertical' && variant === 'image' && 'w-full',

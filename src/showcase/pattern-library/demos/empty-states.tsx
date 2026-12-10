@@ -170,7 +170,7 @@ export function EmptyStatesDemo() {
               {SAMPLE_ITEMS.slice(0, showAll ? SAMPLE_ITEMS.length : 2).map((item) => (
                 <li key={item.name} className='flex items-center justify-between gap-3 py-2'>
                   <span>{item.name}</span>
-                  <Badge count={item.type} status='outline' />
+                  <Badge count={item.type} variant='outline' />
                 </li>
               ))}
             </ul>

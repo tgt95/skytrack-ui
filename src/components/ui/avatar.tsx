@@ -20,7 +20,7 @@ function Avatar({ className, size = 'default', ...props }: AvatarProps) {
       data-slot='avatar'
       data-size={size}
       className={cn(
-        'group/avatar relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted text-sm font-medium text-muted-foreground select-none',
+        'group/avatar relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-card-nested text-sm font-medium text-muted-foreground select-none',
         AVATAR_SIZE_CLASSES[size],
         className
       )}

@@ -617,7 +617,7 @@
           "axisCandidates": [
             {
               "name": "status",
-              "values": ["default", "success", "warning", "error", "processing", "secondary", "outline"],
+              "values": ["default", "success", "warning", "error", "info", "processing"],
               "default": "default",
               "origin": "cva"
             },
@@ -629,7 +629,7 @@
             },
             {
               "name": "variant",
-              "values": ["default", "outline"],
+              "values": ["default", "outline", "subtle"],
               "default": null,
               "origin": "props"
             }
@@ -637,10 +637,10 @@
           "props": [
             {
               "name": "variant",
-              "type": "'default' | 'outline'",
+              "type": "'default' | 'outline' | 'subtle'",
               "default": null,
               "required": false,
-              "description": "Visual variant alias for standalone badges."
+              "description": "Visual style of the badge: solid (`default`), bordered (`outline`), or tinted (`subtle`)."
             },
             {
               "name": "count",
@@ -679,7 +679,7 @@
             },
             {
               "name": "status",
-              "type": "'default' | 'success' | 'warning' | 'error' | 'processing' | 'secondary' | 'outline'",
+              "type": "'default' | 'success' | 'warning' | 'error' | 'info' | 'processing'",
               "default": "default",
               "required": false,
               "description": "cva() variant axis resolved from component source."

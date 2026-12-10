@@ -693,7 +693,7 @@ export const SPEC_OVERRIDES: ComponentSpecOverride[] = [
     group: 'Data Display',
     axes: [
       { name: 'status', from: 'status' },
-      { name: 'variant', values: ['default', 'outline'], default: 'default' },
+      { name: 'variant', values: ['default', 'outline', 'subtle'], default: 'default' },
       { name: 'size', from: 'size' }
     ],
     states: ['count', 'dot', 'label pill', 'anchored to a child', 'standalone'],

@@ -45,7 +45,8 @@ type Deal = {
   name: string
   value: string
   stage: string
-  status: 'warning' | 'default' | 'success' | 'outline'
+  status: 'warning' | 'default' | 'success'
+  variant?: 'default' | 'outline'
 }
 
 const dealColumns: DataTableColumnDef<Deal>[] = [
@@ -62,7 +63,9 @@ const dealColumns: DataTableColumnDef<Deal>[] = [
   {
     accessorKey: 'stage',
     header: 'Stage',
-    cell: ({ row }) => <Badge size='sm' count={row.original.stage} status={row.original.status} />
+    cell: ({ row }) => (
+      <Badge size='sm' count={row.original.stage} status={row.original.status} variant={row.original.variant} />
+    )
   }
 ]
 
@@ -82,7 +85,7 @@ export function LeftNavShellMock() {
     { name: 'Acme Cloud Migration', value: '$120,000', stage: 'In Review', status: 'warning' },
     { name: 'Globex Security Rollout', value: '$85,000', stage: 'Negotiation', status: 'default' },
     { name: 'Stark Industries SLA', value: '$240,000', stage: 'Closed Won', status: 'success' },
-    { name: 'Wayne Systems Expansion', value: '$60,000', stage: 'Proposal Sent', status: 'outline' }
+    { name: 'Wayne Systems Expansion', value: '$60,000', stage: 'Proposal Sent', status: 'default', variant: 'outline' }
   ]
 
   return (
@@ -94,7 +97,7 @@ export function LeftNavShellMock() {
             ST
           </div>
           <span className='font-semibold text-foreground'>SkyTrack CRM</span>
-          <Badge size='sm' count='Enterprise' status='outline' className='ml-1 hidden sm:inline-flex' />
+          <Badge size='sm' count='Enterprise' variant='outline' className='ml-1 hidden sm:inline-flex' />
         </div>
 
         <div className='flex max-w-64 flex-1 items-center px-2'>

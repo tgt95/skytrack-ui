@@ -279,7 +279,7 @@ function AutocompleteItem({ className, children, ...props }: React.ComponentProp
     <BaseAutocomplete.Item
       data-slot='autocomplete-item'
       className={cn(
-        'flex cursor-pointer items-center gap-2 rounded-(--radius) px-2 py-1.5 text-sm select-none',
+        'flex cursor-pointer items-center gap-2 rounded-(--radius) px-2 py-1.5 text-sm transition-colors select-none',
         'data-highlighted:bg-accent data-highlighted:text-accent-foreground',
         'data-disabled:pointer-events-none data-disabled:opacity-50',
         focusRing,

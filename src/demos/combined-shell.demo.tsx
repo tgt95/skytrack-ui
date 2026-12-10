@@ -114,7 +114,7 @@ export function CombinedShellMock() {
       header: 'State',
       cell: ({ row }) => (
         <div className='flex items-center gap-1.5'>
-          <Badge dot status={row.original.state === 'Running' ? 'success' : 'outline'} />
+          <Badge dot status={row.original.state === 'Running' ? 'success' : 'default'} />
           <span>{row.original.state}</span>
         </div>
       )
@@ -217,7 +217,7 @@ export function CombinedShellMock() {
           <div className='flex h-10 shrink-0 items-center justify-between border-b border-border/70 bg-card/40 px-3.5'>
             <div className='flex items-center gap-2'>
               <h4 className='text-xs font-semibold sub-heading'>Instances</h4>
-              <Badge size='sm' count='3 registered' status='outline' />
+              <Badge size='sm' count='3 registered' variant='outline' />
             </div>
             <div className='flex items-center gap-1.5'>
               <Button size='sm' variant='outline' className='h-7 gap-1 px-2 text-xs'>
@@ -255,7 +255,8 @@ export function CombinedShellMock() {
                   <Badge
                     size='sm'
                     count={activeVm.state}
-                    status={activeVm.state === 'Running' ? 'success' : 'outline'}
+                    status={activeVm.state === 'Running' ? 'success' : 'default'}
+                    variant={activeVm.state === 'Running' ? 'default' : 'outline'}
                     className='mt-1'
                   />
                 </div>

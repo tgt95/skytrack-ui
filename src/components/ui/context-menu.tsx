@@ -19,7 +19,7 @@ export const contextMenuItemVariants = cva(
     variants: {
       variant: {
         default: '',
-        destructive: 'text-destructive data-highlighted:bg-destructive data-highlighted:text-white'
+        destructive: 'text-destructive data-highlighted:bg-destructive data-highlighted:text-(--foreground-inverse)'
       },
       inset: {
         true: 'pl-8',
@@ -51,7 +51,7 @@ function ContextMenuBackdrop({ className, ...props }: React.ComponentProps<typeo
     <BaseContextMenu.Backdrop
       data-slot='context-menu-backdrop'
       className={cn(
-        'fixed inset-0 z-50 bg-foreground/20 transition-opacity duration-150',
+        'fixed inset-0 z-50 bg-black/20 transition-opacity duration-150',
         'data-starting-style:opacity-0 data-ending-style:opacity-0',
         className
       )}

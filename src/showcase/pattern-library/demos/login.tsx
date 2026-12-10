@@ -150,7 +150,7 @@ export function LoginDemo() {
             )}
             {step === 'verification' && (
               <div className='space-y-3'>
-                <Badge count='Illustrative · MFA guidance not standardized' status='outline' />
+                <Badge count='Illustrative · MFA guidance not standardized' variant='outline' />
                 <FieldRoot>
                   <FieldLabel>Verification code</FieldLabel>
                   <FieldControl

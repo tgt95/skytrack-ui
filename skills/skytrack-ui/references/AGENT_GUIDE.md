@@ -464,16 +464,25 @@ inherited cursor shows, not `not-allowed`). The number-field scrub area keeps `c
 
 ### Use tokens, not raw values
 
-Style with the semantic utilities that map to the CSS custom properties: `bg-background`,
-`text-foreground`, `text-muted-foreground`, `bg-primary`, `text-primary-foreground`,
-`border-border`, `border-input`, `ring-ring`, `bg-destructive`, `text-destructive`, `bg-accent`,
-`text-success`, `bg-success`, `text-warning`, `bg-warning`, `text-info`, `bg-info`, and
-`text-favorite`. Never use raw palette classes such as `text-amber-600` or `bg-emerald-500` to
-encode semantic status. Use `success`, `warning`, `destructive`, and `info` only for their matching
-meaning; use `favorite` for favorited or starred state, not for warnings. For chart categories,
-prefer the installed chart's categorical palette. If none exists, derive colors from existing CSS
-variables with `color-mix()` or relative OKLCH, check contrast in light and dark themes, and retain
-labels or other non-color cues. Record any token gap; do not add shared tokens without authorization.
+Style with the semantic utilities that map to the CSS custom properties: `bg-canvas`, `bg-background`,
+`bg-card`, `bg-card-nested`, `text-card-nested-foreground`, `text-foreground`,
+`text-muted-foreground`, `bg-primary`, `text-primary-foreground`, `border-border`,
+`border-border-strong`, `border-input`, `ring-ring`, `bg-destructive`, `bg-destructive-subtle`,
+`text-destructive`, `bg-accent`, `text-accent-foreground`, `text-success`, `bg-success`,
+`bg-success-subtle`, `text-warning`, `bg-warning`, `bg-warning-subtle`, `text-info`, `bg-info`,
+`bg-info-subtle`, `text-favorite`, `bg-favorite`, and `bg-favorite-subtle`. Never use raw palette
+classes such as `text-amber-600` or `bg-emerald-500` to encode semantic status. Use `success`,
+`warning`, `destructive`, and `info` only for their matching meaning; use `favorite` for favorited
+or starred state, not for warnings.
+
+For nested surfaces, follow the four-step layering order: `bg-canvas` (L0) → `bg-card` (L1) →
+`bg-card-nested` (L2) → alternate back to `bg-card` (L3). Use alpha-based `hover:bg-accent` /
+`bg-accent` (without extra opacity modifiers like `bg-accent/50`) for interactive rows on any
+surface level, and use Tailwind shadow utilities (`shadow-xs`, `shadow-md`, `shadow-lg`) only when
+elevation is needed beyond borders and surface contrast. For chart categories, prefer the installed chart's categorical palette. If none
+exists, derive colors from existing CSS variables with `color-mix()` or relative OKLCH, check
+contrast in light and dark themes, and retain labels or other non-color cues. Record any token gap;
+do not add shared tokens without authorization.
 
 ### Use shorthand for boolean data variants
 

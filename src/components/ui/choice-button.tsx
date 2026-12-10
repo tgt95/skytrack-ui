@@ -59,7 +59,7 @@ function ChoiceButton({
         'hover:bg-accent hover:text-accent-foreground',
         selectedVariant === 'subtle'
           ? 'data-checked:border-primary data-checked:bg-secondary data-checked:text-foreground data-checked:hover:bg-secondary/80 data-checked:hover:text-foreground'
-          : 'data-checked:border-primary data-checked:bg-primary data-checked:text-(--foreground-inverse) data-checked:hover:bg-primary/90 data-checked:hover:text-(--foreground-inverse)',
+          : 'data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-checked:hover:bg-primary/90 data-checked:hover:text-primary-foreground',
         'data-disabled:cursor-not-allowed data-disabled:opacity-50',
         focusRing,
         className

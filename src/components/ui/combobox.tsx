@@ -212,7 +212,7 @@ function ComboboxChip({ className, ...props }: React.ComponentProps<typeof BaseC
     <BaseCombobox.Chip
       data-slot='combobox-chip'
       className={cn(
-        'flex min-h-6 cursor-pointer items-center gap-1 overflow-hidden rounded-(--radius) bg-secondary py-0 pr-1 pl-1.5 text-sm leading-none text-secondary-foreground select-none',
+        'flex min-h-6 cursor-pointer items-center gap-1 overflow-hidden rounded-(--radius) bg-secondary py-0 pr-1 pl-1.5 text-sm leading-none text-secondary-foreground transition-colors select-none',
         'data-highlighted:bg-accent data-highlighted:text-accent-foreground',
         'data-focused:bg-accent data-focused:text-accent-foreground',
         className
@@ -334,7 +334,7 @@ function ComboboxItem({ className, children, ...props }: React.ComponentProps<ty
     <BaseCombobox.Item
       data-slot='combobox-item'
       className={cn(
-        'relative grid cursor-pointer grid-cols-[1rem_1fr] items-center gap-2 rounded-(--radius) px-2 py-1.5 text-sm select-none',
+        'relative grid cursor-pointer grid-cols-[1rem_1fr] items-center gap-2 rounded-(--radius) px-2 py-1.5 text-sm transition-colors select-none',
         'data-highlighted:bg-accent data-highlighted:text-accent-foreground',
         'data-selected:font-medium',
         'data-disabled:pointer-events-none data-disabled:opacity-50',

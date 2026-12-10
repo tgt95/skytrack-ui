@@ -9,7 +9,7 @@ function RadioRoot({ className, children, ...props }: React.ComponentProps<typeo
     <Radio.Root
       data-slot='radio'
       className={cn(
-        'flex size-4 cursor-pointer shrink-0 items-center justify-center rounded-full border border-input bg-background p-0 text-(--foreground-inverse) transition-colors',
+        'flex size-4 cursor-pointer shrink-0 items-center justify-center rounded-full border border-input bg-background p-0 text-primary-foreground transition-colors',
         'data-checked:border-primary data-checked:bg-primary',
         'data-disabled:cursor-not-allowed data-disabled:opacity-50',
         'data-readonly:cursor-default',

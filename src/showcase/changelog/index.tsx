@@ -22,7 +22,7 @@ const GROUP_STATUS: Record<string, BadgeProps['status']> = {
   Added: 'success',
   Changed: 'processing',
   Fixed: 'warning',
-  Accessibility: 'secondary',
+  Accessibility: 'info',
   Docs: 'default'
 }
 

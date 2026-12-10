@@ -11,9 +11,9 @@ export const buttonVariantConfig = {
       destructive:
         'bg-destructive text-(--foreground-inverse) hover:bg-destructive/90 focus-visible:ring-destructive/30',
       outline:
-        'border border-input bg-background hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:hover:bg-input/50',
+        'border border-input bg-background hover:bg-accent hover:text-accent-foreground dark:bg-foreground/5 dark:hover:bg-accent',
       secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
-      ghost: 'hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50',
+      ghost: 'hover:bg-accent hover:text-accent-foreground',
       link: 'text-primary underline-offset-4 hover:underline'
     },
     size: {

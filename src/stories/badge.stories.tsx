@@ -49,7 +49,12 @@ export const Standalone: Story = {
   render: () => <VariantBlock name={'Standalone'}>{demo.variants[5].render()}</VariantBlock>
 }
 
+export const Subtle: Story = {
+  name: 'Subtle',
+  render: () => <VariantBlock name={'Subtle'}>{demo.variants[6].render()}</VariantBlock>
+}
+
 export const Sizes: Story = {
   name: 'Sizes',
-  render: () => <VariantBlock name={'Sizes'}>{demo.variants[6].render()}</VariantBlock>
+  render: () => <VariantBlock name={'Sizes'}>{demo.variants[7].render()}</VariantBlock>
 }

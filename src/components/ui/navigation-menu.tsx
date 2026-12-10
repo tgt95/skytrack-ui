@@ -91,7 +91,7 @@ function NavigationMenuBackdrop({ className, ...props }: React.ComponentProps<ty
     <BaseNavigationMenu.Backdrop
       data-slot='navigation-menu-backdrop'
       className={cn(
-        'fixed inset-0 z-50 bg-foreground/20 transition-opacity duration-150',
+        'fixed inset-0 z-50 bg-black/20 transition-opacity duration-150',
         'data-starting-style:opacity-0 data-ending-style:opacity-0',
         className
       )}
@@ -169,7 +169,7 @@ function NavigationMenuLink({ className, ...props }: React.ComponentProps<typeof
       className={cn(
         'block cursor-pointer select-none rounded-(--radius) p-2 text-foreground no-underline transition-colors',
         'hover:bg-accent hover:text-accent-foreground',
-        'data-active:bg-accent/60 data-active:font-medium',
+        'data-active:bg-accent data-active:font-medium',
         focusRing,
         className
       )}

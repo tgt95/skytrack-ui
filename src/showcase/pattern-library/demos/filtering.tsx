@@ -43,7 +43,7 @@ export function FilteringDemo() {
           {statusResults.map((item) => (
             <li key={item.name} className='flex justify-between gap-3 py-2'>
               <span>{item.name}</span>
-              <Badge count={item.status} status='outline' className='rounded-(--radius)' />
+              <Badge count={item.status} variant='outline' className='rounded-(--radius)' />
             </li>
           ))}
         </ul>
@@ -117,7 +117,7 @@ export function FilteringDemo() {
             {categoryResults.map((item) => (
               <li key={item.name} className='flex justify-between gap-3 py-2'>
                 <span>{item.name}</span>
-                <Badge count={item.category} status='outline' className='rounded-(--radius)' />
+                <Badge count={item.category} variant='outline' className='rounded-(--radius)' />
               </li>
             ))}
           </ul>

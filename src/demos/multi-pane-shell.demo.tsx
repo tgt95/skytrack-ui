@@ -61,7 +61,8 @@ export function MultiPaneShellMock() {
       customer: 'Initech Systems',
       amount: '$6,420.00',
       status: 'Under Audit',
-      statusType: 'outline' as const,
+      statusType: 'default' as const,
+      variant: 'outline' as const,
       time: '3h ago',
       priority: 'Normal'
     }
@@ -145,8 +146,8 @@ export function MultiPaneShellMock() {
                       setSelectedTicketId(item.id)
                     }
                   }}
-                  className={`cursor-pointer p-3 transition-colors outline-hidden focus-visible:bg-accent/40 ${
-                    isSelected ? 'border-l-2 border-primary bg-accent/60' : 'hover:bg-muted/30'
+                  className={`cursor-pointer p-3 transition-colors outline-hidden focus-visible:bg-accent ${
+                    isSelected ? 'border-l-2 border-primary bg-accent' : 'hover:bg-muted/30'
                   }`}
                 >
                   <div className='flex items-center justify-between'>
@@ -156,7 +157,12 @@ export function MultiPaneShellMock() {
                   <p className='mt-1 line-clamp-1 font-medium text-foreground text-xs'>{item.title}</p>
                   <div className='mt-2 flex items-center justify-between text-xs'>
                     <span className='text-muted-foreground'>{item.customer}</span>
-                    <Badge size='sm' count={item.status} status={item.statusType} />
+                    <Badge
+                      size='sm'
+                      count={item.status}
+                      status={item.statusType}
+                      variant={'variant' in item ? item.variant : undefined}
+                    />
                   </div>
                 </div>
               )
@@ -174,7 +180,8 @@ export function MultiPaneShellMock() {
                 <Badge
                   size='sm'
                   count={activeItem.priority}
-                  status={activeItem.priority === 'Urgent' ? 'error' : 'outline'}
+                  status={activeItem.priority === 'Urgent' ? 'error' : 'default'}
+                  variant={activeItem.priority === 'Urgent' ? 'default' : 'outline'}
                 />
               </div>
               <p className='mt-0.5 text-xs text-muted-foreground'>
@@ -202,7 +209,12 @@ export function MultiPaneShellMock() {
             <div>
               <div className='text-xs sub-heading text-muted-foreground'>Audit Status</div>
               <div className='mt-1'>
-                <Badge size='sm' count={activeItem.status} status={activeItem.statusType} />
+                <Badge
+                  size='sm'
+                  count={activeItem.status}
+                  status={activeItem.statusType}
+                  variant={'variant' in activeItem ? activeItem.variant : undefined}
+                />
               </div>
             </div>
             <div className='col-span-2 space-y-1 border-t border-border/60 pt-2 text-[11px]'>

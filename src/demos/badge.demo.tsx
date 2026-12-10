@@ -67,7 +67,7 @@ export const demo: DemoMeta = {
               <BellIcon size={20} />
             </Box>
           </Badge>
-          <Badge count={91} status='outline'>
+          <Badge count={91} variant='outline'>
             <Box>
               <BellIcon size={20} />
             </Box>
@@ -92,6 +92,19 @@ export const demo: DemoMeta = {
           <Badge count={1} status='success' />
           <Badge count={99} status='warning' />
           <Badge dot status='processing' />
+        </>
+      )
+    },
+    {
+      name: 'Subtle',
+      render: () => (
+        <>
+          <Badge status='success' variant='subtle' count='Ready' />
+          <Badge status='warning' variant='subtle' count='Caution' />
+          <Badge status='error' variant='subtle' count='Link lost' />
+          <Badge status='info' variant='subtle' count='Telemetry' />
+          <Badge status='processing' variant='subtle' count='Syncing' />
+          <Badge status='default' variant='subtle' count='Neutral' />
         </>
       )
     },

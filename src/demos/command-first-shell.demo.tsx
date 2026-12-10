@@ -71,7 +71,7 @@ export function CommandFirstShellMock() {
               Keyboard-first workspace designed for high-frequency operations.
             </p>
           </div>
-          <Badge size='sm' count='Power User Mode' status='outline' />
+          <Badge size='sm' count='Power User Mode' variant='outline' />
         </div>
 
         <div className='grid grid-cols-1 sm:grid-cols-3 gap-3'>
@@ -116,7 +116,7 @@ export function CommandFirstShellMock() {
                           <Icon className='size-3.5 text-muted-foreground' />
                           <span>{cmd.label}</span>
                         </div>
-                        <Badge size='sm' count={cmd.group} status='outline' className='text-[10px]' />
+                        <Badge size='sm' count={cmd.group} variant='outline' className='text-[10px]' />
                       </CommandItem>
                     )
                   })}
