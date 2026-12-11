@@ -14,6 +14,12 @@ Cut the current section for a release with `npm run changelog:cut -- <version>`.
 
 ## Unreleased
 
+### Added
+
+- Add surface hierarchy view switcher <!-- commit:433da90 -->
+- Refresh showcase navigation and components <!-- commit:c724e17 -->
+- Refresh SkyTrack UI showcase and tokens <!-- commit:f7dbde6 -->
+
 ## [0.1.6] - 2026-12-07
 
 <!-- release-base:995d4b9 -->

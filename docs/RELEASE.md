@@ -88,8 +88,10 @@ run a browser pass with a dev server and record screenshots:
 The site is published to the `gh-pages` branch and served from `<owner>.github.io/<repo>/`.
 
 - **Ask the Owner before deploying.** The deploy force-pushes `gh-pages`.
-- Command: `npm run deploy:pages` (runs `build:site`, commits `site/` into a temp repo, force-pushes
-  `HEAD:gh-pages`). `PAGES_BRANCH` overrides the branch name.
+- Command: `npm run deploy:pages` (runs `changelog:write`, then `build:site`, commits `site/` into a
+  temp repo, and force-pushes `HEAD:gh-pages`). `PAGES_BRANCH` overrides the branch name. The
+  changelog step appends eligible, non-duplicate conventional commits under `Unreleased` before the
+  site build reads `CHANGELOG.md`.
 - After deploying, open the live URL and confirm the deployed build matches `main` (page header,
   component count, latest component page).
 - Record the deploy date with the release evidence; a publicly visible site that lags `main` is a
@@ -102,9 +104,9 @@ The site is published to the `gh-pages` branch and served from `<owner>.github.i
    - `npm run changelog:draft` prints bullets grouped as Added / Changed / Fixed / Accessibility /
      Docs, plus the source commits and the commits it skipped.
    - `npm run changelog:write` appends new bullets to `## Unreleased` in `CHANGELOG.md` and skips
-     duplicates.
-   - Edit the wording before release. The script only reports commit subjects; it does not judge
-     whether a change is user-visible.
+     duplicates. `npm run deploy:pages` runs this automatically before building the site.
+   - Review the draft and edit wording before deployment when commit subjects need clarification.
+     The script only reports commit subjects; it does not judge whether a change is user-visible.
 3. Cut the released section: `npm run changelog:cut -- <version>`. It renames `## Unreleased` to
    `## [<version>] - YYYY-MM-DD`, leaves a fresh `## Unreleased` heading, and records a hidden
    `release-base` commit marker so the next draft does not repeat released commits. The version must

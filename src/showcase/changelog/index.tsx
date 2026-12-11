@@ -61,7 +61,7 @@ function ReleaseSection({ release }: { release: ChangelogRelease }) {
           {release.unreleased && <Badge status='processing' count='In progress' size='sm' />}
         </div>
         {date && (
-          <time dateTime={release.date ?? undefined} className='block text-xs text-muted-foreground tabular-nums'>
+          <time dateTime={release.date ?? undefined} className='block text-sm text-muted-foreground tabular-nums'>
             {date}
           </time>
         )}

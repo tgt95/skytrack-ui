@@ -29,7 +29,7 @@ component's library-defined design axes and selected states, grouped per compone
 
 ```bash
 npm run build:site     # writes site/ (git-ignored): showcase at the root, Storybook in storybook/
-npm run deploy:pages   # build:site, then force-push site/ to origin/gh-pages
+npm run deploy:pages   # update Unreleased changelog, build:site, then force-push site/ to origin/gh-pages
 ```
 
 The site is mounted at `/skytrack-ui/`, so `BASE_PATH` sets the asset prefix (Storybook already
@@ -284,7 +284,10 @@ npm run sync:guide     # sync source changes to ../skytrack-design-guide
 ### Changelog and release notes
 
 `CHANGELOG.md` is the single source for the showcase **Changelogs** view. The view imports the file
-raw at build time, so a deployed showcase shows the changelog from that commit.
+raw at build time, so a deployed showcase shows the changelog from that commit. `deploy:pages`
+runs `changelog:write` before building; it appends eligible, non-duplicate conventional commits
+under `Unreleased`. Run `changelog:draft` first when you want to review or refine wording before
+deployment.
 
 ```bash
 npm run changelog:draft              # print entries since the last version bump
