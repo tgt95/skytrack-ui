@@ -23,10 +23,10 @@ export const CONTROL_PADDING_X_CLASSES: Record<ControlSize, string> = {
 }
 
 export const CONTROL_ICON_SIZE_CLASSES: Record<ControlSize, string> = {
-  xs: 'size-3.5',
-  sm: 'size-4',
-  default: 'size-4',
-  lg: 'size-5'
+  xs: 'size-4',
+  sm: 'size-4.5',
+  default: 'size-5',
+  lg: 'size-6'
 }
 
 export const CONTROL_GAP_CLASSES: Record<ControlSize, string> = {
@@ -37,10 +37,10 @@ export const CONTROL_GAP_CLASSES: Record<ControlSize, string> = {
 }
 
 export const CONTROL_CHILD_SVG_CLASSES: Record<ControlSize, string> = {
-  xs: "[&_svg:not([class*='size-'])]:size-3.5",
-  sm: "[&_svg:not([class*='size-'])]:size-4",
-  default: "[&_svg:not([class*='size-'])]:size-4",
-  lg: "[&_svg:not([class*='size-'])]:size-5"
+  xs: "[&_svg:not([class*='size-'])]:size-4",
+  sm: "[&_svg:not([class*='size-'])]:size-4.5",
+  default: "[&_svg:not([class*='size-'])]:size-5",
+  lg: "[&_svg:not([class*='size-'])]:size-6"
 }
 
 export const CONTROL_SIZE_CLASSES: Record<ControlSize, string> = {

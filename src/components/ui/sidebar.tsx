@@ -3,9 +3,11 @@ import { Button as BaseButton } from '@base-ui/react/button'
 import { SidebarSimpleIcon } from '@phosphor-icons/react'
 import { cn } from '@/lib/utils'
 import {
+  CONTROL_CHILD_SVG_CLASSES,
   CONTROL_FONT_SIZE_CLASSES,
   CONTROL_GAP_CLASSES,
   CONTROL_HEIGHT_CLASSES,
+  CONTROL_ICON_SIZE_CLASSES,
   CONTROL_PADDING_X_CLASSES,
   type ControlSize
 } from '@/lib/control-sizes'
@@ -34,13 +36,6 @@ type SidebarState = 'expanded' | 'collapsed'
 type SidebarSide = 'left' | 'right'
 type SidebarVariant = 'sidebar' | 'floating' | 'inset'
 type SidebarCollapsible = 'offcanvas' | 'icon' | 'none'
-
-const SIDEBAR_MENU_ICON_CLASSES: Record<ControlSize, string> = {
-  xs: "[&>svg:not([class*='size-'])]:size-3.5",
-  sm: "[&>svg:not([class*='size-'])]:size-4",
-  default: "[&>svg:not([class*='size-'])]:size-4",
-  lg: "[&>svg:not([class*='size-'])]:size-5"
-}
 
 type SidebarContextValue = {
   state: SidebarState
@@ -341,7 +336,11 @@ function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<t
       }}
       {...props}
     >
-      <SidebarSimpleIcon aria-hidden='true' className='size-4' weight={isExpanded ? 'regular' : 'fill'} />
+      <SidebarSimpleIcon
+        aria-hidden='true'
+        className={CONTROL_ICON_SIZE_CLASSES.xs}
+        weight={isExpanded ? 'regular' : 'fill'}
+      />
       <span className='sr-only'>{label}</span>
     </BaseButton>
   )
@@ -487,7 +486,8 @@ function SidebarGroupAction({ className, ...props }: React.ComponentProps<typeof
       data-sidebar='group-action'
       type='button'
       className={cn(
-        'flex size-5 cursor-pointer items-center justify-center rounded-(--radius) text-sidebar-foreground outline-none ring-sidebar-ring transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 [&>svg]:size-4 group-data-[icon-collapsed=true]/sidebar:hidden',
+        'flex size-5 cursor-pointer items-center justify-center rounded-(--radius) text-sidebar-foreground outline-none ring-sidebar-ring transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 group-data-[icon-collapsed=true]/sidebar:hidden',
+        CONTROL_CHILD_SVG_CLASSES.xs,
         className
       )}
       {...props}
@@ -558,7 +558,7 @@ function SidebarMenuButton({
         CONTROL_FONT_SIZE_CLASSES[size],
         CONTROL_PADDING_X_CLASSES[size],
         CONTROL_GAP_CLASSES[size],
-        SIDEBAR_MENU_ICON_CLASSES[size],
+        CONTROL_CHILD_SVG_CLASSES[size],
         size === 'lg' && 'group-data-[icon-collapsed=true]/sidebar:!p-0',
         variant === 'outline' && 'border border-sidebar-border bg-background hover:bg-sidebar-accent',
         'data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground',
@@ -593,7 +593,8 @@ function SidebarMenuAction({ className, ...props }: React.ComponentProps<typeof 
       data-sidebar='menu-action'
       type='button'
       className={cn(
-        'absolute right-1 top-1.5 flex size-5 cursor-pointer items-center justify-center rounded-(--radius) text-sidebar-foreground outline-none ring-sidebar-ring transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 [&>svg]:size-3.5 group-data-[icon-collapsed=true]/sidebar:hidden',
+        'absolute right-1 top-1.5 flex size-5 cursor-pointer items-center justify-center rounded-(--radius) text-sidebar-foreground outline-none ring-sidebar-ring transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 group-data-[icon-collapsed=true]/sidebar:hidden',
+        CONTROL_CHILD_SVG_CLASSES.xs,
         className
       )}
       {...props}
@@ -645,7 +646,9 @@ function SidebarMenuSkeleton({
       className={cn('flex h-8 items-center gap-2 rounded-(--radius) px-2', className)}
       {...props}
     >
-      {showIcon && <span className='size-4 shrink-0 rounded-(--radius) bg-sidebar-accent' />}
+      {showIcon && (
+        <span className={cn(CONTROL_ICON_SIZE_CLASSES.xs, 'shrink-0 rounded-(--radius) bg-sidebar-accent')} />
+      )}
       <span className='h-4 max-w-(--skeleton-width,60%) flex-1 rounded-(--radius) bg-sidebar-accent' />
     </div>
   )
@@ -691,7 +694,8 @@ function SidebarMenuSubButton({ className, isActive = false, size = 'md', ...pro
       aria-current={isActive ? 'page' : undefined}
       type='button'
       className={cn(
-        'flex h-7 min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-(--radius) text-sidebar-foreground outline-none ring-sidebar-ring transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0 [&>span:last-child]:truncate data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground',
+        'flex h-7 min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-(--radius) text-sidebar-foreground outline-none ring-sidebar-ring transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 [&>svg]:shrink-0 [&>span:last-child]:truncate data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground',
+        CONTROL_CHILD_SVG_CLASSES[size === 'sm' ? 'sm' : 'default'],
         CONTROL_PADDING_X_CLASSES[size === 'sm' ? 'sm' : 'default'],
         size === 'sm' && 'text-xs',
         size === 'md' && 'text-sm',
