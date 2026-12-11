@@ -1,4 +1,4 @@
-import { ArrowRightIcon, BookOpenIcon, EyedropperIcon, FilesIcon, SwatchesIcon } from '@phosphor-icons/react'
+import { ArrowRightIcon, BookOpenIcon, EyedropperIcon, FilesIcon } from '@phosphor-icons/react'
 import type { ToolsPanel } from '../app/registry'
 import { PageHeader } from '../app/page-header'
 import { ShowcaseGridFrame } from '../app/showcase-grid-frame'
@@ -16,13 +16,6 @@ const TOOLS = [
     description: 'Component specs, states, and design tokens.',
     Icon: FilesIcon
   },
-  {
-    panel: 'token-browser',
-    title: 'Token browser',
-    description: 'Inspect all token aliases and resolved light and dark values.',
-    Icon: SwatchesIcon
-  },
-
   {
     panel: 'token-guide',
     title: 'Token guide',

@@ -16,7 +16,6 @@ import { OverviewDashboard } from '../overview-dashboard'
 import { PatternsPage } from '../pattern-library'
 import { ChangelogPage } from '../changelog'
 import { ToolsPage } from '../tools'
-import { TokenBrowserTool } from '../tools/token-browser'
 import { TokenGuide } from '../tools/token-guide'
 import { FoundationsPage } from '../foundations'
 import { HomePage } from '../home-page'
@@ -27,7 +26,15 @@ import {
   guidelinesBySlug
 } from '../component-guidelines'
 import { DesignerGuidelineSheet } from '../component-guidelines/designer-guideline-sheet'
-import { GROUP_ORDER, demosMap, type Audience, type ToolsPanel, type View } from './registry'
+import {
+  GROUP_ORDER,
+  demosMap,
+  type Audience,
+  type FoundationPage,
+  type FoundationTokensTab,
+  type ToolsPanel,
+  type View
+} from './registry'
 import { ComponentsCatalog } from '../components-catalog'
 import { TokenPicker } from '../token-picker'
 import { PageBreadcrumbs } from './page-breadcrumbs'
@@ -38,6 +45,8 @@ type AppRouteContentProps = {
   view: View
   componentId: string | null
   toolsPanel: ToolsPanel | null
+  foundationPage: FoundationPage
+  foundationTokensTab: FoundationTokensTab
   audience: Audience
   query: string
   dark: boolean
@@ -45,6 +54,8 @@ type AppRouteContentProps = {
   onNavigateToComponent: (id: string | null) => void
   onNavigateToView: (view: View) => void
   onNavigateToTool: (panel: ToolsPanel) => void
+  onNavigateToFoundationPage: (page: FoundationPage) => void
+  onNavigateToFoundationTokensTab: (tab: FoundationTokensTab) => void
   onBackToTools: () => void
   onClearSearch: () => void
   onOpenTokenPicker: () => void
@@ -54,6 +65,8 @@ export function AppRouteContent({
   view,
   componentId,
   toolsPanel,
+  foundationPage,
+  foundationTokensTab,
   audience,
   query,
   dark,
@@ -61,6 +74,8 @@ export function AppRouteContent({
   onNavigateToComponent,
   onNavigateToView,
   onNavigateToTool,
+  onNavigateToFoundationPage,
+  onNavigateToFoundationTokensTab,
   onBackToTools,
   onClearSearch,
   onOpenTokenPicker
@@ -106,7 +121,15 @@ export function AppRouteContent({
   return (
     <div className='flex min-h-0 flex-1'>
       {view === 'home' && <HomePage dark={dark} onNavigate={onNavigateToView} />}
-      {view === 'foundations' && <FoundationsPage />}
+      {view === 'foundations' && (
+        <FoundationsPage
+          activePage={foundationPage}
+          activeTokensTab={foundationTokensTab}
+          onSelectPage={onNavigateToFoundationPage}
+          onSelectTokensTab={onNavigateToFoundationTokensTab}
+          onOpenTokenPicker={onOpenTokenPicker}
+        />
+      )}
       {view === 'components' && (
         <Sidebar
           data-showcase-sidebar
@@ -191,9 +214,7 @@ export function AppRouteContent({
       {view === 'tools' && (
         <main className='flex min-w-0 min-h-0 flex-1 flex-col'>
           {toolsPanel === 'sheet' ? (
-            <Sheet className='bg-canvas' onOpenTokenPicker={onOpenTokenPicker} onBackToTools={onBackToTools} />
-          ) : toolsPanel === 'token-browser' ? (
-            <TokenBrowserTool onBack={onBackToTools} />
+            <Sheet className='bg-canvas' onBackToTools={onBackToTools} />
           ) : toolsPanel === 'token-picker' ? (
             <TokenPicker onBackToTools={onBackToTools} />
           ) : toolsPanel === 'token-guide' ? (
@@ -251,7 +272,7 @@ export function AppRouteContent({
               </div>
             </TabsPanel>
             <TabsPanel value='reference' className='min-w-0 outline-none bg-canvas'>
-              <Sheet className='bg-canvas' onOpenTokenPicker={onOpenTokenPicker} onBackToTools={onBackToTools} />
+              <Sheet className='bg-canvas' onBackToTools={onBackToTools} />
             </TabsPanel>
           </div>
         )}

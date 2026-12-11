@@ -376,10 +376,7 @@ function DataTable<TData extends RowData>({
       ) : null}
 
       <div className={cn('w-full overflow-x-auto rounded-(--radius) border border-border', tableContainerClassName)}>
-        <table
-          aria-busy={loading || undefined}
-          className='w-full min-w-full table-fixed border-collapse text-left text-sm'
-        >
+        <table aria-busy={loading || undefined} className='w-max min-w-full border-collapse text-left text-sm'>
           <thead className='sticky top-0 z-10 bg-card-nested text-muted-foreground'>
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id} className='border-b border-border'>

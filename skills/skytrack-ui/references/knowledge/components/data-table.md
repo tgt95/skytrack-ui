@@ -97,13 +97,16 @@ Supported visual and functional states include:
 
 ### Column widths
 
-Estimate each column from its rendered header and representative cell content. Quantify a target in
-CSS pixels as the greater of (header content width + horizontal header padding) and (widest rendered
-value + horizontal cell padding). Include sort/action icons, localization, and wrapping behavior.
-Use a compact width for short categories or action controls so longer text columns retain room;
-avoid equal-width columns unless the content and task call for them. The `meta.width` value sets
-the width on the column's header and cells. For changing data, measure the actual rendered text with
-the applied font and padding, then pass the result in pixels:
+Measure every column from its rendered header and representative cell content. Quantify each target
+in CSS pixels as the greater of (header content width + horizontal header padding) and (widest
+rendered value + horizontal cell padding). Include sort/action icons, localization, and wrapping
+behavior. For every column that needs a constrained width, set `meta.width` to that measured pixel
+result; do not use guessed constants or unexplained rem values. Use a compact width for short
+categories or action controls so longer text columns retain room. Leave columns flexible only when
+the intrinsic content-driven layout has been checked at the target viewport and keeps values readable
+without overlap or clipping. The `meta.width` value sets the width on the column's header and cells.
+For changing data, measure the actual rendered text with the applied font and padding, then pass the
+result in pixels:
 
 ```tsx
 const columns: DataTableColumnDef<FlightRecord>[] = [
@@ -115,7 +118,9 @@ const columns: DataTableColumnDef<FlightRecord>[] = [
 
 Check the table at the target viewport after assigning widths. Preserve enough width for a value to
 be read; choose wrapping or horizontal scrolling for longer content rather than letting a narrow
-width clip it.
+width clip it. The default table uses content-driven sizing and its outer container scrolls
+horizontally when the columns exceed the available width. Do not force fixed table layout unless
+all column widths and their overflow behavior have been measured and specified.
 
 ## Accessibility
 

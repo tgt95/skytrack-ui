@@ -90,14 +90,14 @@ table-level prop to disable it. Do not hide that internal control with consumer 
 API; when it materially conflicts with the IA, choose another supported composition only if it
 meets the actual data and interaction requirements. See [DataTable guidance](knowledge/components/data-table.md#column-visibility).
 
-Estimate DataTable column widths from the rendered header and representative cell content before
-settling the layout. Quantify a target in CSS pixels as the greater of (header content width + its
+Measure every DataTable column from its rendered header and representative cell content before
+settling the layout. Quantify each target in CSS pixels as the greater of (header content width + its
 horizontal padding) and (widest rendered value + its horizontal padding). Include sort/action
-affordances, localization, and wrapping behavior in those measurements. Give short categorical or
-action columns only the space they need, and leave flexible space for long names, expressions, or
-descriptions; do not divide the table evenly by default or choose an unexplained rem value. Use the
-component's per-column width API for deliberate sizing, then check readability and wrapping at the
-target viewport. See [DataTable column widths](knowledge/components/data-table.md#column-widths).
+affordances, localization, and wrapping behavior. For every column that needs a constrained width,
+set `meta.width` to that measured pixel result; do not use guessed constants or unexplained rem
+values. Leave columns flexible only when the intrinsic content-driven layout has been checked at the
+target viewport and keeps all values readable without overlap or clipping. See
+[DataTable column widths](knowledge/components/data-table.md#column-widths).
 
 Group information by meaningful object and relationship; subdivide large groups semantically. Show decision-critical and required/safety details clearly; progressively disclose advanced or infrequent information. Prefer semantic headings/sections or `Fieldset` before surfaces. Cards remain flexible by abstraction level; follow the SkyTrack surface layering order: `bg-canvas` (L0 page/shell canvas) → `bg-card` (L1 primary card) → `bg-card-nested` with `text-card-nested-foreground` (L2 nested group) → alternate back to `bg-card` (L3 deep group). Interactive rows use alpha-based `hover:bg-accent` / `bg-accent` (without stacking extra opacity modifiers like `bg-accent/50`) so hover/active states stay legible on every surface level; avoid placing `bg-secondary` directly onto opaque `bg-muted` in dark mode. Do not make every small group a card by default.
 

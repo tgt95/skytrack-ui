@@ -6,7 +6,7 @@ import {
   CommandGroup,
   CommandItem
 } from '@/components/ui/command'
-import { demos, GROUP_ORDER, type ToolsPanel } from './registry'
+import { demos, GROUP_ORDER, type FoundationTokensTab, type ToolsPanel } from './registry'
 
 type AppCommandPaletteProps = {
   open: boolean
@@ -16,6 +16,7 @@ type AppCommandPaletteProps = {
   onClearComponentFilter: () => void
   onNavigateToComponent: (id: string | null) => void
   onNavigateToTool: (panel: ToolsPanel) => void
+  onNavigateToFoundationTokensTab: (tab: FoundationTokensTab) => void
 }
 
 export function AppCommandPalette({
@@ -25,7 +26,8 @@ export function AppCommandPalette({
   onQueryChange,
   onClearComponentFilter,
   onNavigateToComponent,
-  onNavigateToTool
+  onNavigateToTool,
+  onNavigateToFoundationTokensTab
 }: AppCommandPaletteProps) {
   return (
     <CommandDialog open={open} onOpenChange={onOpenChange}>
@@ -42,7 +44,7 @@ export function AppCommandPalette({
                 onSelect={() => {
                   onOpenChange(false)
                   onClearComponentFilter()
-                  onNavigateToTool('token-browser')
+                  onNavigateToFoundationTokensTab('all-tokens')
                 }}
               >
                 Token browser

@@ -1,6 +1,14 @@
-import { useRef, useState, type CSSProperties } from 'react'
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ArrowLeftIcon, ArrowRightIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
+import {
+  PreviewCard,
+  PreviewCardArrow,
+  PreviewCardPortal,
+  PreviewCardPositioner,
+  PreviewCardPopup,
+  PreviewCardTrigger
+} from '@/components/ui/preview-card'
 import {
   Sidebar,
   SidebarContent,
@@ -13,6 +21,8 @@ import {
 } from '@/components/ui/sidebar'
 import { ShowcaseGridFrame } from './app/showcase-grid-frame'
 import { PageHeader } from './app/page-header'
+import { FoundationsTokensPage } from './foundations-tokens'
+import type { FoundationPage, FoundationTokensTab } from './app/registry'
 
 const ROLE_TOKENS = [
   { name: 'primary', label: 'Primary action', className: 'bg-primary' },
@@ -22,7 +32,252 @@ const ROLE_TOKENS = [
   { name: 'info', label: 'Information', className: 'bg-(--info)' }
 ]
 
+const SEMANTIC_RAMP_STEPS = [
+  '50',
+  '100',
+  '150',
+  '200',
+  '250',
+  '300',
+  '400',
+  '500',
+  '600',
+  '700',
+  '750',
+  '800',
+  '850',
+  '900',
+  '950'
+] as const
+const SEMANTIC_COLOR_RAMPS = [
+  {
+    label: 'Primary',
+    token: '--primary',
+    family: 'brand',
+    lightStep: '500',
+    darkStep: '300',
+    components: [
+      'Button · primary',
+      'Badge · processing',
+      'Checkbox · checked',
+      'Radio · checked',
+      'Switch · checked',
+      'Progress · indicator',
+      'Tabs · active indicator'
+    ]
+  },
+  {
+    label: 'Success',
+    token: '--success',
+    family: 'green',
+    lightStep: '700',
+    darkStep: '400',
+    components: ['Alert · success', 'Badge · success', 'Toast · success', 'CodeBlock · added']
+  },
+  {
+    label: 'Warning',
+    token: '--warning',
+    family: 'orange',
+    lightStep: '700',
+    darkStep: '300',
+    components: ['Alert · warning', 'Badge · warning', 'Toast · warning']
+  },
+  {
+    label: 'Destructive',
+    token: '--destructive',
+    family: 'red',
+    lightStep: '700',
+    darkStep: '400',
+    components: [
+      'Button · destructive',
+      'Alert · destructive',
+      'Badge · error',
+      'Field · validation error',
+      'CodeBlock · removed'
+    ]
+  },
+  {
+    label: 'Information',
+    token: '--info',
+    family: 'blue',
+    lightStep: '600',
+    darkStep: '400',
+    components: ['Alert · info', 'Badge · info']
+  }
+] as const
+
 const CHART_TOKENS = Array.from({ length: 10 }, (_, index) => `chart-${index + 1}`)
+type InteractionNeutral = {
+  label: string
+  token: string
+  color: string
+  direction: 'lighten' | 'darken'
+  aliases: { light: string[]; dark: string[] }
+  components: string[]
+}
+
+const INTERACTION_NEUTRALS: InteractionNeutral[] = [
+  {
+    label: 'Black',
+    token: 'black',
+    color: 'black',
+    direction: 'lighten',
+    aliases: { light: [], dark: [] },
+    components: []
+  },
+  {
+    label: '950',
+    token: 'neutral-950',
+    color: 'var(--color-neutral-950)',
+    direction: 'lighten',
+    aliases: {
+      light: [
+        '--foreground',
+        '--card-foreground',
+        '--popover-foreground',
+        '--foreground-static',
+        '--sidebar-foreground'
+      ],
+      dark: ['--primary-foreground', '--foreground-static', '--foreground-inverse']
+    },
+    components: [
+      'Input · text',
+      'Popover · text',
+      'CodeBlock · card text',
+      'Attachment · card text',
+      'Button · primary label (dark)'
+    ]
+  },
+  {
+    label: '900',
+    token: 'neutral-900',
+    color: 'var(--color-neutral-900)',
+    direction: 'lighten',
+    aliases: {
+      light: ['--secondary-foreground', '--accent-foreground', '--sidebar-accent-foreground'],
+      dark: ['--background', '--sidebar']
+    },
+    components: [
+      'Button · secondary label',
+      'Button · ghost hover label',
+      'Sidebar · surface (dark)',
+      'Page canvas (dark)'
+    ]
+  },
+  {
+    label: '800',
+    token: 'neutral-800',
+    color: 'var(--color-neutral-800)',
+    direction: 'lighten',
+    aliases: { light: [], dark: ['--card', '--popover'] },
+    components: ['Card · surface (dark)', 'Popover · surface (dark)', 'PreviewCard · surface (dark)']
+  },
+  {
+    label: '700',
+    token: 'neutral-700',
+    color: 'var(--color-neutral-700)',
+    direction: 'lighten',
+    aliases: { light: [], dark: ['--secondary', '--muted'] },
+    components: ['Button · secondary surface (dark)', 'Badge · background (dark)', 'Meter · track (dark)']
+  },
+  {
+    label: '600',
+    token: 'neutral-600',
+    color: 'var(--color-neutral-600)',
+    direction: 'darken',
+    aliases: { light: [], dark: [] },
+    components: []
+  },
+  {
+    label: '500',
+    token: 'neutral-500',
+    color: 'var(--color-neutral-500)',
+    direction: 'darken',
+    aliases: {
+      light: ['--muted-foreground', '--border-strong'],
+      dark: ['--border-strong', '--ring', '--sidebar-ring']
+    },
+    components: [
+      'Alert · border',
+      'Field · description (light)',
+      'Input · placeholder (light)',
+      'Input · focus ring (dark)',
+      'Sidebar · focus ring (dark)'
+    ]
+  },
+  {
+    label: '400',
+    token: 'neutral-400',
+    color: 'var(--color-neutral-400)',
+    direction: 'darken',
+    aliases: { light: ['--ring', '--sidebar-ring'], dark: [] },
+    components: ['Input · focus ring (light)', 'Sidebar · focus ring (light)']
+  },
+  {
+    label: '300',
+    token: 'neutral-300',
+    color: 'var(--color-neutral-300)',
+    direction: 'darken',
+    aliases: { light: [], dark: ['--muted-foreground'] },
+    components: ['Field · description (dark)', 'Card · description (dark)']
+  },
+  {
+    label: '200',
+    token: 'neutral-200',
+    color: 'var(--color-neutral-200)',
+    direction: 'darken',
+    aliases: { light: ['--secondary', '--border', '--input', '--sidebar-border'], dark: [] },
+    components: ['Button · secondary surface (light)', 'Input · border', 'Sidebar · divider (light)']
+  },
+  {
+    label: '100',
+    token: 'neutral-100',
+    color: 'var(--color-neutral-100)',
+    direction: 'darken',
+    aliases: { light: ['--muted', '--canvas'], dark: [] },
+    components: ['Page canvas (light)', 'Badge · background (light)', 'Muted surfaces (light)']
+  },
+  {
+    label: '50',
+    token: 'neutral-50',
+    color: 'var(--color-neutral-50)',
+    direction: 'darken',
+    aliases: {
+      light: ['--sidebar'],
+      dark: [
+        '--foreground',
+        '--card-foreground',
+        '--popover-foreground',
+        '--secondary-foreground',
+        '--accent-foreground',
+        '--sidebar-foreground',
+        '--foreground-inverse-static'
+      ]
+    },
+    components: [
+      'Sidebar · surface (light)',
+      'CodeBlock · card text (dark)',
+      'Attachment · card text (dark)',
+      'Button · secondary label (dark)'
+    ]
+  },
+  {
+    label: 'White',
+    token: 'white',
+    color: 'white',
+    direction: 'darken',
+    aliases: {
+      light: ['--background', '--card', '--popover', '--foreground-inverse', '--foreground-inverse-static'],
+      dark: []
+    },
+    components: [
+      'Button · outline background (light)',
+      'Input · background (light)',
+      'Card · surface (light)',
+      'Popover · surface (light)'
+    ]
+  }
+]
 const INTRODUCTION_SCREENSHOTS = [
   {
     src: '/images/ui-demos/skytrack-ai-models-dark.png',
@@ -41,8 +296,10 @@ const INTRODUCTION_SCREENSHOTS = [
     alt: 'Mission Insights page in light theme'
   }
 ] as const
-const FOUNDATION_PAGES = [{ id: 'color', label: 'Color' }] as const
-type FoundationPageId = (typeof FOUNDATION_PAGES)[number]['id']
+const FOUNDATION_PAGES = [
+  { id: 'tokens', label: 'Tokens' },
+  { id: 'color', label: 'Color' }
+] as const
 
 type SurfaceLayer = {
   label: string
@@ -109,7 +366,7 @@ function SurfaceLayerBox({ layer }: { layer: SurfaceLayer }) {
   )
 }
 
-function SectionHeading({ id, title, children }: { id: string; title: string; children: string }) {
+function SectionHeading({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <header className='max-w-3xl space-y-2'>
       <h2 id={id} className='h3'>
@@ -287,6 +544,244 @@ function ScreenshotCarousel() {
   )
 }
 
+function NeutralShadeSwatch({
+  shade,
+  state,
+  compact = false
+}: {
+  shade: InteractionNeutral
+  state: 'base' | 'hover'
+  compact?: boolean
+}) {
+  const isHover = state === 'hover'
+  const backgroundColor = isHover
+    ? shade.direction === 'lighten'
+      ? `color-mix(in srgb, ${shade.color} 88%, white)`
+      : `color-mix(in srgb, ${shade.color} 88%, black)`
+    : shade.color
+  const textColor = shade.direction === 'lighten' ? 'white' : 'var(--color-neutral-950)'
+
+  return (
+    <PreviewCard>
+      <PreviewCardTrigger
+        href='#interaction-states-heading'
+        className={
+          compact
+            ? 'flex min-h-12 w-full items-center gap-2 p-1 text-left text-xs focus-visible:z-10 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/70'
+            : 'flex h-20 flex-col justify-between p-2 text-left text-xs focus-visible:z-10 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/70 sm:p-3'
+        }
+        style={compact ? { color: 'var(--foreground)' } : { backgroundColor, color: textColor }}
+        aria-label={`${shade.token} ${isHover ? 'hover' : 'base'} color, preview aliases and component usage`}
+      >
+        {compact ? (
+          <>
+            <span className='size-7 shrink-0 border border-border' style={{ backgroundColor }} />
+            <span>{isHover ? 'Hover' : 'Base'}</span>
+          </>
+        ) : (
+          <>
+            <span className='font-medium'>{shade.label}</span>
+            {isHover ? (
+              <span className='opacity-75'>{shade.direction === 'lighten' ? '+12% white' : '+12% black'}</span>
+            ) : (
+              <code className='font-mono text-[10px] leading-4 whitespace-nowrap opacity-75'>{shade.token}</code>
+            )}
+          </>
+        )}
+      </PreviewCardTrigger>
+      <PreviewCardPortal>
+        <PreviewCardPositioner side='bottom' align='start' sideOffset={8}>
+          <PreviewCardPopup className='w-72 p-4'>
+            <PreviewCardArrow />
+            <div className='space-y-3'>
+              <header className='flex items-center gap-2'>
+                <span className='size-6 shrink-0 border border-border' style={{ backgroundColor }} />
+                <div>
+                  <p className='text-sm font-medium'>{shade.token}</p>
+                  <p className='text-xs text-muted-foreground'>{isHover ? 'Hover shade' : 'Base shade'}</p>
+                </div>
+              </header>
+
+              <div>
+                <p className='mb-1.5 text-xs font-medium text-muted-foreground'>Aliases</p>
+                <div className='space-y-2'>
+                  {(['light', 'dark'] as const).map((theme) => (
+                    <div key={theme}>
+                      <p className='mb-1 text-xs capitalize'>{theme}</p>
+                      {shade.aliases[theme].length > 0 ? (
+                        <ul className='flex flex-wrap gap-1'>
+                          {shade.aliases[theme].map((alias) => (
+                            <li key={alias}>
+                              <code className='inline-block bg-muted px-1 py-0.5 text-[10px] whitespace-nowrap'>
+                                {alias}
+                              </code>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <span className='text-xs text-muted-foreground'>No theme alias</span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <p className='mb-1.5 text-xs font-medium text-muted-foreground'>Used by</p>
+                {shade.components.length > 0 ? (
+                  <ul className='flex flex-wrap gap-1'>
+                    {shade.components.map((component) => (
+                      <li key={component} className='border border-border px-1.5 py-0.5 text-xs'>
+                        {component}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <span className='text-xs text-muted-foreground'>No component is mapped to this shade.</span>
+                )}
+              </div>
+            </div>
+          </PreviewCardPopup>
+        </PreviewCardPositioner>
+      </PreviewCardPortal>
+    </PreviewCard>
+  )
+}
+
+function NeutralShadeComparisonCard({ shade }: { shade: InteractionNeutral }) {
+  return (
+    <article className='border border-border bg-card'>
+      <header className='flex items-baseline justify-between gap-2 border-b border-border px-3 py-2'>
+        <span className='text-sm font-medium'>{shade.label}</span>
+        <code className='text-xs text-muted-foreground'>{shade.token}</code>
+      </header>
+      <div className='grid grid-cols-2 divide-x divide-border'>
+        <div className='p-2'>
+          <NeutralShadeSwatch shade={shade} state='base' compact />
+        </div>
+        <div className='p-2'>
+          <NeutralShadeSwatch shade={shade} state='hover' compact />
+        </div>
+      </div>
+    </article>
+  )
+}
+
+function SemanticRampSwatch({
+  ramp,
+  step
+}: {
+  ramp: (typeof SEMANTIC_COLOR_RAMPS)[number]
+  step: (typeof SEMANTIC_RAMP_STEPS)[number]
+}) {
+  const light = step === ramp.lightStep
+  const dark = step === ramp.darkStep
+  const token = `--${ramp.family}-${step}`
+  const color = `var(${token})`
+
+  return (
+    <span role='cell'>
+      <PreviewCard>
+        <PreviewCardTrigger
+          href='#interaction-states-heading'
+          className='relative block h-9 w-full border border-border/40 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/70'
+          style={{ backgroundColor: color }}
+          aria-label={`${ramp.label} shade ${step}, preview theme aliases and component usage`}
+        >
+          <span
+            className='absolute left-1 top-1 text-[10px] leading-3'
+            style={{ color: Number(step) >= 700 ? 'white' : 'var(--color-neutral-950)' }}
+          >
+            {step}
+          </span>
+        </PreviewCardTrigger>
+        <PreviewCardPortal>
+          <PreviewCardPositioner side='bottom' align='start' sideOffset={8}>
+            <PreviewCardPopup className='w-72 p-4'>
+              <PreviewCardArrow />
+              <div className='space-y-3'>
+                <header className='flex items-center gap-2'>
+                  <span className='size-6 shrink-0 border border-border' style={{ backgroundColor: color }} />
+                  <div>
+                    <p className='text-sm font-medium'>{token}</p>
+                    <p className='text-xs text-muted-foreground'>
+                      {ramp.label} ramp · shade {step}
+                    </p>
+                  </div>
+                </header>
+
+                <div>
+                  <p className='mb-1.5 text-xs font-medium text-muted-foreground'>Aliases</p>
+                  <div className='space-y-2'>
+                    {(['light', 'dark'] as const).map((theme) => {
+                      const mapped = theme === 'light' ? light : dark
+                      return (
+                        <div key={theme}>
+                          <p className='mb-1 text-xs capitalize'>{theme}</p>
+                          {mapped ? (
+                            <code className='inline-block bg-muted px-1 py-0.5 text-[10px] whitespace-nowrap'>
+                              {ramp.token}
+                            </code>
+                          ) : (
+                            <span className='text-xs text-muted-foreground'>No alias maps to this shade</span>
+                          )}
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+
+                <div>
+                  <p className='mb-1.5 text-xs font-medium text-muted-foreground'>Used by</p>
+                  {light || dark ? (
+                    <ul className='flex flex-wrap gap-1'>
+                      {ramp.components.map((component) => (
+                        <li key={component} className='border border-border px-1.5 py-0.5 text-xs'>
+                          {component}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <span className='text-xs text-muted-foreground'>
+                      No component uses this exact shade through a theme alias.
+                    </span>
+                  )}
+                </div>
+              </div>
+            </PreviewCardPopup>
+          </PreviewCardPositioner>
+        </PreviewCardPortal>
+      </PreviewCard>
+    </span>
+  )
+}
+
+function SemanticColorRamp() {
+  return (
+    <figure className='border border-border bg-card p-4 sm:p-6' aria-label='Semantic color ramp'>
+      <div className='overflow-x-auto'>
+        <div role='table' aria-label='Semantic color ramps' className='min-w-[58rem] space-y-1'>
+          {SEMANTIC_COLOR_RAMPS.map((ramp) => (
+            <div
+              key={ramp.token}
+              role='row'
+              className='grid grid-cols-[8rem_repeat(15,minmax(3rem,1fr))] items-center gap-1'
+            >
+              <span role='rowheader' className='flex min-w-0 flex-col pr-2'>
+                <span className='truncate text-xs font-medium'>{ramp.label}</span>
+                <code className='text-[10px] text-muted-foreground'>{ramp.token}</code>
+              </span>
+              {SEMANTIC_RAMP_STEPS.map((step) => {
+                return <SemanticRampSwatch key={step} ramp={ramp} step={step} />
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
+    </figure>
+  )
+}
+
 function ColorFoundationPage() {
   return (
     <div className='font-sans'>
@@ -318,9 +813,9 @@ function ColorFoundationPage() {
             className='w-full space-y-5 border-b border-border/60 px-6 py-10 sm:px-8 sm:py-14'
             aria-labelledby='layering-heading'
           >
-            <SectionHeading id='layering-heading' title='Build depth with neutral layers'>
-              Use surface roles to separate page, card, and nested content. Keep the layer order consistent so hierarchy
-              comes from value and placement, not extra decoration.
+            <SectionHeading id='layering-heading' title='Surface hierarchy'>
+              Use surface roles to distinguish the page canvas, cards, and nested content. Keep their order consistent
+              so contrast and placement establish hierarchy.
             </SectionHeading>
             <div className='space-y-4'>
               <div className='grid lg:grid-cols-2'>
@@ -342,9 +837,10 @@ function ColorFoundationPage() {
             className='w-full space-y-5 border-b border-border/60 px-6 py-10 sm:px-8 sm:py-14'
             aria-labelledby='roles-heading'
           >
-            <SectionHeading id='roles-heading' title='Choose color by meaning'>
-              Apply role tokens to interface elements. Keep brand actions distinct from status colors, and pair status
-              color with a clear label or icon.
+            <SectionHeading id='roles-heading' title='Color roles'>
+              Use <code>primary</code> for main actions. Use <code>success</code>, <code>warning</code>,{' '}
+              <code>destructive</code>, and <code>info</code> to communicate status. Pair each status color with a clear
+              label or icon.
             </SectionHeading>
             <div className='grid gap-3 sm:grid-cols-2 lg:grid-cols-5' aria-labelledby='roles-heading'>
               {ROLE_TOKENS.map((token) => (
@@ -359,11 +855,69 @@ function ColorFoundationPage() {
 
           <section
             className='w-full space-y-5 border-b border-border/60 px-6 py-10 sm:px-8 sm:py-14'
+            aria-labelledby='interaction-states-heading'
+          >
+            <SectionHeading id='interaction-states-heading' title='Interaction states'>
+              The lower row previews hover from the base shade directly above: 88% base color mixed with 12% white for
+              dark neutrals, or 12% black for light neutrals. Components use semantic hover tokens such as{' '}
+              <code>hover:bg-accent</code>.
+            </SectionHeading>
+
+            <h3 className='text-sm font-medium text-muted-foreground'>Version 1 · Ramp</h3>
+            <figure className='border border-border bg-card p-4 sm:p-6' aria-label='Neutral interaction ramp'>
+              <div className='overflow-x-auto'>
+                <div className='min-w-[68rem] space-y-px'>
+                  <div className='grid grid-cols-[repeat(13,minmax(5rem,1fr))] gap-px'>
+                    {INTERACTION_NEUTRALS.map((shade) => (
+                      <NeutralShadeSwatch key={shade.token} shade={shade} state='base' />
+                    ))}
+                  </div>
+                  <div className='grid grid-cols-[repeat(13,minmax(5rem,1fr))] gap-px'>
+                    {INTERACTION_NEUTRALS.map((shade) => (
+                      <NeutralShadeSwatch key={`${shade.token}-hover`} shade={shade} state='hover' />
+                    ))}
+                  </div>
+                  <div className='grid grid-cols-[5fr_8fr] pt-3 text-sm text-muted-foreground'>
+                    <div className='flex items-center gap-2 pr-4'>
+                      <ArrowLeftIcon aria-hidden='true' />
+                      <span>Lighten</span>
+                      <span className='h-px flex-1 bg-border' aria-hidden='true' />
+                    </div>
+                    <div className='flex items-center gap-2 border-l border-dashed border-border pl-4'>
+                      <span className='h-px flex-1 bg-border' aria-hidden='true' />
+                      <span>Darken</span>
+                      <ArrowRightIcon aria-hidden='true' />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </figure>
+
+            <section aria-labelledby='paired-ramp-heading' className='space-y-3'>
+              <header>
+                <h3 id='paired-ramp-heading' className='text-sm font-medium text-muted-foreground'>
+                  Version 2 · Paired shades
+                </h3>
+                <p className='mt-1 text-sm text-muted-foreground'>
+                  Base and hover samples sit side by side for each token.
+                </p>
+              </header>
+              <div className='grid gap-3 md:grid-cols-3 xl:grid-cols-4'>
+                {INTERACTION_NEUTRALS.map((shade) => (
+                  <NeutralShadeComparisonCard key={`paired-${shade.token}`} shade={shade} />
+                ))}
+              </div>
+            </section>
+            <SemanticColorRamp />
+          </section>
+
+          <section
+            className='w-full space-y-5 border-b border-border/60 px-6 py-10 sm:px-8 sm:py-14'
             aria-labelledby='data-colors-heading'
           >
-            <SectionHeading id='data-colors-heading' title='Keep data colors categorical'>
-              Chart tokens form a separate series palette. Use them to distinguish categories in data views; do not use
-              the series palette to signal success, warning, or failure.
+            <SectionHeading id='data-colors-heading' title='Data colors'>
+              Use chart tokens to distinguish data series. Use semantic status tokens for success, warning, errors, and
+              information.
             </SectionHeading>
             <div className='grid grid-cols-2 gap-3 sm:grid-cols-5' aria-labelledby='data-colors-heading'>
               {CHART_TOKENS.map((token) => (
@@ -384,9 +938,19 @@ function ColorFoundationPage() {
   )
 }
 
-export function FoundationsPage() {
-  const [activePage, setActivePage] = useState<FoundationPageId>('color')
-
+export function FoundationsPage({
+  activePage,
+  activeTokensTab,
+  onSelectPage,
+  onSelectTokensTab,
+  onOpenTokenPicker
+}: {
+  activePage: FoundationPage
+  activeTokensTab: FoundationTokensTab
+  onSelectPage: (page: FoundationPage) => void
+  onSelectTokensTab: (tab: FoundationTokensTab) => void
+  onOpenTokenPicker: () => void
+}) {
   return (
     <div className='flex min-h-0 min-w-0 flex-1'>
       <Sidebar
@@ -406,7 +970,7 @@ export function FoundationsPage() {
                     <SidebarMenuButton
                       size='default'
                       isActive={activePage === page.id}
-                      onClick={() => setActivePage(page.id)}
+                      onClick={() => onSelectPage(page.id)}
                     >
                       {page.label}
                     </SidebarMenuButton>
@@ -418,7 +982,16 @@ export function FoundationsPage() {
         </SidebarContent>
       </Sidebar>
 
-      <main className='min-w-0 flex-1 overflow-y-auto'>{activePage === 'color' && <ColorFoundationPage />}</main>
+      <main className='min-w-0 flex-1 overflow-y-auto'>
+        {activePage === 'tokens' && (
+          <FoundationsTokensPage
+            activeTab={activeTokensTab}
+            onSelectTab={onSelectTokensTab}
+            onOpenTokenPicker={onOpenTokenPicker}
+          />
+        )}
+        {activePage === 'color' && <ColorFoundationPage />}
+      </main>
     </div>
   )
 }

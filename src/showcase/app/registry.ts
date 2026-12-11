@@ -53,6 +53,16 @@ export const HOME_VIEWS = [VIEWS[1], VIEWS[2], VIEWS[4], VIEWS[5], VIEWS[6], VIE
 
 export type View = (typeof VIEWS)[number][0]
 export type Audience = 'designer' | 'developer'
+export type FoundationPage = 'tokens' | 'color'
+export type FoundationTokensTab = 'overview' | 'all-tokens'
+
+export function pathForFoundationPage(page: FoundationPage): string {
+  return `${BASE_PATH}/foundations/${page}`
+}
+
+export function pathForFoundationTokensTab(tab: FoundationTokensTab): string {
+  return `${BASE_PATH}/foundations/tokens${tab === 'all-tokens' ? '/all-tokens' : ''}`
+}
 
 /**
  * The two showcases that share the merged `showcase` route. The filled tabs in the top nav
@@ -66,7 +76,7 @@ export const SHOWCASE_PANELS = [
 export type ShowcasePanel = (typeof SHOWCASE_PANELS)[number][0]
 
 export type SheetPanel = 'reference'
-export type ToolsPanel = 'sheet' | 'token-browser' | 'token-picker' | 'token-guide'
+export type ToolsPanel = 'sheet' | 'token-picker' | 'token-guide'
 
 const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '')
 
@@ -94,8 +104,6 @@ export function pathForTools(panel?: ToolsPanel): string {
   const route =
     panel === 'sheet'
       ? '/tools/sheet'
-      : panel === 'token-browser'
-      ? '/tools/token-browser'
       : panel === 'token-picker'
         ? '/tools/token-picker'
         : panel === 'token-guide'
@@ -116,6 +124,18 @@ export function readComponentFromUrl(): string | null {
   return id && demosMap[id] ? id : null
 }
 
+export function readFoundationPageFromUrl(): FoundationPage {
+  return currentRoutePath() === '/foundations/color' ? 'color' : 'tokens'
+}
+
+export function readFoundationTokensTabFromUrl(): FoundationTokensTab {
+  return currentRoutePath() === '/foundations/tokens/all-tokens' ||
+    currentRoutePath() === '/tools/token-browser' ||
+    currentRoutePath() === '/tools/design-tokens'
+    ? 'all-tokens'
+    : 'overview'
+}
+
 /**
  * The merged showcase route. The two legacy routes (`style-overview`, `dashboard`) resolve to it,
  * so old links keep working.
@@ -123,6 +143,7 @@ export function readComponentFromUrl(): string | null {
 export function readViewFromUrl(): View {
   const params = new URLSearchParams(window.location.search)
   const pathname = currentRoutePath()
+  if (pathname === '/tools/token-browser' || pathname === '/tools/design-tokens') return 'foundations'
   const legacyTokenPicker =
     pathname === '/components/sheet/picker' ||
     pathname === '/sheet/picker' ||
@@ -137,14 +158,12 @@ export function readViewFromUrl(): View {
   if (pathname === '/') return 'home'
   if (/^\/components\/showcase(?:\/|$)/.test(pathname) || /^\/showcase(?:\/|$)/.test(pathname)) return 'showcase'
   if (/^\/components\/sheet(?:\/|$)/.test(pathname) || /^\/sheet(?:\/|$)/.test(pathname)) return 'sheet'
-  if (pathname === '/foundations') return 'foundations'
+  if (pathname === '/foundations' || pathname.startsWith('/foundations/')) return 'foundations'
   if (pathname === '/patterns') return 'pattern'
   if (pathname === '/changelogs') return 'changelog'
   if (
     pathname === '/tools' ||
     pathname === '/tools/sheet' ||
-    pathname === '/tools/design-tokens' ||
-    pathname === '/tools/token-browser' ||
     pathname === '/tools/token-picker' ||
     pathname === '/tools/token-guide'
   ) {
@@ -158,7 +177,6 @@ export function readToolsPanelFromUrl(): ToolsPanel | null {
   const pathname = currentRoutePath()
   const params = new URLSearchParams(window.location.search)
   if (pathname === '/tools/sheet') return 'sheet'
-  if (pathname === '/tools/design-tokens' || pathname === '/tools/token-browser') return 'token-browser'
   if (pathname === '/tools/token-guide') return 'token-guide'
   if (
     pathname === '/tools/token-picker' ||
@@ -198,6 +216,7 @@ export function hasLegacyView(): boolean {
     ['view', 'component', 'panel', 'isTokenPickerOpen'].some((key) => params.has(key)) ||
     /^\/(?:sheet|showcase)(?:\/|$)/.test(path) ||
     path === '/components/sheet/picker' ||
-    path === '/tools/design-tokens'
+    path === '/tools/design-tokens' ||
+    path === '/tools/token-browser'
   )
 }

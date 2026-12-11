@@ -8,11 +8,7 @@ import {
   MagnifyingGlassIcon,
   XIcon
 } from '@phosphor-icons/react'
-import themeCss from '../index.css?raw'
-import sharedTokensCss from '../styles/shared-tokens.css?raw'
 import { cn } from '@/lib/utils'
-import { DataTable, type DataTableColumnDef } from '@/components/ui/data-table'
-import { Badge } from '@/components/ui/badge'
 import { PageBreadcrumbs } from './app/page-breadcrumbs'
 import { PageHeader } from './app/page-header'
 import { ShowcaseGridFrame } from './app/showcase-grid-frame'
@@ -40,348 +36,11 @@ import { ApiReference } from './api-reference'
 import { SheetPreviewGroup, type SheetPreviewTheme, type SheetPreviewViewport } from './sheet-preview'
 import { SheetDesignReview } from './sheet-design-review'
 import { downloadSheetRowPng } from './sheet-export'
-import { SurfaceLayering } from './surface-layering'
 
 /**
- * Sheet — a single reference page for the library: design tokens plus every
- * variant axis and size each component exposes. Values are read from the real
- * sources (index.css for tokens, the cva definitions for component props), so
- * the sheet stays honest when those sources change.
+ * Sheet — a reference page for every variant axis and size each component exposes.
+ * Values are copied from the component definitions so the sheet stays current.
  */
-
-/* ------------------------------------------------------------------ Tokens */
-
-type Declarations = Record<string, string>
-
-/** Reads `--name: value` declarations out of one selector block in index.css. */
-function readBlock(source: string, selector: string): Declarations {
-  const at = source.indexOf(`${selector} {`)
-  if (at === -1) return {}
-  const open = source.indexOf('{', at)
-  const close = source.indexOf('}', open)
-  const body = source.slice(open + 1, close).replace(/\/\*[\s\S]*?\*\//g, '')
-  const out: Declarations = {}
-  for (const chunk of body.split(';')) {
-    const colon = chunk.indexOf(':')
-    if (colon === -1) continue
-    const name = chunk.slice(0, colon).trim()
-    if (!name.startsWith('--')) continue
-    out[name] = chunk
-      .slice(colon + 1)
-      .replace(/\s+/g, ' ')
-      .trim()
-  }
-  return out
-}
-
-const LIGHT = { ...readBlock(sharedTokensCss, ':root'), ...readBlock(themeCss, ':root') }
-const DARK = { ...readBlock(sharedTokensCss, '.dark'), ...readBlock(themeCss, '.dark') }
-const THEME = readBlock(themeCss, '@theme inline')
-const DARK_SURFACE = DARK['--background'] ?? 'oklch(0.145 0 0)'
-
-const TOKEN_GROUPS: { id: string; title: string; description: string; tokens: string[] }[] = [
-  {
-    id: 'surfaces',
-    title: 'Surfaces & structure',
-    description: 'Page, card and overlay fills, plus the lines and focus ring that hold them together.',
-    tokens: [
-      '--canvas',
-      '--background',
-      '--card',
-      '--card-nested',
-      '--popover',
-      '--muted',
-      '--secondary',
-      '--accent',
-      '--border',
-      '--border-strong',
-      '--input',
-      '--ring'
-    ]
-  },
-  {
-    id: 'text',
-    title: 'Text',
-    description: 'Foreground pairs. Use the pair that matches the surface behind the text.',
-    tokens: [
-      '--foreground',
-      '--card-foreground',
-      '--popover-foreground',
-      '--muted-foreground',
-      '--secondary-foreground',
-      '--accent-foreground',
-      '--primary-foreground',
-      '--card-nested-foreground'
-    ]
-  },
-  {
-    id: 'status',
-    title: 'Semantic',
-    description:
-      'Primary is the brand accent. Destructive, success, warning and info carry status meaning; favourite is for starred state only.',
-    tokens: [
-      '--primary',
-      '--destructive',
-      '--destructive-subtle',
-      '--success',
-      '--success-subtle',
-      '--warning',
-      '--warning-subtle',
-      '--info',
-      '--info-subtle',
-      '--favorite',
-      '--favorite-subtle'
-    ]
-  },
-  {
-    id: 'chart',
-    title: 'Data visuallization',
-    description: 'Categorical series colors for charts, with two shades each of blue, orange, teal, purple, and pink.',
-    tokens: [
-      '--chart-1',
-      '--chart-2',
-      '--chart-3',
-      '--chart-4',
-      '--chart-5',
-      '--chart-6',
-      '--chart-7',
-      '--chart-8',
-      '--chart-9',
-      '--chart-10'
-    ]
-  },
-  {
-    id: 'sidebar',
-    title: 'Sidebar',
-    description: 'Separate surface set for navigation rails so app chrome does not borrow page colours.',
-    tokens: [
-      '--sidebar',
-      '--sidebar-foreground',
-      '--sidebar-primary',
-      '--sidebar-primary-foreground',
-      '--sidebar-accent',
-      '--sidebar-accent-foreground',
-      '--sidebar-border',
-      '--sidebar-ring'
-    ]
-  }
-]
-
-const COLOR_TOKEN_COUNT = TOKEN_GROUPS.reduce((n, g) => n + g.tokens.length, 0)
-
-const RADIUS_PREVIEW_PX = [2] as const
-
-const TYPE_SCALE: { className: string; size: string; line: string }[] = [
-  { className: 'text-xs', size: '12', line: '16' },
-  { className: 'text-sm', size: '14', line: '20' },
-  { className: 'text-base', size: '16', line: '24' },
-  { className: 'text-lg', size: '18', line: '28' },
-  { className: 'text-xl', size: '20', line: '28' },
-  { className: 'text-2xl', size: '24', line: '32' },
-  { className: 'text-3xl', size: '30', line: '36' }
-]
-
-type TypeScaleRow = (typeof TYPE_SCALE)[number]
-
-function round(value: number) {
-  return Number(value.toFixed(3)).toString()
-}
-
-function CopyValue({
-  value,
-  className,
-  tooltipPlacement = 'above'
-}: {
-  value: string
-  className?: string
-  tooltipPlacement?: 'above' | 'below'
-}) {
-  const [copied, setCopied] = useState(false)
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(value)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 1800)
-    } catch {
-      setCopied(false)
-    }
-  }
-
-  return (
-    <span className='relative inline-flex'>
-      <Button
-        type='button'
-        size='sm'
-        variant='link'
-        aria-label={`Copy ${value}`}
-        onClick={copy}
-        className={cn(
-          'h-auto min-h-0 cursor-copy p-0 text-left font-mono text-muted-foreground underline-offset-2 hover:text-foreground hover:underline',
-          className
-        )}
-      >
-        {value}
-      </Button>
-      {copied && (
-        <span
-          role='status'
-          className={cn(
-            'pointer-events-none absolute left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-(--radius) bg-foreground px-3 py-1.5 font-sans text-xs text-background shadow-md',
-            tooltipPlacement === 'above' ? 'bottom-full mb-1' : 'top-full mt-1'
-          )}
-        >
-          Copied
-        </span>
-      )}
-    </span>
-  )
-}
-
-function ColorSwatch({ value, surface }: { value: string; surface: 'light' | 'dark' }) {
-  return (
-    <span
-      aria-hidden='true'
-      className={cn('inline-block size-5 shrink-0 border border-border', surface === 'dark' && 'dark')}
-      style={{ backgroundColor: surface === 'light' ? LIGHT['--background'] : DARK_SURFACE }}
-    >
-      <span className='block size-full' style={{ backgroundColor: value }} />
-    </span>
-  )
-}
-
-type TokenRow = { token: string; light: string; dark: string }
-
-const tokenColumns: DataTableColumnDef<TokenRow>[] = [
-  {
-    accessorKey: 'token',
-    header: 'Token',
-    meta: { wrap: true },
-    cell: ({ row }) => (
-      <Badge
-        variant='default'
-        className='max-w-full min-w-0 rounded-(--radius) whitespace-normal break-words font-mono normal-case'
-      >
-        {row.original.token}
-      </Badge>
-    )
-  },
-  {
-    accessorKey: 'light',
-    header: 'Light',
-    meta: { wrap: true },
-    cell: ({ row }) => (
-      <span className='flex min-w-0 items-center gap-2'>
-        <ColorSwatch value={row.original.light} surface='light' />
-        <span className='min-w-0 flex-1'>
-          <CopyValue value={row.original.light} className='block max-w-full text-xs break-words' />
-        </span>
-      </span>
-    )
-  },
-  {
-    accessorKey: 'dark',
-    header: 'Dark',
-    meta: { wrap: true },
-    cell: ({ row }) => (
-      <span className='flex min-w-0 items-center gap-2'>
-        <ColorSwatch value={row.original.dark} surface='dark' />
-        <span className='min-w-0 flex-1'>
-          <CopyValue value={row.original.dark} className='block max-w-full text-xs break-words' />
-        </span>
-      </span>
-    )
-  }
-]
-
-function TokenTable({ tokens }: { tokens: string[] }) {
-  const rows = tokens.map((token) => {
-    const light = LIGHT[token] ?? '—'
-    const dark = DARK[token] ?? light
-    return { token, light, dark }
-  })
-
-  return (
-    <DataTable
-      size='lg'
-      data={rows}
-      columns={tokenColumns}
-      getRowId={(row) => row.token}
-      renderSearch={() => null}
-      renderColumnVisibility={() => null}
-      renderPagination={() => null}
-      showRowCount={false}
-      tableContainerClassName='[&_table]:table-fixed [&_table]:w-full'
-    />
-  )
-}
-
-function RadiusScale() {
-  return (
-    <div className='flex flex-wrap items-end gap-6'>
-      {RADIUS_PREVIEW_PX.map((radiusPx) => {
-        const size = 48 + radiusPx * 4
-        return (
-          <div key={radiusPx} className='flex flex-col gap-1.5'>
-            <div
-              className='border border-foreground/30 bg-muted'
-              style={{ width: `${size}px`, height: `${size}px`, borderRadius: `${radiusPx}px` }}
-            />
-            <CopyValue value={`${round(radiusPx)}px`} className='w-fit' tooltipPlacement='below' />
-          </div>
-        )
-      })}
-    </div>
-  )
-}
-
-const typeScaleColumns: DataTableColumnDef<TypeScaleRow>[] = [
-  {
-    accessorKey: 'className',
-    header: 'Utility',
-    cell: ({ row }) => <code className='block min-w-24'>{row.original.className}</code>
-  },
-  {
-    accessorKey: 'size',
-    header: 'Size / line-height',
-    cell: ({ row }) => (
-      <span className='text-muted-foreground'>
-        {row.original.size}px / {row.original.line}px
-      </span>
-    )
-  },
-  {
-    id: 'sample',
-    header: 'Sample',
-    enableSorting: false,
-    cell: ({ row }) => <span className={row.original.className}>The quick brown fox jumps over a lazy dog</span>
-  }
-]
-
-function TypographyTable() {
-  return (
-    <DataTable
-      size='lg'
-      data={TYPE_SCALE}
-      columns={typeScaleColumns}
-      getRowId={(row) => row.className}
-      renderSearch={() => null}
-      renderColumnVisibility={() => null}
-      renderPagination={() => null}
-      showRowCount={false}
-    />
-  )
-}
-
-function firstFamily(stack: string | undefined, fallback: string) {
-  let family = stack?.split(',')[0]?.trim()
-  if (family?.startsWith('var(')) {
-    const token = family.match(/^var\((--[\w-]+)/)?.[1]
-    family = (token && LIGHT[token]) || fallback
-  }
-  family = family?.replace(/^['"]|['"]$/g, '')
-  return family || fallback
-}
 
 function SheetSection({ title, description }: { title: string; description: string }) {
   return (
@@ -842,11 +501,9 @@ function SheetLegend() {
 
 export function Sheet({
   className,
-  onOpenTokenPicker,
   onBackToTools
 }: {
   className?: string
-  onOpenTokenPicker?: () => void
   onBackToTools?: () => void
 }) {
   const [urlState] = useState(() => readSheetUrl(window.location.search, SPECS))
@@ -901,10 +558,6 @@ export function Sheet({
     ? specs
     : specs.filter((spec) => selectedComponentIds.includes(spec.id))
 
-  const headingFamily = firstFamily(THEME['--font-heading'], 'Host Grotesk Variable')
-  const sansFamily = firstFamily(THEME['--font-sans'], 'IBM Plex Sans')
-  const monoFamily = firstFamily(THEME['--font-mono'], 'IBM Plex Mono')
-
   return (
     <div className={cn('flex min-w-0 flex-col', className)}>
       <PageHeader
@@ -921,12 +574,11 @@ export function Sheet({
           </span>
         }
         bottom={
-          <dl className='grid grid-cols-2 border border-border bg-card sm:grid-cols-4'>
+          <dl className='grid grid-cols-2 border border-border bg-card sm:grid-cols-3'>
             {[
               [String(SPECS.length), 'components'],
               [String(AXIS_COUNT), 'configurable props'],
-              [String(OPTION_COUNT), 'prop values'],
-              [String(COLOR_TOKEN_COUNT), 'colour tokens']
+              [String(OPTION_COUNT), 'prop values']
             ].map(([value, label]) => (
               <div
                 key={label}
@@ -942,83 +594,6 @@ export function Sheet({
 
       <ShowcaseGridFrame>
         <div className='mx-auto w-full max-w-7xl divide-y divide-border/60 px-8'>
-          <section className='flex flex-col gap-16 py-14'>
-            <div className='flex flex-col gap-4'>
-              <SheetSection
-                title='Tokens'
-                description='Semantic CSS variables. Use the matching Tailwind utility (bg-primary, text-muted-foreground, border-border, ring-ring) instead of a raw colour. Dark values apply when .dark sits on an ancestor.'
-              />
-              {onOpenTokenPicker && (
-                <div>
-                  <Button variant='outline' size='sm' onClick={onOpenTokenPicker}>
-                    Open Token Picker
-                  </Button>
-                </div>
-              )}
-            </div>
-
-            {TOKEN_GROUPS.map((group) => (
-              <div key={group.id} className='grid scroll-mt-20 gap-3 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
-                <div>
-                  <div className='h3'>{group.title}</div>
-                  <p className='mt-2 text-base text-muted-foreground'>{group.description}</p>
-                </div>
-                <TokenTable tokens={group.tokens} />
-              </div>
-            ))}
-
-            <div className='grid scroll-mt-20 gap-3 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
-              <div>
-                <div className='h3'>Surface layering</div>
-                <p className='mt-2 text-base text-muted-foreground'>
-                  Nesting hierarchy for dense layouts: start on <code>bg-canvas</code> (L0), step into{' '}
-                  <code>bg-card</code> (L1), use <code>bg-card-nested</code> for sub-panels (L2), then alternate back to{' '}
-                  <code>bg-card</code> (L3). Nested hover and active states use alpha-based <code>bg-accent</code>.
-                </p>
-              </div>
-              <SurfaceLayering />
-            </div>
-
-            <div className='grid scroll-mt-20 gap-3 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
-              <div>
-                <div className='h3'>Radius</div>
-                <p className='mt-2 text-base text-muted-foreground'>Component corner radius: 2px (`var(--radius)`).</p>
-              </div>
-              <RadiusScale />
-            </div>
-
-            <div className='grid scroll-mt-20 gap-3 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
-              <div>
-                <div className='h3'>Typeface</div>
-              </div>
-              <div className='grid grid-cols-3 border border-border'>
-                <div className='flex flex-col justify-between aspect-4/3 bg-card p-6 not-last:border-r not-last:border-border'>
-                  <div className='text-xs sub-heading'>Heading</div>
-                  <div className='text-2xl heading'>{headingFamily}</div>
-                </div>
-                <div className='flex flex-col justify-between aspect-4/3 bg-card p-6 not-last:border-r not-last:border-border'>
-                  <div className='text-xs sub-heading'>Sans</div>
-                  <div className='text-2xl'>{sansFamily}</div>
-                </div>
-                <div className='flex flex-col justify-between aspect-4/3 bg-card p-6 not-last:border-r not-last:border-border'>
-                  <div className='text-xs sub-heading'>Mono</div>
-                  <code className='text-2xl'>{monoFamily}</code>
-                </div>
-              </div>
-            </div>
-
-            <div className='grid scroll-mt-20 gap-3 py-6 md:grid-cols-[24rem_minmax(0,1fr)] md:gap-12'>
-              <div>
-                <div className='h3'>Type scale</div>
-                <p className='mt-2 text-base text-muted-foreground'>
-                  Sizes in px at the default 16 px root. Showcase headings pair a ramp size with semibold and
-                  tracking-tight.
-                </p>
-              </div>
-              <TypographyTable />
-            </div>
-          </section>
-
           <section className='flex flex-col gap-6 py-14'>
             <SheetSection
               title='Component levels'

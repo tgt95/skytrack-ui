@@ -99,6 +99,8 @@ export function App() {
           view={navigation.view}
           componentId={navigation.componentId}
           toolsPanel={navigation.toolsPanel}
+          foundationPage={navigation.foundationPage}
+          foundationTokensTab={navigation.foundationTokensTab}
           audience={audience}
           query={query}
           dark={dark}
@@ -106,6 +108,8 @@ export function App() {
           onNavigateToComponent={navigation.navigateToComponent}
           onNavigateToView={navigation.navigateToView}
           onNavigateToTool={navigation.openTool}
+          onNavigateToFoundationPage={navigation.navigateToFoundationPage}
+          onNavigateToFoundationTokensTab={navigation.navigateToFoundationTokensTab}
           onBackToTools={navigation.returnToTools}
           onClearSearch={() => setQuery('')}
           onOpenTokenPicker={() => navigation.openTool('token-picker')}
@@ -119,6 +123,7 @@ export function App() {
         onClearComponentFilter={() => setQuery('')}
         onNavigateToComponent={navigation.navigateToComponent}
         onNavigateToTool={navigation.openTool}
+        onNavigateToFoundationTokensTab={navigation.navigateToFoundationTokensTab}
       />
     </SidebarProvider>
   )

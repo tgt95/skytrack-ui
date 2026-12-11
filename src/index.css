@@ -266,15 +266,15 @@
 @layer components {
   /* Opt-in heading styles. Native h1–h6 elements keep browser/Tailwind defaults. */
   .h1 {
-    @apply text-4xl lg:text-5xl font-normal;
+    @apply text-4xl lg:text-5xl font-medium;
   }
 
   .h2 {
-    @apply text-3xl lg:text-4xl font-normal;
+    @apply text-3xl lg:text-4xl font-medium;
   }
 
   .h3 {
-    @apply text-2xl lg:text-3xl font-normal;
+    @apply text-2xl lg:text-3xl font-medium;
   }
 
   .h4 {

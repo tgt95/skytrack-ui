@@ -257,20 +257,26 @@ export function DroneBlueprintHero({ dark, componentCount, onBrowseCatalog, onOp
     if (event.pointerType === 'touch') return
 
     const rect = event.currentTarget.getBoundingClientRect()
+    const actionTarget = event.target instanceof Element ? event.target.closest('button, a, [role="button"]') : null
+    const isLocked = Boolean(actionTarget)
+    const actionRect = actionTarget?.getBoundingClientRect()
+    const bracketPadding = 6
     const x = event.clientX - rect.left
     const y = event.clientY - rect.top
     const bracketOuter = 24
     const bracketArm = 9
-    const isLocked = event.target instanceof Element && Boolean(event.target.closest('button, a, [role="button"]'))
-    const axisGap = isLocked ? bracketOuter : 10
-    const horizontalGapStart = Math.max(0, x - axisGap)
-    const horizontalGapEnd = Math.min(rect.width, x + axisGap)
-    const verticalGapStart = Math.max(0, y - axisGap)
-    const verticalGapEnd = Math.min(rect.height, y + axisGap)
-    const left = x - bracketOuter
-    const right = x + bracketOuter
-    const top = y - bracketOuter
-    const bottom = y + bracketOuter
+    const left = actionRect ? actionRect.left - rect.left - bracketPadding : x - bracketOuter
+    const right = actionRect ? actionRect.right - rect.left + bracketPadding : x + bracketOuter
+    const top = actionRect ? actionRect.top - rect.top - bracketPadding : y - bracketOuter
+    const bottom = actionRect ? actionRect.bottom - rect.top + bracketPadding : y + bracketOuter
+    const axisLeft = actionRect ? left : x - 10
+    const axisRight = actionRect ? right : x + 10
+    const axisTop = actionRect ? top : y - 10
+    const axisBottom = actionRect ? bottom : y + 10
+    const horizontalGapStart = Math.max(0, axisLeft)
+    const horizontalGapEnd = Math.min(rect.width, axisRight)
+    const verticalGapStart = Math.max(0, axisTop)
+    const verticalGapEnd = Math.min(rect.height, axisBottom)
     const bracketPath = [
       `M ${left} ${top + bracketArm} V ${top} H ${left + bracketArm}`,
       `M ${right - bracketArm} ${top} H ${right} V ${top + bracketArm}`,
@@ -279,13 +285,13 @@ export function DroneBlueprintHero({ dark, componentCount, onBrowseCatalog, onOp
     ].join(' ')
     const horizontalTicks = Array.from({ length: Math.floor(rect.width / 32) }, (_, index) => {
       const tickX = (index + 1) * 32
-      if (Math.abs(tickX - x) < axisGap) return ''
+      if (tickX >= axisLeft && tickX <= axisRight) return ''
       const tickHalfHeight = (index + 1) % 3 === 0 ? 6 : 3
       return `M ${tickX} ${y - tickHalfHeight} V ${y + tickHalfHeight}`
     }).join(' ')
     const verticalTicks = Array.from({ length: Math.floor(rect.height / 32) }, (_, index) => {
       const tickY = (index + 1) * 32
-      if (Math.abs(tickY - y) < axisGap) return ''
+      if (tickY >= axisTop && tickY <= axisBottom) return ''
       const tickHalfWidth = (index + 1) % 3 === 0 ? 6 : 3
       return `M ${x - tickHalfWidth} ${tickY} H ${x + tickHalfWidth}`
     }).join(' ')

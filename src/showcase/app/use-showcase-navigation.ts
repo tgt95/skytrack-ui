@@ -9,7 +9,13 @@ import {
   readToolsPanelFromUrl,
   readViewFromUrl,
   pathForTools,
+  pathForFoundationPage,
+  pathForFoundationTokensTab,
+  readFoundationPageFromUrl,
+  readFoundationTokensTabFromUrl,
   type ShowcasePanel,
+  type FoundationPage,
+  type FoundationTokensTab,
   type SheetPanel,
   type ToolsPanel,
   type View
@@ -21,6 +27,8 @@ export function useShowcaseNavigation() {
   const [showcasePanel, setShowcasePanel] = useState<ShowcasePanel>(readShowcasePanelFromUrl)
   const [sheetPanel, setSheetPanel] = useState<SheetPanel>(readSheetPanelFromUrl)
   const [toolsPanel, setToolsPanel] = useState<ToolsPanel | null>(readToolsPanelFromUrl)
+  const [foundationPage, setFoundationPage] = useState<FoundationPage>(readFoundationPageFromUrl)
+  const [foundationTokensTab, setFoundationTokensTab] = useState<FoundationTokensTab>(readFoundationTokensTabFromUrl)
 
   const navigateToView = (nextView: View) => {
     const url = new URL(window.location.href)
@@ -31,6 +39,10 @@ export function useShowcaseNavigation() {
     setView(nextView)
     setComponentId(null)
     setToolsPanel(null)
+    if (nextView === 'foundations') {
+      setFoundationPage('tokens')
+      setFoundationTokensTab('overview')
+    }
   }
 
   const openTool = (panel: ToolsPanel) => {
@@ -52,6 +64,32 @@ export function useShowcaseNavigation() {
     window.history.pushState({ view: 'tools' }, '', url)
     setView('tools')
     setToolsPanel(null)
+  }
+
+  const navigateToFoundationPage = (page: FoundationPage) => {
+    const url = new URL(window.location.href)
+    url.pathname = pathForFoundationPage(page)
+    url.search = ''
+    url.hash = ''
+    window.history.pushState({ view: 'foundations', page }, '', url)
+    setView('foundations')
+    setComponentId(null)
+    setToolsPanel(null)
+    setFoundationPage(page)
+    if (page === 'tokens') setFoundationTokensTab('overview')
+  }
+
+  const navigateToFoundationTokensTab = (tab: FoundationTokensTab) => {
+    const url = new URL(window.location.href)
+    url.pathname = pathForFoundationTokensTab(tab)
+    url.search = ''
+    url.hash = ''
+    window.history.pushState({ view: 'foundations', page: 'tokens', tab }, '', url)
+    setView('foundations')
+    setComponentId(null)
+    setToolsPanel(null)
+    setFoundationPage('tokens')
+    setFoundationTokensTab(tab)
   }
 
   const selectShowcasePanel = (panel: ShowcasePanel) => {
@@ -94,6 +132,8 @@ export function useShowcaseNavigation() {
       setShowcasePanel(readShowcasePanelFromUrl())
       setSheetPanel(readSheetPanelFromUrl())
       setToolsPanel(readToolsPanelFromUrl())
+      setFoundationPage(readFoundationPageFromUrl())
+      setFoundationTokensTab(readFoundationTokensTabFromUrl())
     }
     window.addEventListener('popstate', syncViewFromUrl)
     return () => window.removeEventListener('popstate', syncViewFromUrl)
@@ -106,9 +146,13 @@ export function useShowcaseNavigation() {
     const legacyToolsPanel = readToolsPanelFromUrl()
     const legacyPanel = legacyView === 'showcase' ? readShowcasePanelFromUrl() : readSheetPanelFromUrl()
     url.pathname =
-      legacyView === 'tools' && legacyToolsPanel
-        ? pathForTools(legacyToolsPanel)
-        : pathForView(legacyView, legacyPanel, readComponentFromUrl())
+      legacyView === 'foundations' &&
+      legacyView === readViewFromUrl() &&
+      readFoundationTokensTabFromUrl() === 'all-tokens'
+        ? pathForFoundationTokensTab('all-tokens')
+        : legacyView === 'tools' && legacyToolsPanel
+          ? pathForTools(legacyToolsPanel)
+          : pathForView(legacyView, legacyPanel, readComponentFromUrl())
     url.search = ''
     url.hash = ''
     window.history.replaceState({ view: legacyView }, '', url)
@@ -120,11 +164,15 @@ export function useShowcaseNavigation() {
     showcasePanel,
     sheetPanel,
     toolsPanel,
+    foundationPage,
+    foundationTokensTab,
     navigateToView,
     selectShowcasePanel,
     selectSheetPanel,
     openTool,
     returnToTools,
+    navigateToFoundationPage,
+    navigateToFoundationTokensTab,
     navigateToComponent
   }
 }

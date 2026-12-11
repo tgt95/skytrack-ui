@@ -8,11 +8,11 @@ import { PageHeader } from '../app/page-header'
 import { ShowcaseGridFrame } from '../app/showcase-grid-frame'
 
 type TokenGroup = 'Shadcn' | 'SkyTrack' | 'Primitives'
-type TokenNote = { token: string; role: string; use: string; group: TokenGroup }
+export type TokenNote = { token: string; role: string; use: string; group: TokenGroup }
 
 const GROUPS: Array<'All' | TokenGroup> = ['All', 'Shadcn', 'SkyTrack', 'Primitives']
 
-const TOKEN_NOTES: TokenNote[] = [
+export const TOKEN_NOTES: TokenNote[] = [
   {
     token: '--background',
     role: 'Base app surface.',

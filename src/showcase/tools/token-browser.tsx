@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { ArrowBendDoubleUpRightIcon } from '@phosphor-icons/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { DataTable, type DataTableColumnDef } from '@/components/ui/data-table'
@@ -212,7 +213,15 @@ function TokenThemeValue({
   )
 }
 
-export function TokenBrowserTool({ onBack }: { onBack: () => void }) {
+export function TokenBrowserTool({
+  onBack = () => {},
+  embedded = false,
+  onOpenTokenPicker
+}: {
+  onBack?: () => void
+  embedded?: boolean
+  onOpenTokenPicker?: () => void
+}) {
   const [tokens, setTokens] = useState<Token[]>([])
   const [group, setGroup] = useState<(typeof GROUPS)[number]>('All')
   const [query, setQuery] = useState('')
@@ -331,13 +340,17 @@ export function TokenBrowserTool({ onBack }: { onBack: () => void }) {
 
   return (
     <>
-      <PageHeader
-        top={
-          <PageBreadcrumbs items={[{ label: 'Tools', href: '/tools', onClick: onBack }, { label: 'Token browser' }]} />
-        }
-        title='Token browser'
-        description='Browse token aliases and resolved values in light and dark themes.'
-      />
+      {!embedded && (
+        <PageHeader
+          top={
+            <PageBreadcrumbs
+              items={[{ label: 'Tools', href: '/tools', onClick: onBack }, { label: 'Token browser' }]}
+            />
+          }
+          title='Token browser'
+          description='Browse token aliases and resolved values in light and dark themes.'
+        />
+      )}
       <ShowcaseGridFrame>
         <section className='mx-auto w-full max-w-400 px-6 py-10 sm:px-8' aria-label='Token browser'>
           <Tabs
@@ -345,7 +358,7 @@ export function TokenBrowserTool({ onBack }: { onBack: () => void }) {
             onValueChange={(value) => value && setGroup(value as (typeof GROUPS)[number])}
             className='w-full gap-0'
           >
-            <div className='mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
+            <div className='mb-5 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between'>
               <TabsList variant='filled' showIndicator={false} aria-label='Token categories' className='flex-wrap'>
                 {GROUPS.map((item) => (
                   <TabsTab key={item} value={item}>
@@ -353,13 +366,21 @@ export function TokenBrowserTool({ onBack }: { onBack: () => void }) {
                   </TabsTab>
                 ))}
               </TabsList>
-              <Search
-                aria-label='Search design tokens and aliases'
-                placeholder='Search tokens or aliases'
-                value={query}
-                onValueChange={setQuery}
-                className='w-full sm:max-w-xs'
-              />
+              <div className='flex min-w-0 flex-col gap-3 xl:flex-1 xl:flex-row xl:items-center xl:justify-end'>
+                <Search
+                  aria-label='Search design tokens and aliases'
+                  placeholder='Search tokens or aliases'
+                  value={query}
+                  onValueChange={setQuery}
+                  className='w-full xl:w-96 xl:max-w-96 xl:flex-1'
+                />
+                {embedded && onOpenTokenPicker && (
+                  <Button variant='outline' onClick={onOpenTokenPicker} className='shrink-0'>
+                    <ArrowBendDoubleUpRightIcon aria-hidden='true' className='size-4' />
+                    Token Picker
+                  </Button>
+                )}
+              </div>
             </div>
 
             <TabsPanel value={group} className='min-w-0 outline-none'>
