@@ -1,6 +1,8 @@
 import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ArrowLeftIcon, ArrowRightIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
+import { Toggle } from '@/components/ui/toggle'
+import { ToggleGroup } from '@/components/ui/toggle-group'
 import {
   PreviewCard,
   PreviewCardArrow,
@@ -307,6 +309,7 @@ type SurfaceLayer = {
   className: string
   child?: SurfaceLayer
 }
+type SurfaceView = 'flat' | '3d'
 
 const SURFACE_LAYERS: SurfaceLayer = {
   label: 'L0 Canvas',
@@ -346,7 +349,7 @@ function SurfaceLayerBox({ layer }: { layer: SurfaceLayer }) {
   return (
     <div
       className={`shadow-xs p-10 ${
-        layer.token === 'bg-card-nested' || layer.token === 'bg-card'
+        layer.token === 'bg-canvas / bg-background' || layer.token === 'bg-card-nested' || layer.token === 'bg-card'
           ? 'border border-border' + ' ' + layer.className
           : layer.className
       }`}
@@ -362,6 +365,23 @@ function SurfaceLayerBox({ layer }: { layer: SurfaceLayer }) {
       ) : (
         <div className='min-h-20' aria-hidden='true' />
       )}
+    </div>
+  )
+}
+
+function SurfaceLayerPreview({ view }: { view: SurfaceView }) {
+  return (
+    <div
+      className={`${view === '3d' && 'border border-border bg-canvas p-6'} transition-all overflow-hidden relative isolate grid min-h-[32rem] place-items-center sm:min-h-[36rem]`}
+    >
+      <div
+        className='w-full transform-3d transition-transform duration-300'
+        style={{
+          transform: view === '3d' ? 'translateX(-25%) rotateX(60deg) rotateZ(45deg) scale(1.2)' : 'none'
+        }}
+      >
+        <SurfaceLayerBox layer={SURFACE_LAYERS} />
+      </div>
     </div>
   )
 }
@@ -783,6 +803,8 @@ function SemanticColorRamp() {
 }
 
 function ColorFoundationPage() {
+  const [surfaceView, setSurfaceView] = useState<SurfaceView>('flat')
+
   return (
     <div className='font-sans'>
       <PageHeader
@@ -818,15 +840,29 @@ function ColorFoundationPage() {
               so contrast and placement establish hierarchy.
             </SectionHeading>
             <div className='space-y-4'>
+              <ToggleGroup
+                variant='segmented'
+                multiple={false}
+                aria-label='Surface hierarchy view'
+                className='w-fit'
+                value={[surfaceView]}
+                onValueChange={(values) => {
+                  const next = values[0] as SurfaceView | undefined
+                  if (next) setSurfaceView(next)
+                }}
+              >
+                <Toggle value='flat'>Flat</Toggle>
+                <Toggle value='3d'>3D</Toggle>
+              </ToggleGroup>
               <div className='grid lg:grid-cols-2'>
                 <section className='space-y-3' aria-label='Light theme surface layers' style={LIGHT_THEME_STYLE}>
                   <div className='h4'>Light theme</div>
-                  <SurfaceLayerBox layer={SURFACE_LAYERS} />
+                  <SurfaceLayerPreview view={surfaceView} />
                 </section>
                 <section className='space-y-3' aria-label='Dark theme surface layers'>
                   <div className='h4'>Dark theme</div>
                   <div className='dark'>
-                    <SurfaceLayerBox layer={SURFACE_LAYERS} />
+                    <SurfaceLayerPreview view={surfaceView} />
                   </div>
                 </section>
               </div>
@@ -853,7 +889,7 @@ function ColorFoundationPage() {
             </div>
           </section>
 
-          <section
+          {/* <section
             className='w-full space-y-5 border-b border-border/60 px-6 py-10 sm:px-8 sm:py-14'
             aria-labelledby='interaction-states-heading'
           >
@@ -909,7 +945,7 @@ function ColorFoundationPage() {
               </div>
             </section>
             <SemanticColorRamp />
-          </section>
+          </section> */}
 
           <section
             className='w-full space-y-5 border-b border-border/60 px-6 py-10 sm:px-8 sm:py-14'
