@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { Search } from '@/components/ui/search'
 import { FieldDescription, FieldLabel, FieldRoot } from '@/components/ui/field'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 function ControlledSearch() {
   const id = React.useId()

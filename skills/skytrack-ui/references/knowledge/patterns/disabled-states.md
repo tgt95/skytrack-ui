@@ -6,9 +6,9 @@
 - Catalog group: Core
 - Source status: **Universal**
 - Primary source: [maintained reference](../../../../../docs/carbon-ds-reference/patterns/disabled-states/index.md)
-- Catalog entry: [catalog.ts](../../../../../src/showcase/pattern-library/catalog.ts)
-- Page copy, source citations, and demo map: [page-content.ts](../../../../../src/showcase/pattern-library/page-content.ts)
-- Local interaction implementation: [demos.tsx](../../../../../src/showcase/pattern-library/demos.tsx)
+- Catalog entry: [catalog.ts](../../../../../src/workbench/pages/patterns/catalog.ts)
+- Page copy, source citations, and demo map: [content/index.ts](../../../../../src/workbench/pages/patterns/content/index.ts)
+- Local interaction implementation: [demos.tsx](../../../../../src/workbench/pages/patterns/demos/index.tsx)
 
 ## Decision summary
 

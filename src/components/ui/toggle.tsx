@@ -4,7 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 import { focusRing } from '@/lib/focus-ring'
 import { ToggleGroupContext } from '@/components/ui/toggle-group'
-import { toggleVariantConfig } from '@/lib/toggle-variants'
+import { toggleVariantConfig } from '@/lib/variants/toggle-variants'
 
 export const toggleVariants = cva(
   cn(

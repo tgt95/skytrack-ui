@@ -1,5 +1,5 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 export const demo: DemoMeta = {
   id: 'avatar',

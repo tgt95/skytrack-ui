@@ -7,7 +7,7 @@ import {
   ScrollAreaCorner
 } from '@/components/ui/scroll-area'
 import { Tabs, TabsList, TabsTab, TabsPanel } from '@/components/ui/tabs'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 const LOREM_1 =
   "Vernacular architecture is building done outside any academic tradition, and without professional guidance. It is not a particular architectural movement or style, but rather a broad category, encompassing a wide range and variety of building types, with differing methods of construction, from around the world, both historical and extant and classical and modern. Vernacular architecture constitutes 95% of the world's built environment, as estimated in 1995 by Amos Rapoport, as measured against the small percentage of new buildings every year designed by architects and built by engineers."

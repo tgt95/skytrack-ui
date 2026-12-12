@@ -10,7 +10,7 @@ import {
   NumberFieldScrubArea,
   NumberFieldScrubAreaCursor
 } from '@/components/ui/number-field'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 function BasicNumberField() {
   const id = useId()

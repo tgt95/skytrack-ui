@@ -14,7 +14,7 @@ import {
   SidebarMenuItem,
   SidebarProvider
 } from '@/components/ui/sidebar'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 const links = ['Home', 'Pricing', 'Blog', 'Support']
 
@@ -46,7 +46,7 @@ function SectionSeparatorPreview({ shadowPosition }: { shadowPosition: 'top' | '
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
-          <Separator variant='section' shadowPosition={shadowPosition}/>
+          <Separator variant='section' shadowPosition={shadowPosition} />
           <SidebarGroup>
             <div className='flex items-center gap-1'>
               <SidebarGroupLabel className='flex-1 text-xs sub-heading'>Workspaces</SidebarGroupLabel>

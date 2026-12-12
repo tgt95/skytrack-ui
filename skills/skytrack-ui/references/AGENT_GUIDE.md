@@ -358,7 +358,7 @@ and compose supported SkyTrack controls around or inside it.
 Use the [`DataTable` demo](../../../src/demos/data-table.demo.tsx) as a composition reference for its
 supported search, sorting, optional column visibility, row selection, pagination, and row actions.
 Choose only the controls that the table's IA and task need; the demo is not a feature checklist.
-For a custom semantic table, use the [Invoice table example](../../../src/showcase/overview-style.tsx)
+For a custom semantic table, use the [Invoice table example](../../../src/workbench/pages/overview/style/index.tsx)
 for markup and token styling. Check that the chosen demo matches the installed package version
 before composing a table in a consumer app.
 

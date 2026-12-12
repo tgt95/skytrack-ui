@@ -12,7 +12,7 @@ import {
   CommandSeparator,
   CommandShortcut
 } from '@/components/ui/command'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 function CommandPalette() {
   const [open, setOpen] = React.useState(false)

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { BellIcon } from '@phosphor-icons/react'
 import { Badge } from '@/components/ui/badge'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 function Box({ children }: { children: ReactNode }) {
   return (

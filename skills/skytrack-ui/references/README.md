@@ -4,21 +4,22 @@ Use this route for every UI implementation using SkyTrack UI. The repository roo
 
 ## Read by decision
 
-| Decision | Read |
-|---|---|
-| Every UI implementation | [`implementation-gates.md`](implementation-gates.md) |
-| Visual Before/After audit preview before patching | [`visual-diff-preview.md`](visual-diff-preview.md) |
-| Information architecture, task flow, data presentation, charts, or vague references | Relevant section in [`implementation.md`](implementation.md) |
-| Product decisions, visual rules, typography, color, radius, content | Relevant section in [`UI_RULES.md`](UI_RULES.md) |
-| Candidate scan across the library | [`knowledge/COMPONENT_ROUTING.md`](knowledge/COMPONENT_ROUTING.md) |
-| Task/page pattern selection and local pattern references | [`knowledge/PATTERN_ROUTING.md`](knowledge/PATTERN_ROUTING.md) |
-| Report, dashboard, or analytical overview UX | [`knowledge/research/REPORT_UX_GUIDELINES.md`](knowledge/research/REPORT_UX_GUIDELINES.md), then relevant pattern and component guides |
-| Component API, composition, types, examples | Shortlisted page in [`knowledge/README.md`](knowledge/README.md) |
-| Component purpose, selection, interaction, accessibility | Shortlisted page in [`knowledge/designer/README.md`](knowledge/designer/README.md) |
-| Package-wide theme or composition detail | Relevant heading in [`AGENT_GUIDE.md`](AGENT_GUIDE.md) only |
-| Optional DEBUG file-read evidence and handoff audit | Local [`scripts/`](scripts/) |
-| Marketing, graphic design, or art-direction principles | [`knowledge/creative/README.md`](knowledge/creative/README.md), then only the relevant guide |
-| Rule flow and this repository's structure | [`architecture/agent-rules-flow-and-tree.md`](architecture/agent-rules-flow-and-tree.md) |
+| Decision                                                                            | Read                                                                                                                                   |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Every UI implementation                                                             | [`implementation-gates.md`](implementation-gates.md)                                                                                   |
+| Visual Before/After audit preview before patching                                   | [`visual-diff-preview.md`](visual-diff-preview.md)                                                                                     |
+| Information architecture, task flow, data presentation, charts, or vague references | Relevant section in [`implementation.md`](implementation.md)                                                                           |
+| Product decisions, visual rules, typography, color, radius, content                 | Relevant section in [`UI_RULES.md`](UI_RULES.md)                                                                                       |
+| Candidate scan across the library                                                   | [`knowledge/COMPONENT_ROUTING.md`](knowledge/COMPONENT_ROUTING.md)                                                                     |
+| Curated JSX composition recipes and variants                                        | [`knowledge/SAMPLE_ROUTING.md`](knowledge/SAMPLE_ROUTING.md)                                                                           |
+| Task/page pattern selection and local pattern references                            | [`knowledge/PATTERN_ROUTING.md`](knowledge/PATTERN_ROUTING.md)                                                                         |
+| Report, dashboard, or analytical overview UX                                        | [`knowledge/research/REPORT_UX_GUIDELINES.md`](knowledge/research/REPORT_UX_GUIDELINES.md), then relevant pattern and component guides |
+| Component API, composition, types, examples                                         | Shortlisted page in [`knowledge/README.md`](knowledge/README.md)                                                                       |
+| Component purpose, selection, interaction, accessibility                            | Shortlisted page in [`knowledge/designer/README.md`](knowledge/designer/README.md)                                                     |
+| Package-wide theme or composition detail                                            | Relevant heading in [`AGENT_GUIDE.md`](AGENT_GUIDE.md) only                                                                            |
+| Optional DEBUG file-read evidence and handoff audit                                 | Local [`scripts/`](scripts/)                                                                                                           |
+| Marketing, graphic design, or art-direction principles                              | [`knowledge/creative/README.md`](knowledge/creative/README.md), then only the relevant guide                                           |
+| Rule flow and this repository's structure                                           | [`architecture/agent-rules-flow-and-tree.md`](architecture/agent-rules-flow-and-tree.md)                                               |
 
 This router contains reusable package expertise only. The consuming workspace owns task sequence,
 stage roles, approval cadence, task state, and deployment workflow.
@@ -28,9 +29,10 @@ stage roles, approval cadence, task state, and deployment workflow.
 1. Read this router, [`implementation-gates.md`](implementation-gates.md), and only relevant sections from `implementation.md` and `UI_RULES.md`.
 2. Scan the full component router once. Map every distinct visible UI need, including nested controls and indicators.
 3. When the task involves a reusable workflow/page pattern, scan [`knowledge/PATTERN_ROUTING.md`](knowledge/PATTERN_ROUTING.md) and inspect the selected local catalog entry/reference. Shortlist library candidates from the component router separately.
-4. Verify exact exports, installed declaration/runtime source, and closest demo before deciding reuse or a custom fallback.
-5. Use library components and supported compositions whenever they satisfy the requirement. Record the concrete missing capability before writing local fallback UI.
-6. Keep file-read logging off by default. Only when the environment is exactly `DEBUG=true`, use `read-and-log.mjs` and pass `--read-log` to a checker. Verify each new or affected mapped need against installed source/types/demo evidence; reuse valid evidence and map rows for unaffected needs. Follow the consuming workspace's pipeline to decide whether a formal preflight adds a distinct check; do not rerun it when IA, need mapping, and package evidence are already clear and current. Reconcile the changed needs against rendered output at handoff; use broader reconciliation when the request changes the route or composition as a whole.
+4. Use the shortlisted component guide's `Demo variants` section to choose examples by the behavior/composition needed. Do not stop at the first demo for that component when another variant is a closer match. For example, DataTable has distinct examples for selection/batch actions, expandable rows, advanced filters using FilterButton, and loading/empty states.
+5. Verify exact exports, installed declaration/runtime source, and the selected closest demo before deciding reuse or a custom fallback. If no curated recipe matches a combination, adapt the nearest live demo and verify every added component against its own guide/API.
+6. Use library components and supported compositions whenever they satisfy the requirement. Record the concrete missing capability before writing local fallback UI.
+7. Keep file-read logging off by default. Only when the environment is exactly `DEBUG=true`, use `read-and-log.mjs` and pass `--read-log` to a checker. Verify each new or affected mapped need against installed source/types/demo evidence; reuse valid evidence and map rows for unaffected needs. Follow the consuming workspace's pipeline to decide whether a formal preflight adds a distinct check; do not rerun it when IA, need mapping, and package evidence are already clear and current. Reconcile the changed needs against rendered output at handoff; use broader reconciliation when the request changes the route or composition as a whole.
 
 ## Conditional formal preflight
 

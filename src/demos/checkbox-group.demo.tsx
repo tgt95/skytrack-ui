@@ -4,7 +4,7 @@ import { CheckboxRoot } from '@/components/ui/checkbox'
 import { FieldRoot, FieldLabel, FieldItem } from '@/components/ui/field'
 import { FieldsetRoot, FieldsetLegend } from '@/components/ui/fieldset'
 import { Form } from '@/components/ui/form'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 const fruits = ['fuji-apple', 'gala-apple', 'granny-smith-apple']
 

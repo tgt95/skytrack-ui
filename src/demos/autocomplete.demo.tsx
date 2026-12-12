@@ -32,7 +32,7 @@ import {
   ScrollAreaViewport
 } from '@/components/ui/scroll-area'
 import { FieldRoot, FieldLabel } from '@/components/ui/field'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 interface Tag {
   id: string

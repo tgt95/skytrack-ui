@@ -4,11 +4,7 @@ import { cn } from '@/lib/utils'
 
 function Meter({ className, ...props }: React.ComponentProps<typeof BaseMeter.Root>) {
   return (
-    <BaseMeter.Root
-      data-slot='meter'
-      className={cn('grid max-w-full grid-cols-2 gap-y-2', className)}
-      {...props}
-    />
+    <BaseMeter.Root data-slot='meter' className={cn('grid max-w-full grid-cols-2 gap-y-2', className)} {...props} />
   )
 }
 

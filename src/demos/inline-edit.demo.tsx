@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { InlineEdit, InlineEditInput, InlineEditTrigger } from '@/components/ui/inline-edit'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 const initialTitle = 'Design is how it works'
 

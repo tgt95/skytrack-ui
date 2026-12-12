@@ -1,0 +1,149 @@
+import type { ControlSize } from '@/lib/control-sizes'
+import { type DataTableSize } from '@/components/ui/data-table'
+import { DatePicker } from '@/components/ui/date-picker'
+import { type ProgressStepStatus } from '@/components/ui/progress-indicator'
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Spinner } from '@/components/ui/spinner'
+import { InlineLoading } from '@/components/ui/inline-loading'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import {
+  AttachmentSpecimen,
+  AvatarSpecimen,
+  CalendarSpecimen,
+  ChartSpecimen,
+  CodeBlockSpecimen,
+  DataTableSpecimen,
+  DatePickerSpecimen,
+  EmptySpecimen,
+  ResizableSpecimen,
+  ScrollAreaSpecimen,
+  SeparatorSpecimen
+} from '@/workbench/pages/sheet/specimens/display'
+import { MeterSpecimen, ProgressIndicatorSpecimen, ProgressSpecimen } from '@/workbench/pages/sheet/specimens/feedback'
+import { AccordionSpecimen, CollapsibleSpecimen } from '@/workbench/pages/sheet/specimens/navigation'
+import type { ComponentSpecimens } from '@/workbench/pages/sheet/specimens/registry/types'
+
+export const displaySpecimens: Record<string, ComponentSpecimens> = {
+  skeleton: {
+    states: (state) => (
+      <div className='flex w-56 flex-col gap-2'>
+        <Skeleton className='h-4 w-3/4' />
+        <Skeleton className='h-3 w-full' />
+        <Skeleton className='h-3 w-2/3' />
+        <Skeleton className={`mt-1 h-16 w-full ${state === 'reduced motion' ? 'animate-none' : ''}`} />
+      </div>
+    )
+  },
+  spinner: {
+    states: (state) => (
+      <div className='flex items-center gap-2'>
+        <Spinner
+          aria-label={state === 'reduced motion' ? 'Static loading indicator' : 'Loading mission data'}
+          className={state === 'reduced motion' ? 'animate-none' : undefined}
+        />
+        <span className='text-sm'>Updating mission data</span>
+      </div>
+    )
+  },
+  'inline-loading': {
+    states: (state) => {
+      if (state === 'error') {
+        return (
+          <Alert variant='destructive' role='alert' className='w-full max-w-sm'>
+            <AlertDescription>Mission save failed.</AlertDescription>
+          </Alert>
+        )
+      }
+
+      return (
+        <InlineLoading
+          status={state as 'inactive' | 'active' | 'finished' | 'error'}
+          label='Saving mission…'
+          successLabel='Mission saved'
+        />
+      )
+    }
+  },
+  calendar: {
+    states: (state) => <CalendarSpecimen state={state} />
+  },
+  'date-picker': {
+    mode: (value) => <DatePickerSpecimen mode={value} />,
+    states: (state) => {
+      if (state === 'disabled') return <DatePicker disabled className='w-full max-w-xs' />
+      if (state === 'preset selection') return <DatePicker defaultValue={new Date()} className='w-full max-w-xs' />
+      return <DatePicker className='w-full max-w-xs' />
+    }
+  },
+  attachment: {
+    states: (state) => <AttachmentSpecimen state={state ?? 'done'} />
+  },
+  avatar: {
+    size: (value) => <AvatarSpecimen size={value as ControlSize} />,
+    states: (state) => {
+      if (state === 'fallback') {
+        return (
+          <Avatar>
+            <AvatarFallback>SK</AvatarFallback>
+          </Avatar>
+        )
+      }
+      return (
+        <Avatar>
+          <AvatarImage
+            src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=faces'
+            alt='Pilot'
+          />
+          <AvatarFallback>PL</AvatarFallback>
+        </Avatar>
+      )
+    }
+  },
+  chart: {
+    states: (state) => <ChartSpecimen state={state} />
+  },
+  'code-block': {
+    variant: (value) => <CodeBlockSpecimen variant={value as 'default' | 'destructive'} />,
+    size: (value) => <CodeBlockSpecimen size={value as 'default' | 'sm' | 'xs'} />,
+    states: () => <CodeBlockSpecimen />
+  },
+  'data-table': {
+    size: (value) => <DataTableSpecimen size={value as DataTableSize} />,
+    selection: (value) => <DataTableSpecimen selection={value} />,
+    states: () => <DataTableSpecimen />
+  },
+  'progress-indicator': {
+    orientation: (value) => <ProgressIndicatorSpecimen orientation={value as 'horizontal' | 'vertical'} />,
+    alignment: (value) => <ProgressIndicatorSpecimen alignment={value as 'start' | 'center'} />,
+    states: (state) => <ProgressIndicatorSpecimen state={state as ProgressStepStatus} />
+  },
+  empty: {
+    variant: (value) => <EmptySpecimen variant={value} />,
+    size: (value) => <EmptySpecimen size={value} />,
+    states: () => <EmptySpecimen />
+  },
+  resizable: {
+    orientation: (value) => <ResizableSpecimen orientation={value} />,
+    withHandle: (value) => <ResizableSpecimen withHandle={value} />,
+    states: () => <ResizableSpecimen />
+  },
+  separator: {
+    orientation: (value) => <SeparatorSpecimen orientation={value} />
+  },
+  'scroll-area': {
+    orientation: (value) => <ScrollAreaSpecimen orientation={value} />
+  },
+  accordion: {
+    states: (state) => <AccordionSpecimen state={state} />
+  },
+  collapsible: {
+    states: (state) => <CollapsibleSpecimen state={state} />
+  },
+  meter: {
+    states: () => <MeterSpecimen />
+  },
+  progress: {
+    states: (state) => <ProgressSpecimen state={state} />
+  }
+}

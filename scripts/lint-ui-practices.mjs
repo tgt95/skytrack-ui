@@ -53,7 +53,7 @@ for (const file of collectSources(src)) {
 for (const component of ['popover', 'preview-card', 'navigation-menu', 'toast']) {
   const relative = `src/components/ui/${component}.tsx`
   const source = read(relative)
-  if (!source.includes("from '@/lib/popup-arrow'") || /viewBox=['"]0 0 20 10['"]/.test(source)) {
+  if (!source.includes("from '@/lib/dom/popup-arrow'") || /viewBox=['"]0 0 20 10['"]/.test(source)) {
     failures.push(`${relative}: reuse the shared popup arrow glyph`)
   }
 }

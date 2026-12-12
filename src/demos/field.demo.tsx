@@ -13,7 +13,7 @@ import { CheckboxRoot } from '@/components/ui/checkbox'
 import { Button } from '@/components/ui/button'
 import { Form } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 function DebouncedField() {
   const [value, setValue] = useState('')

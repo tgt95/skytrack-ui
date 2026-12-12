@@ -13,7 +13,7 @@
 
 Filter Button combines a styled Button trigger with a Popover that lists checkbox options. It owns the open/close behavior and the controlled selected values; it owns nothing about the trigger's visible content.
 
-`children` is the complete trigger content exactly as supplied: a label, a count Badge, an icon, or any combination. The component never generates a label or count. When `value` contains one or more selections, a split X button appears beside the trigger and clears this filter's values. The trigger renders through the `PopoverTrigger` render slot over a real `Button`, so popup state, `aria-expanded`, and outside-click handling stay owned by `skytrack-ui/popover` and no button is nested inside another. Button `variant` (default `outline`), `size` (default `sm`), `disabled`, `className`, and supported accessibility props pass through. `clearLabel` overrides the X button's accessible name; it defaults to `Clear ${title}`.
+`children` is the complete trigger content exactly as supplied: a label, a count Badge, an icon, or any combination. The component never generates a label or count. When `value` contains one or more selections, a split X button appears beside the trigger and clears this filter's values. The trigger renders through the `PopoverTrigger` render slot over a real `Button`, so popup state, `aria-expanded`, and outside-click handling stay owned by `skytrack-ui/popover` and no button is nested inside another. Button `variant` (default `outline`), `size` (default `default`), `disabled`, `className`, and supported accessibility props pass through. `closeOnSelect` defaults to `true`; set it to `false` for checkbox filters where users should keep selecting values without reopening the popup. The trigger stays mounted as selections change so the popup can remain open. `clearLabel` overrides the X button's accessible name; it defaults to `Clear ${title}`.
 
 **Live demo variant:** `Default`
 
@@ -46,6 +46,7 @@ export function StatusFilterButton() {
 - Supply the whole trigger content through `children`. A count Badge that reflects `value.length` is a common choice; add it only when it helps.
 - Keep `title` short and specific, such as “Filter by status”; it is the popup heading and default accessible label for the clear X action.
 - Option labels accept any ReactNode, so colored status Badges work as labels.
+- For Filter Button facets composed into a table search toolbar, see `ADVANCED FILTERS` in the [Data Table guide](data-table.md) and [`src/demos/data-table.demo.tsx`](../../../../../src/demos/data-table.demo.tsx).
 - Do not use Filter Button for single-select filtering; use `skytrack-ui/select` or `skytrack-ui/combobox`, or a `skytrack-ui/radio` group.
 - The X clears this filter only; provide a separate toolbar action when users need to clear several filter dimensions at once.
 - Do not use it as a general settings popover; `skytrack-ui/popover` owns that role with full content control.
@@ -74,9 +75,9 @@ export function StatusFilterButton() {
 
 ## Variants & states
 
-`variant` accepts the six Button variants (default `outline`); `size` accepts the Button control sizes `xs`, `sm`, `default`, `lg` (default `sm`). Hover, focus-visible, and disabled states come from Button unchanged.
+`variant` accepts the six Button variants (default `outline`); `size` accepts the Button control sizes `xs`, `sm`, `default`, `lg` (default `default`). Hover, focus-visible, and disabled states come from Button unchanged.
 
-Popup states: options check and uncheck through the controlled `value`; `disabled` options render disabled checkboxes and cannot join the selection. The popup positions below the trigger with a 4 px offset and closes on outside click or Escape.
+Popup states: options check and uncheck through the controlled `value`; `disabled` options render disabled checkboxes and cannot join the selection. The popup positions below the trigger with a 4 px offset. `closeOnSelect` defaults to `true`; setting it to `false` keeps the popup open after an option changes. Outside click and Escape still close it.
 
 **Live demo variant:** `Variants`
 
@@ -103,7 +104,8 @@ Import from `skytrack-ui/filter-button` (or `@/components/ui/filter-button` loca
 | `onValueChange` | Popup   | `(value: string[]) => void` (required)     | —                |
 | `options`       | Popup   | `{ value, label, disabled? }[]` (required) | —                |
 | `variant`       | Buttons | Button variants                            | `'outline'`      |
-| `size`          | Buttons | `'xs' \| 'sm' \| 'default' \| 'lg'`        | `'sm'`           |
+| `size`          | Buttons | `'xs' \| 'sm' \| 'default' \| 'lg'`        | `'default'`      |
+| `closeOnSelect` | Popup   | `boolean`                                  | `true`           |
 | `disabled`      | Buttons | `boolean`                                  | `false`          |
 | `className`     | Trigger | `string`                                   | `undefined`      |
 | `clearLabel`    | Clear X | `string`                                   | `Clear ${title}` |

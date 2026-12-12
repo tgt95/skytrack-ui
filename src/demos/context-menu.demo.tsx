@@ -18,7 +18,7 @@ import {
   ContextMenuTrigger
 } from '@/components/ui/context-menu'
 import { Menu, MenuItem, MenuPopup, MenuPortal, MenuPositioner, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 const ACTIONS = ['Preview', 'Download', 'Copy link', 'Rename']
 

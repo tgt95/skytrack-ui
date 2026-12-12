@@ -11,7 +11,7 @@ import {
   PreviewCardViewport,
   type PreviewCardChangeEventDetails
 } from '@/components/ui/preview-card'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 import { cn } from '@/lib/utils'
 
 function PreviewCardTrigger(props: React.ComponentProps<typeof BasePreviewCardTrigger>) {

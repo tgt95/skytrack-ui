@@ -9,21 +9,21 @@ import {
   parseHexColor,
   readableTextColor,
   type ColorPreset
-} from '@/lib/color'
+} from '@/lib/color/color'
 import {
   ColorPickerContext,
   type ColorPickerPresentation,
   type ColorPickerSelection,
   type ColorPickerSize,
   useColorPicker
-} from '@/lib/color-picker-context'
+} from '@/lib/color/color-picker-context'
 import {
   ColorPickerAlphaSlider,
   ColorPickerArea,
   ColorPickerHueSlider,
   ColorPickerInput,
   ColorSwatch
-} from '@/lib/color-picker-controls'
+} from '@/lib/color/color-picker-controls'
 import { focusRing } from '@/lib/focus-ring'
 import { cn } from '@/lib/utils'
 
@@ -315,5 +315,5 @@ export type {
   ColorPickerHueSliderProps,
   ColorPickerAlphaSliderProps,
   ColorPickerInputProps
-} from '@/lib/color-picker-controls'
+} from '@/lib/color/color-picker-controls'
 export type { ColorPickerPresentation, ColorPickerSelection, ColorPickerSize }

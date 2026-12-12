@@ -23,7 +23,7 @@ import {
   ChartTooltipContent,
   type ChartConfig
 } from '@/components/ui/chart'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 const monthlyFlights = [
   { month: 'Jan', planned: 18, completed: 14 },

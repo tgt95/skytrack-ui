@@ -27,7 +27,7 @@ import {
   DialogTrigger
 } from '@/components/ui/dialog'
 import { Menu, MenuItem, MenuPortal, MenuPositioner, MenuPopup, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 /* "Detached triggers" */
 const detachedAlert = createHandle()

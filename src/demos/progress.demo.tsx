@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from '@/components/ui/progress'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 function SimulatedProgress() {
   const [value, setValue] = useState(20)

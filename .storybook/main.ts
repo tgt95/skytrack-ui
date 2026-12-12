@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 /**
- * Mirrors vite.config.ts (react + tailwindcss plugins, @ -> src alias).
+ * Mirrors vite.config.ts (react + tailwindcss plugins, @ -> src, @root -> package root aliases).
  * The react-vite framework already registers the React plugin, so it is only
  * added here when missing; tailwindcss has no such preset and is always added.
  */
@@ -23,7 +23,8 @@ const config: StorybookConfig = {
       ...viteConfig.resolve,
       alias: {
         ...(viteConfig.resolve?.alias as Record<string, string> | undefined),
-        '@': path.resolve(import.meta.dirname, '../src')
+        '@': path.resolve(import.meta.dirname, '../src'),
+        '@root': path.resolve(import.meta.dirname, '..')
       }
     }
     return viteConfig

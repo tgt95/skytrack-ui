@@ -1,7 +1,7 @@
 import { DownloadIcon, PlusIcon, ShareNetworkIcon } from '@phosphor-icons/react'
 import { SplitButton, SplitButtonAction, SplitButtonTrigger } from '@/components/ui/split-button'
 import { Menu, MenuItem, MenuPopup, MenuPortal, MenuPositioner, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 const SIZES = [
   { size: 'xs', label: 'Extra small' },

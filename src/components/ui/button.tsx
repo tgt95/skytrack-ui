@@ -2,7 +2,7 @@ import * as React from 'react'
 import { Button as BaseButton } from '@base-ui/react/button'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
-import { buttonVariantConfig } from '@/lib/button-variants'
+import { buttonVariantConfig } from '@/lib/variants/button-variants'
 import { focusRing } from '@/lib/focus-ring'
 
 /** Keep existing button-subpath imports working while shared controls use the common module. */

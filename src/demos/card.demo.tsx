@@ -11,7 +11,7 @@ import {
   CardToolbar
 } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 function CardExample({ size, label }: { size: 'sm' | 'md' | 'lg'; label?: string }) {
   const titleId = `card-title-${size}`

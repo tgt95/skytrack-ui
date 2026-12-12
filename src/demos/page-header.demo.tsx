@@ -10,7 +10,7 @@ import {
   ShareNetworkIcon,
   UsersThreeIcon
 } from '@phosphor-icons/react'
-import skytrackLogo from '../../public/skytrack-logo-full.svg?raw'
+import skytrackLogo from '@root/public/skytrack-logo-full.svg?raw'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -39,7 +39,7 @@ import {
 } from '@/components/ui/sidebar'
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@/components/ui/tabs'
 import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from '@/components/ui/toolbar'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 import {
   Attachment,
   AttachmentContent,

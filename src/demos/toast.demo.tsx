@@ -17,7 +17,7 @@ import {
   type ToastRootProps
 } from '@/components/ui/toast'
 import { Button } from '@/components/ui/button'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 type ToastObject<Data extends object = any> = ToastRootProps<Data>['toast']
 

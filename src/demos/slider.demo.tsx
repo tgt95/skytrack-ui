@@ -10,7 +10,7 @@ import {
   SliderThumb
 } from '@/components/ui/slider'
 import { FieldRoot } from '@/components/ui/field'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 const MIN = 0
 const MAX = 100

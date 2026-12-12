@@ -2,7 +2,7 @@
 /**
  * Builds the static GitHub Pages site into `site/`:
  *
- *   site/                      Showcase app (`vite build`, src/showcase/App.tsx)
+ *   site/                      Showcase app (`vite build`, src/workbench/routing/App.tsx)
  *   site/storybook/            Storybook (component explorer, docs, a11y panel)
  *   site/.nojekyll             keep paths such as `_assets` served by Pages
  *

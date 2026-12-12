@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { ChoiceButton, ChoiceGroup } from '@/components/ui/choice-button'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 const PRIORITIES = [
   { value: 'low', label: 'Low' },

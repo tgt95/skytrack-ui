@@ -3,7 +3,7 @@ import { RadioRoot, RadioGroup } from '@/components/ui/radio'
 import { FieldRoot, FieldLabel, FieldItem } from '@/components/ui/field'
 import { FieldsetRoot, FieldsetLegend } from '@/components/ui/fieldset'
 import { Form } from '@/components/ui/form'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 function BasicRadioGroup() {
   const id = useId()

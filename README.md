@@ -19,10 +19,10 @@ examples, use the [component knowledge index](skills/skytrack-ui/references/know
 
 Published to the `gh-pages` branch by `npm run deploy:pages`:
 
-- Showcase app (`src/showcase/App.tsx`): <https://tgt95.github.io/skytrack-ui/>
+- Showcase app (`src/workbench/routing/App.tsx`): <https://tgt95.github.io/skytrack-ui/>
 - Storybook (docs, stories, a11y panel): <https://tgt95.github.io/skytrack-ui/storybook/>
 
-The showcase has five views: **Components** (live demos), **Sheet** (tokens plus each
+The workbench has five views: **Components** (live demos), **Sheet** (tokens plus each
 component's library-defined design axes and selected states, grouped per component), **Showcase**
 (style overview and dashboard), **Patterns**, and **Changelogs** (release notes parsed from
 `CHANGELOG.md`).
@@ -272,8 +272,8 @@ how the class is toggled and persisted.
 ## Updating the library
 
 ```bash
-npm run build          # showcase app -> dist/   (unchanged workflow)
-npm run typecheck      # tsc over src + showcase
+npm run build          # workbench app -> dist/   (unchanged workflow)
+npm run typecheck      # tsc over src + workbench
 npm run build:lib      # publishable library -> dist-lib/ (JS + types + styles.css)
 npm run verify:lib     # re-run the dist-lib checks on their own
 npm run pack:local     # build:lib + npm pack -> dist-lib-tarball/
@@ -339,17 +339,18 @@ The sync script (`scripts/sync-to-design-guide.mjs`) automatically mirrors `src/
 ### Local quality checks
 
 ```bash
-npm run typecheck       # TypeScript checks for the showcase and source
+npm run typecheck       # TypeScript checks for the workbench and source
 npm run lint            # audited component-boundary and accessibility invariants
+npm run test:coverage   # Vitest coverage report and configured coverage floors
 npm test                # focused component behavior tests + axe accessibility pass
 npm run a11y            # axe-core accessibility pass only
-npm run a11y:baseline   # rewrite src/showcase/a11y-baseline.json (refuses to add findings)
+npm run a11y:baseline   # rewrite src/workbench/a11y-baseline.json (refuses to add findings)
 npm run format:check    # package source, scripts, configs, and maintained package docs
 ```
 
-`npm test` includes `src/showcase/component-a11y.test.tsx`, which runs axe-core over every
+`npm test` includes `src/workbench/testing/component-a11y.test.tsx`, which runs axe-core over every
 shipped component (one variant at a time) and fails when a component gains an accessibility
-violation that is not recorded in `src/showcase/a11y-baseline.json`. Findings that are known
+violation that is not recorded in `src/workbench/a11y-baseline.json`. Findings that are known
 and accepted are stored there with a reason and the intended fix; the file can only shrink
 unless a rebaseline is run with `A11Y_ACCEPT_NEW=1`. `color-contrast` is disabled because
 jsdom cannot compute it — that stays in the manual browser pass (see [Not verified](#not-verified)).
@@ -368,7 +369,7 @@ version, so consumers pin the tarball path they were given.
 ### Files in the package
 
 `package.json` restricts the tarball to `dist-lib` + `README.md`. The showcase
-(`src/demos`, `src/showcase`, `index.html`), the build configs and the scripts are **not**
+(`src/demos`, `src/workbench`, `index.html`), the build configs and the scripts are **not**
 published — they stay in this repository.
 
 ## Publishing — local/private only (decided 2026-11-12)
@@ -398,7 +399,7 @@ Until then, consumers install the tarball (or a Git URL / workspace link to this
 
 The tarball holds only what a consumer needs: `dist-lib/` (56 subpath entries, the root barrel,
 shared chunks, the `.d.ts` tree, `styles.css` plus its font assets) and `README.md`. Both library
-Vite configs set `publicDir: false`, so the showcase-only `public/` assets (demo video, avatars,
+Vite configs set `publicDir: false`, so the workbench-only `public/` assets (demo video, avatars,
 logos) stay out of `dist-lib/` — they are only copied into the showcase `dist/` build.
 
 ## Verified how

@@ -243,6 +243,15 @@ or DOM evidence file for each passed interaction.
 
 Use semantic tokens for semantic states: `success`, `warning`, `destructive`, `info`, or `favorite` only when that meaning applies; use `bg-success-subtle`, `bg-warning-subtle`, `bg-info-subtle`, `bg-destructive-subtle`, and `bg-favorite-subtle` for low-emphasis status surfaces paired with their matching status text/icon token, and `border-border-strong` when a high-contrast (>= 3:1) border is required over `--border`. Do not encode status with raw palette classes such as `text-amber-600` or `bg-emerald-500`. For chart categories, use the installed chart's categorical palette; if none exists, derive colors from existing CSS variables with `color-mix()` or relative OKLCH, check both themes, and retain labels or another non-color cue. Record token gaps; do not add shared tokens without authorization. For substantive/delegated work, create `SEMANTIC-COLOR-AUDIT.md` mapping states/categories to their token or variable and source location; the final audit rejects raw palette classes used for semantic states.
 
+### Map and chart overlays
+
+When a UI surface is layered over a map or chart (for example, telemetry HUDs, floating controls,
+filters, or legends), style the overlay surface with
+`bg-background/75 dark:bg-background/70 backdrop-blur-sm`. Apply these classes to the surface that
+contains the overlay content so the visualization remains visible beneath it in both themes. Keep
+the overlay's text and borders on their semantic SkyTrack tokens; this treatment is for the overlay,
+not the map/chart canvas or its data marks.
+
 ## Chart choice and legibility
 
 For each chart, identify the data question, audience/task, comparison precision, categories/series, units/time range, and whether it is an analytical chart or a compact preview. Choose an encoding that answers that question; use a table or labeled values when exact lookup is primary. Treat five pie slices as the recommended maximum and four to five line series as a readability ceiling. Above those levels, default to a sorted bar, small multiples, filtering/focus, or a companion table; disclose any semantically valid aggregation. An exception requires a task/reference reason and must pass the rendered legibility checks.

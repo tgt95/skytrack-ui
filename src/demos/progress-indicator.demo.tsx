@@ -1,5 +1,5 @@
 import { ProgressStepIndicator } from '@/components/ui/progress-indicator'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 const setupSteps = [
   // { label: 'Workspace', description: 'Choose a team workspace.' },

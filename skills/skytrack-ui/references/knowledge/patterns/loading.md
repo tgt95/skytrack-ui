@@ -6,9 +6,9 @@
 - Catalog group: Core
 - Source status: **Universal**
 - Primary source: [maintained reference](../../../../../docs/carbon-ds-reference/patterns/loading-pattern/index.md)
-- Catalog entry: [catalog.ts](../../../../../src/showcase/pattern-library/catalog.ts)
-- Page copy, source citations, and demo map: [page-content.ts](../../../../../src/showcase/pattern-library/page-content.ts)
-- Local interaction implementation: [demos.tsx](../../../../../src/showcase/pattern-library/demos.tsx)
+- Catalog entry: [catalog.ts](../../../../../src/workbench/pages/patterns/catalog.ts)
+- Page copy, source citations, and demo map: [content/index.ts](../../../../../src/workbench/pages/patterns/content/index.ts)
+- Local interaction implementation: [demos.tsx](../../../../../src/workbench/pages/patterns/demos/index.tsx)
 
 ## Decision summary
 
@@ -28,11 +28,11 @@
 - Use content skeletons or a concise status message for unknown duration.
 - The example advances local state and does not start background work.
 
-**Candidate components:** `Progress`, `Button`. Verify each API against [component routing](../COMPONENT_ROUTING.md) and installed source.
+**Candidate components:** `InlineLoading`, `Spinner`, `Progress`, `Skeleton`, `Button`. Verify each API against [component routing](../COMPONENT_ROUTING.md) and installed source.
 
 ## Source limits
 
-- SkyTrack UI package constraint: SkyTrack UI ships `Progress` (`progress.tsx`) and does NOT currently ship dedicated `Skeleton`, activity spinner `Loading`, or `InlineLoading` primitives. Local examples use pulse placeholder geometry and indeterminate `<Progress value={null}>` bars strictly as visual stand-ins.
+- SkyTrack UI provides `InlineLoading` for short local status feedback, `Spinner` as a compact activity glyph, `Skeleton` for content placeholders, and `Progress` for operation progress. A dedicated full-page `Loading` pattern component is not provided.
 
 ## Guidance reference
 
@@ -59,7 +59,7 @@ Use animated skeleton blocks solely on initial page loads lasting at most a few 
 
 Indeterminate activity spinners report active work without inventing fake percentages once a wait passes roughly three seconds; promote to a determinate progress indicator once meaningful steps or completion percentages can be measured—and avoid stacking multiple simultaneous spinners on one view.
 
-> **Source limit:** SkyTrack package note: because spinner primitives (`Loading`, `InlineLoading`) are not yet present in SkyTrack UI, the measured progress demo sits here alongside indeterminate progress-bar stand-ins.
+> **Source limit:** SkyTrack package note: use the `Spinner` component for indeterminate activity; use `Progress` when progress is measured or a bar better communicates the operation.
 
 **Examples:** `loading-measured-progress`.
 
@@ -71,7 +71,7 @@ Use a full-screen blocking spinner overlay sparingly only when saving, switching
 
 #### Inline loading
 
-Scope an inline spinner directly to the triggered button, row, or form panel while the rest of the workspace stays usable. While active, disable both the triggering action and dependent actions like Cancel; transition cleanly to a brief finished checkmark (~1.5s before invoking the follow-up completion callback) or revert to inactive alongside an inline error alert on failure.
+Use `InlineLoading` beside a triggered button, row, or form panel while the rest of the workspace stays usable. Give it a short action label, disable the triggering action and dependent actions while active, and put `aria-busy` on the affected region. It shows a finished checkmark for 1.5 seconds before the optional callback; handle errors in the owning form or a nearby alert.
 
 **Examples:** `loading-inline-check`.
 
@@ -94,7 +94,7 @@ Expose loading, busy, stalled, and failed transitions programmatically using `ar
 
 ### Related components and patterns
 
-**Related:** Progress, Notifications, Dialogs.
+**Related:** Spinner, Progress, Skeleton, Notifications, Dialogs.
 
 ## Interactive and visual examples
 
@@ -116,7 +116,7 @@ Expose loading, busy, stalled, and failed transitions programmatically using `ar
 - Scenario: Show local activity feedback for one connection check without blocking the rest of the page; the sample keeps its trigger and Cancel check unavailable while active.
 - What it teaches: Inline loading communicates that a single control or region is busy while sibling workflows remain interactive.
 - Decision shown: Disable the trigger and related Cancel controls while active, transition through a brief finished confirmation (~1.5s) before follow-up actions, or revert with an inline error on failure.
-- Consider: SkyTrack UI lacks `InlineLoading` spinner primitives, so this local demo substitutes an indeterminate `<Progress value={null}>` bar.
+- Consider: SkyTrack UI provides `Spinner` for inline indeterminate activity. The component does not own completion or error behavior.
 - Boundary or simplification: Uses the supported indeterminate Progress composition and a separate completion control for the local preview; it does not simulate the source 1.5s transition or failure recovery.
 
 ### Block the page while a save completes
@@ -150,7 +150,7 @@ Expose loading, busy, stalled, and failed transitions programmatically using `ar
 - What it teaches: A skeleton previews known structural layout during brief (< a few seconds) initial page loads.
 - Decision shown: Use skeletons strictly on containers and data blocks (cards, list items, table data, inner modal bodies)—never on action buttons, inputs, menus, dropdown items, toast alerts, or outer modals.
 - Consider: Expose loading regions with aria-busy rather than misleading static `role="img"` placeholders alone, and show content immediately upon arrival.
-- Boundary or simplification: The local pulse-bar illustration now exposes `aria-busy` on its containing region and hides decorative bars from assistive technology; the package still has no Skeleton primitive.
+- Boundary or simplification: The local pulse-bar illustration exposes `aria-busy` on its containing region and hides decorative bars from assistive technology; use the package Skeleton component for content-shaped placeholders.
 
 ## Maintenance rule
 

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "data-table-tabs-search-toolbar",
+  "label": "1.1",
+  "primaryComponent": "DataTable",
+  "controls": ["tabs", "search", "toolbar"],
+  "backgroundToken": "background",
+  "tableSize": "md"
+}

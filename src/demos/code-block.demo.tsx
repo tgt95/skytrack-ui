@@ -12,7 +12,7 @@ import {
   useHighlightedCode
 } from '@/components/ui/code-block'
 import { Button } from '@/components/ui/button'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 const routeCode = `export function estimateRouteDistance(points: Point[]) {
   return points.reduce((total, point, index) => {

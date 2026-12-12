@@ -38,6 +38,8 @@ export type FilterButtonProps = Omit<PopoverTriggerProps, 'children' | 'render'>
     clearLabel?: string
     /** Button control size. */
     size?: ControlSize
+    /** Close the popup after a selection. Defaults to true. */
+    closeOnSelect?: boolean
     /** Controlled selected option values. */
     value: string[]
     onValueChange: (value: string[]) => void
@@ -59,6 +61,7 @@ function FilterButton({
   options,
   variant = 'outline',
   size = 'default',
+  closeOnSelect = true,
   children,
   className,
   disabled,
@@ -68,12 +71,24 @@ function FilterButton({
 
   const toggleOption = (optionValue: string, checked: boolean) => {
     onValueChange(checked ? [...value, optionValue] : value.filter((current) => current !== optionValue))
-    setOpen(false)
+    if (closeOnSelect) setOpen(false)
   }
 
   const trigger = (
     <PopoverTrigger
-      render={<Button type='button' variant={variant} size={size} data-split-button-part='action' />}
+      render={
+        <Button
+          type='button'
+          variant={variant}
+          size={size}
+          data-split-button-part='action'
+          style={
+            value.length === 0
+              ? { borderTopRightRadius: 'var(--radius)', borderBottomRightRadius: 'var(--radius)' }
+              : undefined
+          }
+        />
+      }
       className={className}
       disabled={disabled}
       {...props}
@@ -91,9 +106,15 @@ function FilterButton({
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      {value.length > 0 ? (
-        <SplitButton variant={variant} size={size} disabled={disabled} role='group' aria-label={title}>
-          {trigger}
+      <SplitButton
+        variant={variant}
+        size={size}
+        disabled={disabled}
+        role={value.length > 0 ? 'group' : undefined}
+        aria-label={value.length > 0 ? title : undefined}
+      >
+        {trigger}
+        {value.length > 0 && (
           <Button
             type='button'
             variant={variant}
@@ -106,10 +127,8 @@ function FilterButton({
           >
             <XIcon aria-hidden='true' />
           </Button>
-        </SplitButton>
-      ) : (
-        trigger
-      )}
+        )}
+      </SplitButton>
       <PopoverPortal>
         <PopoverPositioner side='bottom' align='start' sideOffset={4}>
           <PopoverPopup className='min-w-64 p-2'>

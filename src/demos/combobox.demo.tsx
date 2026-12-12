@@ -43,7 +43,7 @@ import {
   DialogTitle
 } from '@/components/ui/dialog'
 import { FieldRoot, FieldLabel } from '@/components/ui/field'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 /* ------------------------------------------------------------------ hero -- */
 

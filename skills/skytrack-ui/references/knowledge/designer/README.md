@@ -1,7 +1,7 @@
 # Designer component guidance
 
 **Audience:** Product and UX designers creating digital products.
-**Coverage:** 58 component guides.
+**Coverage:** 61 component guides.
 
 Use these guides to choose a component, place it in a clear information hierarchy, and design its states and content. The showcase opens on **Designer**; select **Developer** for implementation details.
 
@@ -59,6 +59,7 @@ When conducting page and layout reviews, verify that screens reflow cleanly down
 | Filter Button      | [filter-button.md](filter-button.md)           |
 | Form               | [form.md](form.md)                             |
 | Inline Edit        | [inline-edit.md](inline-edit.md)               |
+| Inline Loading     | [inline-loading.md](inline-loading.md)         |
 | Input              | [input.md](input.md)                           |
 | Menu               | [menu.md](menu.md)                             |
 | Menubar            | [menubar.md](menubar.md)                       |
@@ -76,6 +77,8 @@ When conducting page and layout reviews, verify that screens reflow cleanly down
 | Resizable          | [resizable.md](resizable.md)                   |
 | Scroll Area        | [scroll-area.md](scroll-area.md)               |
 | Search             | [search.md](search.md)                         |
+| Scrambled Text     | [scrambled-text.md](scrambled-text.md)         |
+| Shiny Text         | [shiny-text.md](shiny-text.md)                 |
 | Select             | [select.md](select.md)                         |
 | Separator          | [separator.md](separator.md)                   |
 | Sidebar            | [sidebar.md](sidebar.md)                       |

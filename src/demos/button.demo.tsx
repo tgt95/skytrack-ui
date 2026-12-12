@@ -2,7 +2,7 @@ import { useId, useState } from 'react'
 import { ArrowRightIcon, CircleNotchIcon, PlusIcon, TrashIcon } from '@phosphor-icons/react'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 function LoadingButton() {
   const [loading, setLoading] = useState(false)

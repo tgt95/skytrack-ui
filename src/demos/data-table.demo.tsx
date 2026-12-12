@@ -1,19 +1,18 @@
 import * as React from 'react'
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { DataTable, type DataTableColumnDef } from '@/components/ui/data-table'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { Separator } from '@/components/ui/separator'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { CheckboxRoot } from '@/components/ui/checkbox'
-import { FieldLabel, FieldRoot } from '@/components/ui/field'
+import { FilterButton } from '@/components/ui/filter-button'
 import { Input } from '@/components/ui/input'
 import { Search } from '@/components/ui/search'
 import { Toggle } from '@/components/ui/toggle'
 import { ToggleGroup } from '@/components/ui/toggle-group'
-import { CaretDownIcon, DotsThreeIcon, MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react'
+import { CaretDownIcon, DotsThreeIcon, MagnifyingGlassIcon, ArchiveIcon, XIcon } from '@phosphor-icons/react'
 import { Menu, MenuItem, MenuPopup, MenuPortal, MenuPositioner, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
-import { Popover, PopoverPopup, PopoverPortal, PopoverPositioner, PopoverTrigger } from '@/components/ui/popover'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 import type { DataTableRenderProps } from '@/components/ui/data-table'
 
 type Customer = {
@@ -23,21 +22,6 @@ type Customer = {
   status: 'Active' | 'Invited'
   plan: 'Pro' | 'Starter'
   price: number
-}
-
-function SampleDataDisclosure({
-  children,
-  label = 'Sample customer records; no live data changes.'
-}: {
-  children: React.ReactNode
-  label?: string
-}) {
-  return (
-    <div className='w-full space-y-2'>
-      <p className='text-xs text-muted-foreground'>{label}</p>
-      {children}
-    </div>
-  )
 }
 
 const customers: Customer[] = [
@@ -221,7 +205,7 @@ const customerDetailsById: Record<string, { workspace: string; region: string; l
   'C-1048': { workspace: 'Contour Analytics', region: 'Bristol, UK', lastActivity: 'Active 1 hour ago' }
 }
 
-function getInitials(name: string) {
+function getInitials (name: string) {
   return name
     .split(' ')
     .map((part) => part[0])
@@ -300,21 +284,54 @@ const columns: DataTableColumnDef<Customer>[] = [
   }
 ]
 
-function CustomerTable() {
+type CustomerTableInstance = DataTableRenderProps<Customer>['table']
+
+function CustomerSelectionSearch ({
+  table,
+  placeholder = 'Search records'
+}: {
+  table: CustomerTableInstance
+  placeholder?: string
+}) {
+  const selectedCount = table.getSelectedRowModel().rows.length
+  const query = String(table.state.globalFilter ?? '')
+
+  return (
+    <div className='flex min-w-0 flex-1 items-center gap-2'>
+      <Search
+        aria-label={placeholder}
+        placeholder={placeholder}
+        value={query}
+        onValueChange={(nextQuery) => table.setGlobalFilter(nextQuery)}
+        className='min-w-0 flex-1 sm:max-w-64'
+      />
+      {selectedCount > 0 && (
+        <Button type='button' variant='outline' onClick={() => table.resetRowSelection()}>
+          <XIcon />
+          {selectedCount} selected
+        </Button>
+      )}
+    </div>
+  )
+}
+
+function CustomerTable () {
   return (
     <DataTable
       data={customers}
       columns={columns}
       getRowId={(customer) => customer.id}
       enableRowSelection
+      showSelectedCountInFooter={false}
       pageSize={12}
       searchPlaceholder='Search customers'
+      renderSearch={({ table }) => <CustomerSelectionSearch table={table} placeholder='Search customers' />}
       tableContainerClassName='max-h-80 overflow-y-auto overscroll-contain'
     />
   )
 }
 
-function CustomerDetails({ customer }: { customer: Customer }) {
+function CustomerDetails ({ customer }: { customer: Customer }) {
   const details = customerDetailsById[customer.id]
 
   return (
@@ -337,29 +354,33 @@ function CustomerDetails({ customer }: { customer: Customer }) {
 
 const referenceCustomers = customers.slice(0, 7)
 
-function DefaultCustomerTable() {
+function DefaultCustomerTable () {
   return <DataTable data={referenceCustomers} columns={columns} getRowId={(customer) => customer.id} pageSize={7} />
 }
 
-function SelectableCustomerTable() {
+function SelectableCustomerTable () {
   return (
     <DataTable
       data={referenceCustomers}
       columns={columns}
       getRowId={(customer) => customer.id}
       enableRowSelection
+      showSelectedCountInFooter={false}
       pageSize={7}
+      renderSearch={({ table }) => <CustomerSelectionSearch table={table} />}
     />
   )
 }
 
-function RowDetailsCustomerTable() {
+function RowDetailsCustomerTable () {
   return (
     <DataTable
       data={referenceCustomers}
       columns={columns}
       getRowId={(customer) => customer.id}
       enableRowSelection
+      showSelectedCountInFooter={false}
+      renderSearch={({ table }) => <CustomerSelectionSearch table={table} />}
       getRowCanExpand={(customer) => customer.status === 'Active'}
       renderExpandedRow={({ row }) => <CustomerDetails customer={row.original} />}
       pageSize={7}
@@ -367,7 +388,7 @@ function RowDetailsCustomerTable() {
   )
 }
 
-function CustomControlsCustomerTable() {
+function CustomControlsCustomerTable () {
   return (
     <DataTable
       data={referenceCustomers}
@@ -376,18 +397,24 @@ function CustomControlsCustomerTable() {
       pageSize={7}
       renderSearch={({ table }) => {
         const query = String(table.state.globalFilter ?? '')
+
+        return (
+          <Search
+            aria-label='Search customers'
+            placeholder='Search customers'
+            value={query}
+            onValueChange={(nextQuery) => table.setGlobalFilter(nextQuery)}
+            className='w-full sm:max-w-64'
+          />
+        )
+      }}
+      renderColumnVisibility={({ table }) => {
         const statusColumn = table.getColumn('status')
+        const emailColumn = table.getColumn('email')
         const activeOnly = statusColumn?.getFilterValue() === 'Active'
 
         return (
-          <div className='flex w-full flex-wrap items-center gap-2 sm:w-auto'>
-            <Search
-              aria-label='Search customers'
-              placeholder='Search customers'
-              value={query}
-              onValueChange={(nextQuery) => table.setGlobalFilter(nextQuery)}
-              className='w-full sm:max-w-64'
-            />
+          <div className='flex flex-wrap items-center gap-2'>
             <Button
               type='button'
               variant={activeOnly ? 'default' : 'outline'}
@@ -395,28 +422,22 @@ function CustomControlsCustomerTable() {
             >
               Active only
             </Button>
+            <Button
+              type='button'
+              variant='outline'
+              disabled={!emailColumn}
+              onClick={() => emailColumn?.toggleVisibility()}
+            >
+              {emailColumn?.getIsVisible() ? 'Hide email' : 'Show email'}
+            </Button>
           </div>
-        )
-      }}
-      renderColumnVisibility={({ table }) => {
-        const emailColumn = table.getColumn('email')
-
-        return (
-          <Button
-            type='button'
-            variant='outline'
-            disabled={!emailColumn}
-            onClick={() => emailColumn?.toggleVisibility()}
-          >
-            {emailColumn?.getIsVisible() ? 'Hide email' : 'Show email'}
-          </Button>
         )
       }}
     />
   )
 }
 
-function SingleSelectCustomerTable() {
+function SingleSelectCustomerTable () {
   return (
     <DataTable
       data={referenceCustomers}
@@ -424,12 +445,14 @@ function SingleSelectCustomerTable() {
       getRowId={(customer) => customer.id}
       enableRowSelection
       selectionMode='single'
+      showSelectedCountInFooter={false}
       pageSize={7}
+      renderSearch={({ table }) => <CustomerSelectionSearch table={table} />}
     />
   )
 }
 
-function BatchActionsCustomerTable() {
+function BatchActionsCustomerTable () {
   const [rows, setRows] = React.useState(referenceCustomers)
   const [archivedCount, setArchivedCount] = React.useState(0)
 
@@ -440,26 +463,25 @@ function BatchActionsCustomerTable() {
         columns={columns}
         getRowId={(customer) => customer.id}
         enableRowSelection
+        showSelectedCountInFooter={false}
         pageSize={7}
         renderSearch={({ table }) => {
           const selectedRows = table.getSelectedRowModel().rows.map((row) => row.original)
           const query = String(table.state.globalFilter ?? '')
 
           return (
-            <div className='flex w-full flex-wrap items-center gap-2'>
+            <div className='flex min-w-0 flex-1 flex-wrap items-center gap-2'>
               <Search
                 aria-label='Search customers for batch actions'
                 value={query}
                 onValueChange={(nextQuery) => table.setGlobalFilter(nextQuery)}
                 placeholder='Search customers'
-                className='sm:max-w-64'
+                className='min-w-0 flex-1 sm:max-w-64'
               />
               {selectedRows.length > 0 && (
                 <div role='toolbar' aria-label='Selected sample customer actions' className='flex items-center gap-2'>
-                  <span className='text-sm text-muted-foreground'>{selectedRows.length} selected</span>
                   <Button
                     type='button'
-                    size='sm'
                     onClick={() => {
                       const selectedIds = new Set(selectedRows.map((row) => row.id))
                       setRows((currentRows) => currentRows.filter((row) => !selectedIds.has(row.id)))
@@ -467,10 +489,12 @@ function BatchActionsCustomerTable() {
                       table.resetRowSelection()
                     }}
                   >
-                    Archive sample rows
+                    <ArchiveIcon />
+                    Archive
                   </Button>
-                  <Button type='button' size='sm' variant='outline' onClick={() => table.resetRowSelection()}>
-                    Clear selection
+                  <Button type='button' variant='outline' onClick={() => table.resetRowSelection()}>
+                    <XIcon />
+                    {selectedRows.length} selected
                   </Button>
                 </div>
               )}
@@ -478,15 +502,11 @@ function BatchActionsCustomerTable() {
           )
         }}
       />
-      <p aria-live='polite' className='text-xs text-muted-foreground'>
-        Sample data only; no live records change.{' '}
-        {archivedCount > 0 && `${archivedCount} sample ${archivedCount === 1 ? 'row' : 'rows'} archived in this demo.`}
-      </p>
     </div>
   )
 }
 
-function CollapsedSearchCustomerTable() {
+function CollapsedSearchCustomerTable () {
   const [open, setOpen] = React.useState(false)
 
   return (
@@ -539,7 +559,7 @@ function CollapsedSearchCustomerTable() {
   )
 }
 
-function DensityAndStripeCustomerTable() {
+function DensityAndStripeCustomerTable () {
   const [size, setSize] = React.useState<'xs' | 'sm' | 'md' | 'lg' | 'xl'>('md')
   const sizes = [
     { value: 'xs', label: 'XS' },
@@ -556,7 +576,6 @@ function DensityAndStripeCustomerTable() {
         <ToggleGroup
           aria-label='Table row density'
           variant='outline'
-          size='xs'
           value={[size]}
           onValueChange={(values) => {
             if (values[0] && sizes.some((option) => option.value === values[0])) {
@@ -583,20 +602,25 @@ function DensityAndStripeCustomerTable() {
   )
 }
 
-function LoadingAndEmptyCustomerTables() {
+function LoadingAndEmptyCustomerTables () {
   return (
     <div className='flex w-full flex-col gap-6'>
       <section className='w-full space-y-2' aria-labelledby='loading-customer-table-heading'>
-        <h3 id='loading-customer-table-heading' className='text-lg font-medium text-(--foreground)'>
+        <div id='loading-customer-table-heading' className='text-lg font-medium'>
           Loading records
-        </h3>
-        <DataTable data={[]} columns={columns} loading pageSize={5} />
+        </div>
+        <div className='p-4 border border-border bg-background'>
+          <DataTable data={[]} columns={columns} loading pageSize={5} />
+        </div>
       </section>
+      <Separator />
       <section className='w-full space-y-2' aria-labelledby='empty-customer-table-heading'>
-        <h3 id='empty-customer-table-heading' className='text-lg font-medium text-(--foreground)'>
+        <div id='empty-customer-table-heading' className='text-lg font-medium'>
           No matching records
-        </h3>
-        <DataTable data={[]} columns={columns} emptyMessage='No sample customers match the current filters.' />
+        </div>
+        <div className='p-4 border border-border bg-background'>
+          <DataTable data={[]} columns={columns} emptyMessage='No sample customers match the current filters.' />
+        </div>
       </section>
     </div>
   )
@@ -647,7 +671,7 @@ const candidateColumns: DataTableColumnDef<Candidate>[] = [
   }
 ]
 
-function filterBySelectedValues(
+function filterBySelectedValues (
   row: { getValue: (columnId: string) => unknown },
   columnId: string,
   filterValue: unknown
@@ -664,93 +688,44 @@ type MultiSelectFilterOption = {
   badgeStatus?: 'processing' | 'success' | 'warning' | 'error'
 }
 
-function MultiSelectFilter({
+function MultiSelectFilter ({
   label,
   options,
   selectedValues,
-  onToggle,
-  onClear
+  onValueChange
 }: {
   label: string
   options: MultiSelectFilterOption[]
   selectedValues: string[]
-  onToggle: (value: string, checked: boolean) => void
-  onClear: () => void
+  onValueChange: (values: string[]) => void
 }) {
-  const id = useId()
-
   return (
-    <div className='flex items-center'>
-      <Popover>
-        <PopoverTrigger
-          render={
-            <Button
-              type='button'
-              size='sm'
-              variant='outline'
-              className={
-                selectedValues.length
-                  ? 'rounded-none bg-secondary text-secondary-foreground hover:bg-secondary/80'
-                  : 'rounded-none'
-              }
-            />
-          }
-        >
-          {label}
-          {selectedValues.length > 0 && (
-            <Badge count={selectedValues.length} status='processing' size='sm' className='rounded-(--radius)' />
-          )}
-          <CaretDownIcon aria-hidden='true' />
-        </PopoverTrigger>
-        <PopoverPortal>
-          <PopoverPositioner side='bottom' align='start' sideOffset={4}>
-            <PopoverPopup className='w-60 p-2'>
-              <div className='px-2 py-1 text-xs sub-heading'>Filter by {label.toLowerCase()}</div>
-              <div className='flex flex-col gap-1'>
-                {options.map((option) => {
-                  const optionId = `${id}-${option.value.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-')}`
-
-                  return (
-                    <FieldRoot key={option.value} className='flex-row items-center gap-0 self-stretch'>
-                      <FieldLabel className='flex w-full cursor-pointer select-none items-center gap-3 rounded-(--radius) px-2 py-1.5 font-normal hover:bg-accent'>
-                        <CheckboxRoot
-                          checked={selectedValues.includes(option.value)}
-                          aria-labelledby={optionId}
-                          onCheckedChange={(checked) => onToggle(option.value, checked === true)}
-                        />
-                        <span id={optionId} className='text-sm'>
-                          {option.badgeStatus ? (
-                            <Badge count={option.label} status={option.badgeStatus} className='rounded-(--radius)' />
-                          ) : (
-                            option.label
-                          )}
-                        </span>
-                      </FieldLabel>
-                    </FieldRoot>
-                  )
-                })}
-              </div>
-            </PopoverPopup>
-          </PopoverPositioner>
-        </PopoverPortal>
-      </Popover>
+    <FilterButton
+      title={`Filter by ${label.toLowerCase()}`}
+      value={selectedValues}
+      onValueChange={onValueChange}
+      options={options.map((option) => ({
+        value: option.value,
+        label: option.badgeStatus ? (
+          <Badge count={option.label} status={option.badgeStatus} className='rounded-(--radius)' />
+        ) : (
+          option.label
+        )
+      }))}
+      variant={selectedValues.length ? 'secondary' : 'outline'}
+      size='default'
+      closeOnSelect={false}
+    >
+      {label}
       {selectedValues.length > 0 && (
-        <Button
-          type='button'
-          size='icon-sm'
-          variant='outline'
-          className='rounded-none border-s-0'
-          aria-label={`Clear ${label} filter`}
-          onClick={onClear}
-        >
-          <XIcon aria-hidden='true' />
-        </Button>
+        <Badge count={selectedValues.length} status='processing' size='sm' className='rounded-(--radius)' />
       )}
-    </div>
+      <CaretDownIcon aria-hidden='true' />
+    </FilterButton>
   )
 }
 
-function CandidateFilters({ table }: { table: CandidateTable }) {
+function CandidateFilters ({ table }: { table: CandidateTable }) {
   const initialized = useRef(false)
 
   useEffect(() => {
@@ -764,11 +739,8 @@ function CandidateFilters({ table }: { table: CandidateTable }) {
     return Array.isArray(value) ? value : []
   }
 
-  const toggleValue = (columnId: string, value: string, checked: boolean) => {
-    const column = table.getColumn(columnId)
-    const selected = selectedValues(columnId)
-    const next = checked ? [...selected, value] : selected.filter((item) => item !== value)
-    column?.setFilterValue(next.length ? next : undefined)
+  const setSelectedValues = (columnId: string, values: string[]) => {
+    table.getColumn(columnId)?.setFilterValue(values.length ? values : undefined)
   }
 
   return (
@@ -789,8 +761,7 @@ function CandidateFilters({ table }: { table: CandidateTable }) {
             label: value
           }))}
           selectedValues={selectedValues('role')}
-          onToggle={(value, checked) => toggleValue('role', value, checked)}
-          onClear={() => table.getColumn('role')?.setFilterValue(undefined)}
+          onValueChange={(values) => setSelectedValues('role', values)}
         />
         <MultiSelectFilter
           label='Location'
@@ -799,8 +770,7 @@ function CandidateFilters({ table }: { table: CandidateTable }) {
             label: value
           }))}
           selectedValues={selectedValues('location')}
-          onToggle={(value, checked) => toggleValue('location', value, checked)}
-          onClear={() => table.getColumn('location')?.setFilterValue(undefined)}
+          onValueChange={(values) => setSelectedValues('location', values)}
         />
         <MultiSelectFilter
           label='Status'
@@ -810,15 +780,14 @@ function CandidateFilters({ table }: { table: CandidateTable }) {
             badgeStatus: candidateStatusStyles[value]
           }))}
           selectedValues={selectedValues('status')}
-          onToggle={(value, checked) => toggleValue('status', value, checked)}
-          onClear={() => table.getColumn('status')?.setFilterValue(undefined)}
+          onValueChange={(values) => setSelectedValues('status', values)}
         />
       </div>
     </div>
   )
 }
 
-function CandidateFilterTable() {
+function CandidateFilterTable () {
   return (
     <DataTable
       data={candidates}
@@ -840,84 +809,44 @@ export const demo: DemoMeta = {
   variants: [
     {
       name: 'DEFAULT TABLE',
-      render: () => (
-        <SampleDataDisclosure>
-          <DefaultCustomerTable />
-        </SampleDataDisclosure>
-      )
+      render: () => <DefaultCustomerTable />
     },
     {
       name: 'SELECTABLE ROWS',
-      render: () => (
-        <SampleDataDisclosure>
-          <SelectableCustomerTable />
-        </SampleDataDisclosure>
-      )
+      render: () => <SelectableCustomerTable />
     },
     {
       name: 'OPEN ROW DETAILS ON DEMAND',
-      render: () => (
-        <SampleDataDisclosure>
-          <RowDetailsCustomerTable />
-        </SampleDataDisclosure>
-      )
+      render: () => <RowDetailsCustomerTable />
     },
     {
       name: 'SINGLE ROW SELECTION',
-      render: () => (
-        <SampleDataDisclosure>
-          <SingleSelectCustomerTable />
-        </SampleDataDisclosure>
-      )
+      render: () => <SingleSelectCustomerTable />
     },
     { name: 'BATCH ACTIONS', render: () => <BatchActionsCustomerTable /> },
     {
       name: 'CUSTOM SEARCH + COLUMNS',
-      render: () => (
-        <SampleDataDisclosure>
-          <CustomControlsCustomerTable />
-        </SampleDataDisclosure>
-      )
+      render: () => <CustomControlsCustomerTable />
     },
     {
       name: 'COLLAPSED SEARCH',
-      render: () => (
-        <SampleDataDisclosure>
-          <CollapsedSearchCustomerTable />
-        </SampleDataDisclosure>
-      )
+      render: () => <CollapsedSearchCustomerTable />
     },
     {
       name: 'ADVANCED FILTERS',
-      render: () => (
-        <SampleDataDisclosure label='Sample candidate records; filters update only this local preview.'>
-          <CandidateFilterTable />
-        </SampleDataDisclosure>
-      )
+      render: () => <CandidateFilterTable />
     },
     {
       name: 'DENSE RECORDS',
-      render: () => (
-        <SampleDataDisclosure>
-          <CustomerTable />
-        </SampleDataDisclosure>
-      )
+      render: () => <CustomerTable />
     },
     {
       name: 'ROW DENSITY + ZEBRA',
-      render: () => (
-        <SampleDataDisclosure>
-          <DensityAndStripeCustomerTable />
-        </SampleDataDisclosure>
-      )
+      render: () => <DensityAndStripeCustomerTable />
     },
     {
       name: 'LOADING + EMPTY STATES',
-      render: () => (
-        <SampleDataDisclosure label='Staged loading and empty states; no server request is made.'>
-          <LoadingAndEmptyCustomerTables />
-        </SampleDataDisclosure>
-      )
+      render: () => <LoadingAndEmptyCustomerTables />
     }
   ]
 }

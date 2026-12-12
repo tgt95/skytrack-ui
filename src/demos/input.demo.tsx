@@ -2,7 +2,7 @@ import { Input } from '@/components/ui/input'
 import { FieldRoot, FieldLabel } from '@/components/ui/field'
 import { ApplePodcastsLogoIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 export const demo: DemoMeta = {
   id: 'input',

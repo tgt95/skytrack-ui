@@ -57,8 +57,8 @@ For report, dashboard, and analytical overview UX, read [Report and dashboard UX
 
 ## Source of truth and maintenance
 
-- Pattern identity, source status, summary, design decisions, implementation guidance, and component shortlist: [catalog.ts](../../../../src/showcase/pattern-library/catalog.ts).
-- Section copy, teaching notes, citations, mappings, local caveats, and example inventory: [page-content.ts](../../../../src/showcase/pattern-library/page-content.ts).
-- Rendered sample interactions and visuals: [demos.tsx](../../../../src/showcase/pattern-library/demos.tsx).
+- Pattern identity, source status, summary, design decisions, implementation guidance, and component shortlist: [catalog.ts](../../../../src/workbench/pages/patterns/catalog.ts).
+- Section copy, teaching notes, citations, mappings, local caveats, and example inventory: [content/index.ts](../../../../src/workbench/pages/patterns/content/index.ts).
+- Rendered sample interactions and visuals: [demos.tsx](../../../../src/workbench/pages/patterns/demos/index.tsx).
 - Skill knowledge pages summarize these maintained sources for retrieval. Update the affected page and this index when the source changes; do not edit a summary in isolation.
 - Verify every index link against the catalog and source file before handoff.

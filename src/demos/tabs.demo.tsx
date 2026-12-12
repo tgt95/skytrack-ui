@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { PlusIcon, XIcon } from '@phosphor-icons/react'
 import { focusRing } from '@/lib/focus-ring'
 import { Tabs, TabsList, TabsTab, TabsPanel } from '@/components/ui/tabs'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 const TABS = [
   { value: 'overview', label: 'Overview', content: 'Workspace stats and activity.' },

@@ -1,6 +1,6 @@
 import { FieldsetRoot, FieldsetLegend } from '@/components/ui/fieldset'
 import { FieldRoot, FieldLabel, FieldControl } from '@/components/ui/field'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 export const demo: DemoMeta = {
   id: 'fieldset',

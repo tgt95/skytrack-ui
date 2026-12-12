@@ -25,7 +25,7 @@ import {
   SidebarMenuButton
 } from '@/components/ui/sidebar'
 import { Tabs, TabsList, TabsTab } from '@/components/ui/tabs'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 export function MultiTabShellMock() {
   const [activeTabId, setActiveTabId] = useState('order-9912')

@@ -1,0 +1,133 @@
+import type { ControlSize } from '@/lib/control-sizes'
+import { Search } from '@/components/ui/search'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import {
+  AutocompleteSpecimen,
+  CheckboxGroupSpecimen,
+  CheckboxSpecimen,
+  ComboboxSpecimen,
+  DropzoneSpecimen,
+  FieldSpecimen,
+  FieldsetSpecimen,
+  FormSpecimen,
+  ColorPickerSpecimen,
+  InputSpecimen,
+  NumberFieldSpecimen,
+  OtpFieldSpecimen,
+  RadioSpecimen,
+  SelectSpecimen,
+  SliderSpecimen,
+  SwitchSpecimen
+} from '@/workbench/pages/sheet/specimens/forms'
+import { SearchSpecimen } from '@/workbench/pages/sheet/specimens/navigation'
+import type { ComponentSpecimens } from '@/workbench/pages/sheet/specimens/registry/types'
+
+export const formsSpecimens: Record<string, ComponentSpecimens> = {
+  autocomplete: {
+    'input context': (value) => <AutocompleteSpecimen context={value} />,
+    'input size': (value) => <AutocompleteSpecimen inputSize={value} />,
+    'input group size': (value) => <AutocompleteSpecimen context='group' groupSize={value} />
+  },
+  combobox: {
+    'size (input group)': (value) => <ComboboxSpecimen size={value} />,
+    'size (standalone trigger)': (value) => <ComboboxSpecimen standaloneTriggerSize={value} />,
+    shape: (value) => <ComboboxSpecimen shape={value} />
+  },
+  input: {
+    size: (value) => <InputSpecimen size={value as ControlSize} />,
+    adornment: (value) => <InputSpecimen adornment={value} />,
+    states: (state) => {
+      if (state === 'filled') return <Input defaultValue='Active waypoint' className='w-48' />
+      if (state === 'disabled') return <Input disabled placeholder='Disabled' className='w-48' />
+      if (state === 'invalid') return <Input aria-invalid defaultValue='Invalid coordinate' className='w-48' />
+      return <Input placeholder='Search or enter...' className='w-48' />
+    }
+  },
+  textarea: {
+    states: (state) => {
+      if (state === 'filled') {
+        return (
+          <Textarea aria-label='Mission notes' defaultValue='Survey the north ridge.' rows={3} className='max-w-sm' />
+        )
+      }
+      if (state === 'disabled') {
+        return (
+          <Textarea
+            aria-label='Mission notes'
+            placeholder='Notes are unavailable'
+            rows={3}
+            disabled
+            className='max-w-sm'
+          />
+        )
+      }
+      if (state === 'invalid') {
+        return (
+          <Textarea
+            aria-label='Mission notes'
+            defaultValue='Incomplete mission details'
+            rows={3}
+            aria-invalid='true'
+            className='max-w-sm'
+          />
+        )
+      }
+      return <Textarea aria-label='Mission notes' placeholder='Add mission notes…' rows={3} className='max-w-sm' />
+    }
+  },
+  'color-picker': {
+    presentation: (value) => <ColorPickerSpecimen presentation={value} />,
+    selection: (value) => <ColorPickerSpecimen selection={value} />,
+    alpha: (value) => <ColorPickerSpecimen alpha={value} />,
+    size: (value) => <ColorPickerSpecimen size={value} />,
+    states: (state) => <ColorPickerSpecimen state={state} />
+  },
+  field: {
+    states: (state) => <FieldSpecimen state={state} />
+  },
+  search: {
+    appearance: (value) => <SearchSpecimen appearance={value as 'default' | 'fluid'} />,
+    size: (value) => <SearchSpecimen size={value as ControlSize} />,
+    states: (state) => {
+      if (state === 'filled with clear button') return <Search defaultValue='Flight path 12' className='w-60' />
+      if (state === 'disabled') return <Search disabled placeholder='Search disabled' className='w-60' />
+      return <Search placeholder='Search missions...' className='w-60' />
+    }
+  },
+  'number-field': {
+    size: (value) => <NumberFieldSpecimen size={value} />
+  },
+  'otp-field': {
+    'separator orientation': (value) => <OtpFieldSpecimen orientation={value} />
+  },
+  select: {
+    'size (trigger)': (value) => <SelectSpecimen size={value} />
+  },
+  slider: {
+    orientation: (value) => <SliderSpecimen orientation={value} />,
+    states: (state) => <SliderSpecimen state={state} />
+  },
+  switch: {
+    size: (value) => <SwitchSpecimen size={value} />,
+    states: (state) => <SwitchSpecimen state={state} />
+  },
+  checkbox: {
+    states: (state) => <CheckboxSpecimen state={state} />
+  },
+  'checkbox-group': {
+    states: (state) => <CheckboxGroupSpecimen state={state} />
+  },
+  fieldset: {
+    states: (state) => <FieldsetSpecimen state={state} />
+  },
+  form: {
+    states: (state) => <FormSpecimen state={state} />
+  },
+  dropzone: {
+    states: (state) => <DropzoneSpecimen state={state} />
+  },
+  radio: {
+    states: (state) => <RadioSpecimen state={state} />
+  }
+}

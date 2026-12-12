@@ -81,7 +81,7 @@ const emptyMediaVariants = cva(
   {
     variants: {
       variant: {
-        default: 'rounded-(--radius) bg-card-nested p-3 [&>svg]:size-6',
+        default: 'rounded-(--radius) bg-muted p-3 [&>svg]:size-6',
         simple: 'p-0 [&>svg]:size-8'
       },
       size: {
@@ -121,14 +121,14 @@ function EmptyMedia({ className, children, icon = FolderDashedIcon, ...props }: 
     )
   }
 
-  const mark =
-    React.isValidElement(icon) ? (
-      icon
-    ) : (
-      React.createElement(icon as React.ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>, {
-        'aria-hidden': 'true'
-      })
-    )
+  const mark = React.isValidElement(icon)
+    ? icon
+    : React.createElement(
+        icon as React.ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>,
+        {
+          'aria-hidden': 'true'
+        }
+      )
 
   return (
     <div

@@ -2,7 +2,7 @@ import * as React from 'react'
 import { UserCircleGearIcon, FunnelIcon, TagIcon } from '@phosphor-icons/react'
 import { Badge } from '@/components/ui/badge'
 import { FilterButton } from '@/components/ui/filter-button'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 const STATUS_OPTIONS = [
   { value: 'planned', label: 'Planned' },

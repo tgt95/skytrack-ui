@@ -22,7 +22,7 @@ import {
   ToastViewport,
   useToastManager
 } from '@/components/ui/toast'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 export const demo: DemoMeta = {
   id: 'dropzone',

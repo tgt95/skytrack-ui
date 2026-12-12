@@ -4,7 +4,7 @@ import { XIcon } from '@phosphor-icons/react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 import { focusRing } from '@/lib/focus-ring'
-import { PopupArrowGlyph } from '@/lib/popup-arrow'
+import { PopupArrowGlyph } from '@/lib/dom/popup-arrow'
 import { Button, type ButtonProps } from './button'
 
 /** Props of the `Toast` root for a single toast object. */

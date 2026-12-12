@@ -10,11 +10,11 @@ import {
   isCompleteDateText,
   parseDateInput,
   parseDateRangeInput
-} from '@/lib/date-input'
-import { useDateField, type DateField } from '@/lib/date-field'
+} from '@/lib/date/date-input'
+import { useDateField, type DateField } from '@/lib/date/date-field'
 import { focusRing } from '@/lib/focus-ring'
-import { endOfISOWeek, formatWeekLabel, parseWeekInput, startOfISOWeek } from '@/lib/iso-week'
-import { usePickerNumberOfMonths } from '@/lib/use-picker-months'
+import { endOfISOWeek, formatWeekLabel, parseWeekInput, startOfISOWeek } from '@/lib/date/iso-week'
+import { usePickerNumberOfMonths } from '@/lib/date/use-picker-months'
 import { cn } from '@/lib/utils'
 
 type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never

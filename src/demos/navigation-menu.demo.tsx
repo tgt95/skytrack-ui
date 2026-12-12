@@ -16,7 +16,7 @@ import {
   NavigationMenuViewport
 } from '@/components/ui/navigation-menu'
 import { ScrollArea, ScrollAreaContent, ScrollAreaThumb, ScrollAreaViewport } from '@/components/ui/scroll-area'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 type LinkEntry = { title: string; href: string; description: string }
 

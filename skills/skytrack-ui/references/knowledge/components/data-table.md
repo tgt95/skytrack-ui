@@ -2,7 +2,7 @@
 
 > A reusable, headless data table built with TanStack Table and semantic HTML.
 
-- Package version: `0.1.5`
+- Package version: `0.1.6`
 - Public export: `skytrack-ui/data-table`
 - Implementation: [`src/components/ui/data-table.tsx`](../../../../../src/components/ui/data-table.tsx)
 - Public type declaration: generated declaration `dist-lib/components/ui/data-table.d.ts` is absent in this checkout; source type declarations are exported in [`src/components/ui/data-table.tsx`](../../../../../src/components/ui/data-table.tsx).
@@ -130,7 +130,7 @@ Renders native HTML `table`, `thead`, `tbody`, `tr`, `th`, and `td` elements. So
 
 ## API & examples
 
-Import `DataTable` and types `DataTableColumnDef`, `DataTableRenderProps`, `DataTableExpandedRowProps`, `DataTableSelectionMode`, and `DataTableSize` from `skytrack-ui/data-table` or `@/components/ui/data-table`. The primary component props are `columns`, `data`, `enableRowSelection`, `selectionMode`, `getRowId`, `pageSize`, `size`, `striped`, `loading`, `searchPlaceholder`, `renderSearch`, `renderColumnVisibility`, `renderPagination`, `renderExpandedRow`, `getRowCanExpand`, `tableContainerClassName`, `emptyMessage`, `showRowCount`, and `className`. `showRowCount` defaults to `true` and controls the row-range summary beneath the table. Pagination defaults to 10 rows per page with built-in TanStack Table page index calculation.
+Import `DataTable` and types `DataTableColumnDef`, `DataTableRenderProps`, `DataTableExpandedRowProps`, `DataTableSelectionMode`, and `DataTableSize` from `skytrack-ui/data-table` or `@/components/ui/data-table`. The primary component props are `columns`, `data`, `enableRowSelection`, `selectionMode`, `getRowId`, `pageSize`, `size`, `striped`, `loading`, `searchPlaceholder`, `renderSearch`, `renderColumnVisibility`, `renderPagination`, `renderExpandedRow`, `getRowCanExpand`, `tableContainerClassName`, `emptyMessage`, `showRowCount`, `showSelectedCountInFooter`, and `className`. `showRowCount` defaults to `true` and controls the total-row summary beneath the table. `showSelectedCountInFooter` defaults to `true` and controls the optional selected-row count in that summary. The built-in footer includes a Rows per page selector with common sizes and the current `pageSize`; pagination defaults to 10 rows per page.
 
 The three `render*` props replace their built-in controls and receive `{ table, rowCount, firstRow, lastRow }`. Use the supplied TanStack table instance to build custom JSX while keeping it connected to filtering, column visibility, or pagination. Omit a prop to keep its default control; return `null` to hide that control.
 
@@ -164,9 +164,13 @@ Use `renderExpandedRow` to supply the row-detail JSX. It receives the same table
 
 ## Demo variants
 
-The showcase provides eleven reusable compositions: `DEFAULT TABLE`, `SELECTABLE ROWS`, `OPEN ROW DETAILS ON DEMAND`, `SINGLE ROW SELECTION`, `BATCH ACTIONS`, `CUSTOM SEARCH + COLUMNS`, `COLLAPSED SEARCH`, `ADVANCED FILTERS`, `DENSE RECORDS`, `ROW DENSITY + ZEBRA`, and `LOADING + EMPTY STATES`. The row-details example intentionally combines expansion with selection; there is no standalone expansion-only variant. Search, columns, and pagination can use custom JSX through render props. Batch actions, density, stripes, loading, and empty results are demonstrated without requiring a product table to adopt every option.
+The showcase provides eleven reusable compositions: `DEFAULT TABLE`, `SELECTABLE ROWS`, `OPEN ROW DETAILS ON DEMAND`, `SINGLE ROW SELECTION`, `BATCH ACTIONS`, `CUSTOM SEARCH + COLUMNS`, `COLLAPSED SEARCH`, `ADVANCED FILTERS`, `DENSE RECORDS`, `ROW DENSITY + ZEBRA`, and `LOADING + EMPTY STATES`. The row-details example intentionally combines expansion with selection; there is no standalone expansion-only variant. Search, columns, and pagination can use custom JSX through render props. Selection demos show a clearable selected-count button after search; `showSelectedCountInFooter={false}` avoids repeating the same count below the table. Batch actions, density, stripes, loading, and empty results are demonstrated without requiring a product table to adopt every option.
 
-`ADVANCED FILTERS` combines global search with multi-select filters for role, location, and status. Its `renderSearch` slot composes SkyTrack `Popover`, `CheckboxRoot`, `Badge`, `Input`, and `Button` components; each filter updates its own TanStack column filter, so filters can combine and clear independently.
+`ADVANCED FILTERS` combines global search with multi-select `FilterButton`s for role, location, and status. The demo uses rich `Badge` option labels, keeps each popup open while the user selects multiple values, and updates each TanStack column filter independently. See the [Filter Button guide](filter-button.md) and the [`data-table` demo](../../../../../src/demos/data-table.demo.tsx).
+
+### Curated composition recipes
+
+For a reusable header composition, see [DataTable sample routing](../SAMPLE_ROUTING.md): recipe `1.0` composes Search + Toolbar; recipe `1.1` adds status Tabs above the table. Treat these as JSX starting points and verify the package API version before reuse.
 
 The `Name` column also demonstrates a custom cell renderer that composes `Avatar` image/fallback with text. Its `accessorKey: 'name'` keeps sorting and filtering tied to the raw name while the cell can render arbitrary JSX:
 

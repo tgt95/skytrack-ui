@@ -69,7 +69,7 @@ fs.mkdirSync(evidenceDir, { recursive: true })
 fs.writeFileSync(path.join(evidenceDir, 'tarball-contents.txt'), `${entries.join('\n')}\n`)
 const isForbidden = (f) => {
   const segments = f.split('/')
-  if (segments.some((s) => ['src', 'demos', 'showcase', 'scripts', 'node_modules'].includes(s)))
+  if (segments.some((s) => ['src', 'demos', 'workbench', 'scripts', 'node_modules'].includes(s)))
     return 'source/demos/scripts directory'
   if (/\.tsx?$/.test(f) && !/\.d\.ts$/.test(f)) return 'TypeScript source'
   if (f.endsWith('.css') && f !== 'dist-lib/styles.css') return 'unlisted stylesheet'

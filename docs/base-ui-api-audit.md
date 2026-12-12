@@ -31,7 +31,7 @@ Orca DOM inspection at `http://localhost:5174/?view=components#combobox` found a
 ## Validation
 
 - `npx tsc -p tsconfig.json --noEmit --noUnusedLocals false` — PASS.
-- `npm run typecheck` — PASS after removing the unused `SelectLabel` import from `src/showcase/overview-style.tsx`.
+- `npm run typecheck` — PASS after removing the unused `SelectLabel` import from `src/workbench/pages/overview/style/index.tsx`.
 - `npm run typecheck` — PASS after the demo labeling audit and fixes; `npx prettier --write` on the 15 changed demo files — PASS.
 - `npx prettier --check src/components/ui src/lib/utils.ts src/demos/tabs.demo.tsx` — PASS. The pre-existing showcase file is excluded because it has unrelated formatting differences.
 - `git diff --check` — PASS.

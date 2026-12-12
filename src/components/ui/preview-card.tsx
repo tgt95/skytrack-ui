@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { PreviewCard as BasePreviewCard } from '@base-ui/react/preview-card'
 import { cn } from '@/lib/utils'
-import { PopupArrowGlyph } from '@/lib/popup-arrow'
+import { PopupArrowGlyph } from '@/lib/dom/popup-arrow'
 
 /** Native Base UI props for `PreviewCardTrigger`; styling comes from the call site. */
 export type PreviewCardTriggerProps = React.ComponentProps<typeof BasePreviewCard.Trigger>

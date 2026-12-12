@@ -1,7 +1,7 @@
 import { CheckboxRoot } from '@/components/ui/checkbox'
 import { FieldRoot, FieldLabel } from '@/components/ui/field'
 import { Form } from '@/components/ui/form'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 export const demo: DemoMeta = {
   id: 'checkbox',

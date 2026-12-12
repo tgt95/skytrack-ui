@@ -8,7 +8,7 @@ import {
   SquaresFourIcon,
   UsersThreeIcon
 } from '@phosphor-icons/react'
-import skytrackLogo from '../../public/skytrack-logo-full.svg?raw'
+import skytrackLogo from '@root/public/skytrack-logo-full.svg?raw'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -41,7 +41,7 @@ import {
   SidebarRail,
   SidebarTrigger
 } from '@/components/ui/sidebar'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 const WORKSPACE_ITEMS = [
   { label: 'Overview', icon: HouseIcon, active: true },
@@ -248,11 +248,7 @@ function SizingExample() {
 
   return (
     <SidebarProvider className='relative h-112 min-h-0 w-full overflow-hidden'>
-      <Sidebar
-        collapsible='icon'
-        gapClassName='!h-full !min-h-0'
-        containerClassName='!absolute !h-full'
-      >
+      <Sidebar collapsible='icon' gapClassName='!h-full !min-h-0' containerClassName='!absolute !h-full'>
         <SidebarHeader className='flex-row items-center justify-end'>
           <SidebarTrigger />
         </SidebarHeader>

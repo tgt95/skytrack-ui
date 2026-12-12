@@ -3,7 +3,7 @@ import { NavigationMenu as BaseNavigationMenu } from '@base-ui/react/navigation-
 import { CaretDownIcon } from '@phosphor-icons/react'
 import { cn } from '@/lib/utils'
 import { focusRing } from '@/lib/focus-ring'
-import { PopupArrowGlyph } from '@/lib/popup-arrow'
+import { PopupArrowGlyph } from '@/lib/dom/popup-arrow'
 
 function NavigationMenu({ className, ...props }: React.ComponentProps<typeof BaseNavigationMenu.Root>) {
   return (

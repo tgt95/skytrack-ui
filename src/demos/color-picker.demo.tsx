@@ -9,7 +9,7 @@ import {
   ColorPickerTrigger
 } from '@/components/ui/color-picker'
 import { FieldDescription, FieldLabel, FieldRoot } from '@/components/ui/field'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 function ValueReadout({ value }: { value: string }) {
   return (

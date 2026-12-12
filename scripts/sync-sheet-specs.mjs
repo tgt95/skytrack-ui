@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 /**
  * Sheet spec sync guard. Fails when component source and
- * src/showcase/specs/component-specs.overrides.ts drift apart. Axes with `from`
+ * src/workbench/data/component-specs/component-specs.overrides.ts drift apart. Axes with `from`
  * take their values from component-specs.generated.json (see
  * scripts/generate-sheet-specs.mjs):
  *
@@ -27,9 +27,9 @@ import { fileURLToPath } from 'node:url'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const srcDir = path.join(root, 'src')
 const uiDir = path.join(srcDir, 'components/ui')
-const specsPath = path.join(root, 'src/showcase/specs/component-specs.overrides.ts')
-const generatedPath = path.join(root, 'src/showcase/specs/component-specs.generated.json')
-const registryPath = path.join(root, 'src/showcase/specimens/registry.tsx')
+const specsPath = path.join(root, 'src/workbench/data/component-specs/component-specs.overrides.ts')
+const generatedPath = path.join(root, 'src/workbench/data/component-specs/component-specs.generated.json')
+const registryDir = path.join(root, 'src/workbench/pages/sheet/specimens/registry')
 
 const generated = JSON.parse(fs.readFileSync(generatedPath, 'utf8'))
 
@@ -349,8 +349,8 @@ function readConfigAxes(modulePath, variableName) {
   return parseCvaConfig(stripComments(source.slice(brace, end + 1)))
 }
 
-const buttonConfigAxes = readConfigAxes(path.join(srcDir, 'lib/button-variants.ts'), 'buttonVariantConfig')
-const toggleConfigAxes = readConfigAxes(path.join(srcDir, 'lib/toggle-variants.ts'), 'toggleVariantConfig')
+const buttonConfigAxes = readConfigAxes(path.join(srcDir, 'lib/variants/button-variants.ts'), 'buttonVariantConfig')
+const toggleConfigAxes = readConfigAxes(path.join(srcDir, 'lib/variants/toggle-variants.ts'), 'toggleVariantConfig')
 
 /** Keys of a plain class map object, e.g. `CONTROL_SIZE_CLASSES`. */
 function readObjectKeys(modulePath, variableName) {
@@ -903,12 +903,14 @@ function parseAxes(axisText, id) {
 function parseSpecs(specsContent) {
   const start = specsContent.indexOf('export const SPEC_OVERRIDES: ComponentSpecOverride[] = [')
   if (start === -1) {
-    fail('Could not locate SPEC_OVERRIDES array in src/showcase/specs/component-specs.overrides.ts')
+    fail('Could not locate SPEC_OVERRIDES array in src/workbench/data/component-specs/component-specs.overrides.ts')
     return null
   }
   const eq = specsContent.indexOf('= [', start)
   if (eq === -1) {
-    fail('Could not locate SPEC_OVERRIDES array literal in src/showcase/specs/component-specs.overrides.ts')
+    fail(
+      'Could not locate SPEC_OVERRIDES array literal in src/workbench/data/component-specs/component-specs.overrides.ts'
+    )
     return null
   }
   const open = eq + 2
@@ -1190,7 +1192,20 @@ for (const id of componentFiles) {
 }
 
 // 3. Preview coverage.
-const registryContent = fs.readFileSync(registryPath, 'utf8')
+function listRegistryFiles(dir) {
+  return fs
+    .readdirSync(dir, { withFileTypes: true })
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .flatMap((entry) => {
+      const filePath = path.join(dir, entry.name)
+      if (entry.isDirectory()) return listRegistryFiles(filePath)
+      return /\.tsx?$/.test(entry.name) ? [filePath] : []
+    })
+}
+
+const registryContent = listRegistryFiles(registryDir)
+  .map((filePath) => fs.readFileSync(filePath, 'utf8'))
+  .join('\n')
 const { cases, statesRenderers } = parseRegistry(registryContent)
 
 for (const spec of specs) {

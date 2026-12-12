@@ -33,7 +33,8 @@ function ToggleGroup({ className, variant, size, ...props }: ToggleGroupProps) {
         className={cn(
           'flex items-center rounded-(--radius) border border-border',
           toggleGroupHeightClasses[size ?? 'default'],
-          variant === 'segmented' && 'bg-card-nested p-0.5 dark:bg-background *:data-[slot=toggle]:border-transparent *:data-[slot=toggle]:border [&>[data-slot=toggle][data-pressed]]:border-border',
+          variant === 'segmented' &&
+            'bg-card-nested p-0.5 dark:bg-background *:data-[slot=toggle]:border-transparent *:data-[slot=toggle]:border [&>[data-slot=toggle][data-pressed]]:border-border',
           variant === 'outline' && '*:data-[slot=toggle]:border-0',
           '*:data-[slot=toggle]:max-h-full',
           'data-[orientation=vertical]:flex-col data-[orientation=vertical]:h-auto',

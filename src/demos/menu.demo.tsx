@@ -35,7 +35,7 @@ import {
   DialogPortal,
   DialogTitle
 } from '@/components/ui/dialog'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 import { cn } from '@/lib/utils'
 
 function MenuTrigger<Payload = unknown>(props: React.ComponentProps<typeof BaseMenuTrigger<Payload>>) {

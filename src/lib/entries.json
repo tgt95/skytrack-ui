@@ -241,6 +241,7 @@
       "InlineEdit",
       "InlineEditInput",
       "InlineEditTrigger",
+      "InlineLoading",
       "Input",
       "InputAdornment",
       "Menu",
@@ -336,6 +337,7 @@
       "ResizableHandle",
       "ResizablePanel",
       "ResizablePanelGroup",
+      "ScrambledText",
       "ScrollArea",
       "ScrollAreaContent",
       "ScrollAreaCorner",
@@ -364,6 +366,7 @@
       "SelectValue",
       "selectTriggerVariants",
       "Separator",
+      "ShinyText",
       "SIDEBAR_KEYBOARD_SHORTCUT",
       "SIDEBAR_WIDTH",
       "SIDEBAR_WIDTH_ICON",
@@ -390,6 +393,7 @@
       "SidebarRail",
       "SidebarTrigger",
       "useSidebar",
+      "Skeleton",
       "Slider",
       "SliderControl",
       "SliderIndicator",
@@ -397,6 +401,7 @@
       "SliderThumb",
       "SliderTrack",
       "SliderValue",
+      "Spinner",
       "SplitButton",
       "SplitButtonAction",
       "SplitButtonTrigger",
@@ -411,6 +416,7 @@
       "TabsPanel",
       "TabsTab",
       "TabsTrigger",
+      "Textarea",
       "ToastAction",
       "ToastArrow",
       "ToastClose",
@@ -526,6 +532,8 @@
       "InlineEditInputProps",
       "InlineEditRootProps",
       "InlineEditTriggerProps",
+      "InlineLoadingProps",
+      "InlineLoadingStatus",
       "InputAdornmentProps",
       "InputProps",
       "MenuItemVariantProps",
@@ -541,13 +549,16 @@
       "ProgressStepIndicatorProps",
       "ProgressStepStatus",
       "ResizableHandleProps",
+      "ScrambledTextProps",
       "SearchProps",
       "SelectListProps",
       "SelectRootProps",
+      "ShinyTextProps",
       "SidebarMenuButtonProps",
       "SidebarMenuSubButtonProps",
       "SidebarProps",
       "SidebarProviderProps",
+      "SpinnerProps",
       "SplitButtonActionProps",
       "SplitButtonProps",
       "SplitButtonSize",
@@ -999,6 +1010,11 @@
       "types": ["InlineEditInputProps", "InlineEditRootProps", "InlineEditTriggerProps"],
       "prefix": "InlineEdit"
     },
+    "./inline-loading": {
+      "values": ["InlineLoading"],
+      "types": ["InlineLoadingProps", "InlineLoadingStatus"],
+      "prefix": "InlineLoading"
+    },
     "./input": {
       "values": ["Input", "InputAdornment"],
       "types": ["InputAdornmentProps", "InputProps"],
@@ -1157,6 +1173,11 @@
       "types": ["ResizableHandleProps"],
       "prefix": "Resizable"
     },
+    "./scrambled-text": {
+      "values": ["ScrambledText"],
+      "types": ["ScrambledTextProps"],
+      "prefix": "ScrambledText"
+    },
     "./scroll-area": {
       "values": [
         "ScrollArea",
@@ -1205,6 +1226,11 @@
       "types": [],
       "prefix": "Separator"
     },
+    "./shiny-text": {
+      "values": ["ShinyText"],
+      "types": ["ShinyTextProps"],
+      "prefix": "ShinyText"
+    },
     "./sidebar": {
       "values": [
         "SIDEBAR_KEYBOARD_SHORTCUT",
@@ -1237,6 +1263,11 @@
       "types": ["SidebarMenuButtonProps", "SidebarMenuSubButtonProps", "SidebarProps", "SidebarProviderProps"],
       "prefix": "Sidebar"
     },
+    "./skeleton": {
+      "values": ["Skeleton"],
+      "types": [],
+      "prefix": "Skeleton"
+    },
     "./slider": {
       "values": [
         "Slider",
@@ -1249,6 +1280,11 @@
       ],
       "types": [],
       "prefix": "Slider"
+    },
+    "./spinner": {
+      "values": ["Spinner"],
+      "types": ["SpinnerProps"],
+      "prefix": "Spinner"
     },
     "./split-button": {
       "values": ["SplitButton", "SplitButtonAction", "SplitButtonTrigger"],
@@ -1270,6 +1306,11 @@
       "values": ["Tabs", "TabsContent", "TabsIndicator", "TabsList", "TabsPanel", "TabsTab", "TabsTrigger"],
       "types": ["TabsIndicatorVariantProps", "TabsListVariantProps", "TabsTabVariantProps"],
       "prefix": "Tabs"
+    },
+    "./textarea": {
+      "values": ["Textarea"],
+      "types": [],
+      "prefix": "Textarea"
     },
     "./toast": {
       "values": [

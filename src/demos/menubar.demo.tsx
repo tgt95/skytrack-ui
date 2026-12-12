@@ -19,7 +19,7 @@ import {
   MenuSubmenuTrigger,
   MenuTrigger
 } from '@/components/ui/menu'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 /** Trigger styling for a menubar: flat, no border, sits inside the bar. */
 const barTrigger =

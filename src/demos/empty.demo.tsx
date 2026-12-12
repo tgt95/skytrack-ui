@@ -1,7 +1,7 @@
 import { MagnifyingGlassIcon, PlusIcon, CrosshairIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Empty, EmptyContent, EmptyDescription, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 const SIZES = [
   { size: 'sm', label: 'Small' },

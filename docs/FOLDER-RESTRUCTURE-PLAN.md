@@ -1,3 +1,7 @@
+# Superseded
+
+> **SUPERSEDED — 2026-12-11:** See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the current verified structure and maintenance rules; this plan records the earlier layout and counts.
+
 # Kế hoạch Tổ chức Source & Nâng cao Chất lượng (`skytrack-ui`) — v2
 
 **Trạng thái:** `EXECUTED` — Phase 0-6 hoàn tất ngày 2026-11-12. Phase 7 (tách file lớn), Phase 8 (smoke test 56 component) và Phase 9 (đóng gói/phát hành) tách thành task riêng. Báo cáo kết quả: `agents/task-work/T-441/verification.md`.

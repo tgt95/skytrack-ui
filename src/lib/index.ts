@@ -353,6 +353,7 @@ import {
   InlineEditRootProps,
   InlineEditTriggerProps
 } from '@/components/ui/inline-edit'
+import { InlineLoading, InlineLoadingProps, InlineLoadingStatus } from '@/components/ui/inline-loading'
 import { Input, InputAdornment, InputAdornmentProps, InputProps } from '@/components/ui/input'
 import {
   Menu,
@@ -458,6 +459,7 @@ import {
 } from '@/components/ui/progress-indicator'
 import { RadioGroup, RadioIndicator, RadioRoot } from '@/components/ui/radio'
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup, ResizableHandleProps } from '@/components/ui/resizable'
+import { ScrambledText, ScrambledTextProps } from '@/components/ui/scrambled-text'
 import {
   ScrollArea,
   ScrollAreaContent,
@@ -492,6 +494,7 @@ import {
   SelectRootProps
 } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
+import { ShinyText, ShinyTextProps } from '@/components/ui/shiny-text'
 import {
   SIDEBAR_KEYBOARD_SHORTCUT,
   SIDEBAR_WIDTH,
@@ -524,6 +527,7 @@ import {
   SidebarProps,
   SidebarProviderProps
 } from '@/components/ui/sidebar'
+import { Skeleton } from '@/components/ui/skeleton'
 import {
   Slider,
   SliderControl,
@@ -533,6 +537,7 @@ import {
   SliderTrack,
   SliderValue
 } from '@/components/ui/slider'
+import { Spinner, SpinnerProps } from '@/components/ui/spinner'
 import {
   SplitButton,
   SplitButtonAction,
@@ -556,6 +561,7 @@ import {
   TabsListVariantProps,
   TabsTabVariantProps
 } from '@/components/ui/tabs'
+import { Textarea } from '@/components/ui/textarea'
 import {
   ToastAction,
   ToastArrow,
@@ -842,6 +848,7 @@ export {
   InlineEdit,
   InlineEditInput,
   InlineEditTrigger,
+  InlineLoading,
   Input,
   InputAdornment,
   Menu,
@@ -937,6 +944,7 @@ export {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
+  ScrambledText,
   ScrollArea,
   ScrollAreaContent,
   ScrollAreaCorner,
@@ -965,6 +973,7 @@ export {
   SelectValue,
   selectTriggerVariants,
   Separator,
+  ShinyText,
   SIDEBAR_KEYBOARD_SHORTCUT,
   SIDEBAR_WIDTH,
   SIDEBAR_WIDTH_ICON,
@@ -991,6 +1000,7 @@ export {
   SidebarRail,
   SidebarTrigger,
   useSidebar,
+  Skeleton,
   Slider,
   SliderControl,
   SliderIndicator,
@@ -998,6 +1008,7 @@ export {
   SliderThumb,
   SliderTrack,
   SliderValue,
+  Spinner,
   SplitButton,
   SplitButtonAction,
   SplitButtonTrigger,
@@ -1012,6 +1023,7 @@ export {
   TabsPanel,
   TabsTab,
   TabsTrigger,
+  Textarea,
   ToastAction,
   ToastArrow,
   ToastClose,
@@ -1128,6 +1140,8 @@ export type {
   InlineEditInputProps,
   InlineEditRootProps,
   InlineEditTriggerProps,
+  InlineLoadingProps,
+  InlineLoadingStatus,
   InputAdornmentProps,
   InputProps,
   MenuItemVariantProps,
@@ -1143,13 +1157,16 @@ export type {
   ProgressStepIndicatorProps,
   ProgressStepStatus,
   ResizableHandleProps,
+  ScrambledTextProps,
   SearchProps,
   SelectListProps,
   SelectRootProps,
+  ShinyTextProps,
   SidebarMenuButtonProps,
   SidebarMenuSubButtonProps,
   SidebarProps,
   SidebarProviderProps,
+  SpinnerProps,
   SplitButtonActionProps,
   SplitButtonProps,
   SplitButtonSize,

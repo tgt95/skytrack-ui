@@ -31,9 +31,21 @@ import {
 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { CheckboxRoot } from '@/components/ui/checkbox'
-import { Empty, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
+import { Empty, EmptyMedia, EmptyTitle, EmptyDescription } from '@/components/ui/empty'
 import { RadioGroup, RadioRoot } from '@/components/ui/radio'
 import { Search } from '@/components/ui/search'
+import {
+  Select,
+  SelectIcon,
+  SelectItem,
+  SelectItemText,
+  SelectList,
+  SelectPopup,
+  SelectPortal,
+  SelectPositioner,
+  SelectTrigger,
+  SelectValue
+} from '@/components/ui/select'
 import {
   Menu,
   MenuCheckboxItem,
@@ -129,10 +141,12 @@ export type DataTableProps<TData extends RowData> = {
   emptyMessage?: React.ReactNode
   /** Render the current row range beneath the table. Defaults to true. */
   showRowCount?: boolean
+  /** Include the selected-row count in the footer. Defaults to true. */
+  showSelectedCountInFooter?: boolean
   className?: string
 }
 
-function DataTable<TData extends RowData>({
+function DataTable<TData extends RowData> ({
   columns,
   data,
   enableRowSelection = false,
@@ -151,6 +165,7 @@ function DataTable<TData extends RowData>({
   tableContainerClassName,
   emptyMessage = 'No results found.',
   showRowCount = true,
+  showSelectedCountInFooter = true,
   className
 }: DataTableProps<TData>) {
   const selectionName = React.useId()
@@ -168,6 +183,8 @@ function DataTable<TData extends RowData>({
   const pageRows = table.getRowModel().rows
   const rowCount = table.getRowCount()
   const pageIndex = table.state.pagination.pageIndex
+  const currentPageSize = table.state.pagination.pageSize
+  const pageSizeOptions = [...new Set([5, 10, 20, 50, 100, currentPageSize])].sort((a, b) => a - b)
   const firstRow = rowCount === 0 ? 0 : pageIndex * table.state.pagination.pageSize + 1
   const lastRow = rowCount === 0 ? 0 : firstRow + pageRows.length - 1
   const selectedRowId = Object.keys(table.state.rowSelection).find((rowId) => table.state.rowSelection[rowId]) ?? ''
@@ -210,7 +227,6 @@ function DataTable<TData extends RowData>({
     renderSearch(renderProps)
   ) : (
     <Search
-      size='sm'
       aria-label={searchPlaceholder}
       placeholder={searchPlaceholder}
       className='w-full sm:max-w-64'
@@ -224,7 +240,7 @@ function DataTable<TData extends RowData>({
     renderColumnVisibility(renderProps)
   ) : (
     <Menu>
-      <MenuTrigger render={<Button type='button' variant='outline' size='sm' disabled={loading} />}>
+      <MenuTrigger render={<Button type='button' variant='outline' disabled={loading} />}>
         <SlidersHorizontalIcon aria-hidden='true' />
         Columns
       </MenuTrigger>
@@ -284,7 +300,7 @@ function DataTable<TData extends RowData>({
           >
             <Empty size='sm' variant='simple' className='h-full justify-center'>
               <EmptyMedia icon={TableIcon} />
-              {typeof emptyMessage === 'string' ? <EmptyTitle>{emptyMessage}</EmptyTitle> : emptyMessage}
+              {typeof emptyMessage === 'string' ? <EmptyDescription>{emptyMessage}</EmptyDescription> : emptyMessage}
             </Empty>
           </td>
         </tr>
@@ -296,7 +312,7 @@ function DataTable<TData extends RowData>({
         <tr
           data-selected={row.getIsSelected() || undefined}
           className={cn(
-            'group border-b border-border last:border-0 bg-background transition-colors hover:bg-accent data-[selected=true]:bg-accent',
+            'group border-b border-border last:border-0 bg-background transition-colors hover:bg-accent/25 data-[selected=true]:bg-accent/75',
             striped && 'odd:bg-card-nested'
           )}
         >
@@ -417,14 +433,13 @@ function DataTable<TData extends RowData>({
                         cellSizeClasses[size],
                         alignmentClasses[align],
                         sorted && 'bg-accent text-foreground',
-                        header.column.getCanSort() && 'transition-colors hover:bg-accent'
+                        header.column.getCanSort() && 'cursor-pointer hover:bg-accent/25'
                       )}
                     >
                       {header.isPlaceholder ? null : header.column.getCanSort() ? (
                         <Button
                           type='button'
                           variant='ghost'
-                          size='sm'
                           className={cn(
                             'h-auto w-full cursor-pointer gap-1.5 p-0 !px-0 font-medium hover:bg-transparent hover:text-inherit focus-visible:underline',
                             sortButtonAlignmentClasses[align]
@@ -464,15 +479,46 @@ function DataTable<TData extends RowData>({
 
       {(showRowCount || loading || footerPagination != null) && (
         <div className='flex flex-wrap items-center justify-between gap-3'>
-          {loading ? (
-            <p role='status' className='whitespace-nowrap text-sm text-muted-foreground'>
-              Loading records…
-            </p>
-          ) : showRowCount ? (
-            <p className='whitespace-nowrap text-sm text-muted-foreground'>
-              {`Showing ${firstRow}–${lastRow} of ${rowCount} rows${enableRowSelection ? ` · ${Object.keys(table.state.rowSelection).length} selected` : ''}`}
-            </p>
-          ) : null}
+          <div className='flex flex-wrap items-center gap-x-2 gap-y-3'>
+            {!loading && footerPagination != null && (
+              <div className='flex items-center gap-2'>
+                <span className='whitespace-nowrap text-sm text-muted-foreground'>Rows per page</span>
+                <Select
+                  value={String(currentPageSize)}
+                  onValueChange={(value) => {
+                    if (value != null) table.setPageSize(Number(value))
+                  }}
+                >
+                  <SelectTrigger aria-label='Rows per page' className='w-auto min-w-16'>
+                    <SelectValue>{(value: string | null) => value ?? String(currentPageSize)}</SelectValue>
+                    <SelectIcon />
+                  </SelectTrigger>
+                  <SelectPortal>
+                    <SelectPositioner side='bottom' align='start' sideOffset={4}>
+                      <SelectPopup>
+                        <SelectList>
+                          {pageSizeOptions.map((size) => (
+                            <SelectItem key={size} value={String(size)}>
+                              <SelectItemText>{size}</SelectItemText>
+                            </SelectItem>
+                          ))}
+                        </SelectList>
+                      </SelectPopup>
+                    </SelectPositioner>
+                  </SelectPortal>
+                </Select>
+              </div>
+            )}
+            {!loading && showRowCount && (
+              <p className='whitespace-nowrap text-sm text-muted-foreground'>
+                {`of ${rowCount} rows${
+                  enableRowSelection && showSelectedCountInFooter
+                    ? ` · ${Object.keys(table.state.rowSelection).length} selected`
+                    : ''
+                }`}
+              </p>
+            )}
+          </div>
           {footerPagination}
         </div>
       )}

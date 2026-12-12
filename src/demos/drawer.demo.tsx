@@ -39,7 +39,7 @@ import {
   ScrollAreaThumb,
   ScrollAreaViewport
 } from '@/components/ui/scroll-area'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 const NAV_ITEMS = [
   { href: '#drawer', label: 'Overview' },

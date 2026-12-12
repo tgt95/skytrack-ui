@@ -9,7 +9,7 @@ import {
   AttachmentMedia,
   AttachmentTitle
 } from '@/components/ui/attachment'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 export const demo: DemoMeta = {
   id: 'attachment',

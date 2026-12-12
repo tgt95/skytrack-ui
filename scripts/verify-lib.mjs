@@ -225,7 +225,7 @@ for (const dir of [uiDir, libDir]) {
 }
 // cva configurations moved to src/lib are not wrapped in a cva()/cn() call, so the
 // span scanner above cannot see them. Harvest their class literals explicitly.
-for (const file of ['button-variants.ts', 'toggle-variants.ts']) {
+for (const file of ['variants/button-variants.ts', 'variants/toggle-variants.ts']) {
   const source = fs.readFileSync(path.join(libDir, file), 'utf8')
   for (const line of source.split('\n')) {
     const entry = /^\s{4,}'?([a-z0-9-]+)'?:\s*(?:"([^"\n]*)"|'([^'\n]*)')/.exec(line)

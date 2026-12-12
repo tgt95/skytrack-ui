@@ -3,7 +3,7 @@ import type { DateRange } from 'react-day-picker'
 import { Calendar } from '@/components/ui/calendar'
 import { DatePicker, DateRangePicker, DateWeekPicker } from '@/components/ui/date-picker'
 import { FieldDescription, FieldLabel, FieldRoot } from '@/components/ui/field'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 function DatePickerField() {
   const id = React.useId()

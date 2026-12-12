@@ -21,7 +21,7 @@ import {
   SidebarMenuButton,
   SidebarMenuBadge
 } from '@/components/ui/sidebar'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 export function MultiPaneShellMock() {
   const [selectedFolder, setSelectedFolder] = useState('inbox')

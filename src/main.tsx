@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import { App } from './showcase/App'
+import { App } from '@/workbench/routing/App'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

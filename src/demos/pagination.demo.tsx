@@ -37,9 +37,9 @@ import {
   PaginationNext,
   PaginationPrevious
 } from '@/components/ui/pagination'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
-function InteractivePagination() {
+function InteractivePagination () {
   const [page, setPage] = React.useState(2)
   const totalPages = 8
 
@@ -82,110 +82,73 @@ function InteractivePagination() {
   )
 }
 
-function TablePaginationExample() {
-  const [pageSize, setPageSize] = React.useState(5)
-
+function TablePaginationExample () {
   return (
-    <div className='w-full space-y-2'>
-      <p className='text-xs text-muted-foreground'>Sample mission records; pagination state stays in this preview.</p>
-      <DataTable
-        data={missionRecords}
-        columns={missionColumns}
-        getRowId={(record) => record.id}
-        pageSize={pageSize}
-        renderPagination={({ table }) => {
-          const pageCount = Math.max(table.getPageCount(), 1)
-          const pageIndex = Math.min(table.state.pagination.pageIndex, pageCount - 1)
-          return (
-            <div className='flex flex-wrap items-center justify-end gap-4'>
-              <div className='flex items-center gap-2'>
-                <span className='whitespace-nowrap text-sm text-muted-foreground'>Rows per page</span>
-                <Select
-                  value={String(pageSize)}
-                  onValueChange={(value) => {
-                    if (!value) return
-                    const nextPageSize = Number(value)
-                    setPageSize(nextPageSize)
-                    table.setPageSize(nextPageSize)
-                  }}
-                >
-                  <SelectTrigger aria-label='Rows per page' size='sm' className='w-28'>
-                    <SelectValue>{(value: string | null) => `${value ?? pageSize} rows`}</SelectValue>
-                    <SelectIcon>
-                      <CaretDownIcon aria-hidden='true' className='size-4' />
-                    </SelectIcon>
-                  </SelectTrigger>
-                  <SelectPortal>
-                    <SelectPositioner>
-                      <SelectPopup>
-                        <SelectList>
-                          {[5, 10].map((size) => (
-                            <SelectItem key={size} value={String(size)}>
-                              <SelectItemText>{size} rows</SelectItemText>
-                            </SelectItem>
-                          ))}
-                        </SelectList>
-                      </SelectPopup>
-                    </SelectPositioner>
-                  </SelectPortal>
-                </Select>
-              </div>
-              <div className='flex items-center gap-2'>
-                <Select
-                  value={String(pageIndex + 1)}
-                  onValueChange={(value) => value != null && table.setPageIndex(Number(value) - 1)}
-                >
-                  <SelectTrigger aria-label='Page' size='sm' className='w-28'>
-                    <SelectValue>{(value: string | null) => `Page ${value ?? pageIndex + 1}`}</SelectValue>
-                    <SelectIcon>
-                      <CaretDownIcon aria-hidden='true' className='size-4' />
-                    </SelectIcon>
-                  </SelectTrigger>
-                  <SelectPortal>
-                    <SelectPositioner>
-                      <SelectPopup>
-                        <SelectList>
-                          {Array.from({ length: pageCount }, (_, index) => (
-                            <SelectItem key={index} value={String(index + 1)}>
-                              <SelectItemText>{index + 1}</SelectItemText>
-                            </SelectItem>
-                          ))}
-                        </SelectList>
-                      </SelectPopup>
-                    </SelectPositioner>
-                  </SelectPortal>
-                </Select>
-                <span className='whitespace-nowrap text-sm text-muted-foreground'>of {pageCount}</span>
-              </div>
-              <Pagination aria-label='Table pages' className='mx-0 w-auto justify-end'>
-                <PaginationContent>
-                  <PaginationItem>
-                    <PaginationPrevious
-                      href='#'
-                      aria-disabled={!table.getCanPreviousPage()}
-                      onClick={(event) => {
-                        event.preventDefault()
-                        if (table.getCanPreviousPage()) table.previousPage()
-                      }}
-                    />
-                  </PaginationItem>
-                  <PaginationItem>
-                    <PaginationNext
-                      href='#'
-                      aria-disabled={!table.getCanNextPage()}
-                      onClick={(event) => {
-                        event.preventDefault()
-                        if (table.getCanNextPage()) table.nextPage()
-                      }}
-                    />
-                  </PaginationItem>
-                </PaginationContent>
-              </Pagination>
+    <DataTable
+      data={missionRecords}
+      columns={missionColumns}
+      getRowId={(record) => record.id}
+      pageSize={5}
+      renderPagination={({ table }) => {
+        const pageCount = Math.max(table.getPageCount(), 1)
+        const pageIndex = Math.min(table.state.pagination.pageIndex, pageCount - 1)
+        return (
+          <div className='flex flex-wrap items-center justify-end gap-4'>
+            <div className='flex items-center gap-2'>
+              <Select
+                value={String(pageIndex + 1)}
+                onValueChange={(value) => value != null && table.setPageIndex(Number(value) - 1)}
+              >
+                <SelectTrigger aria-label='Page' size='sm' className='w-28'>
+                  <SelectValue>{(value: string | null) => `Page ${value ?? pageIndex + 1}`}</SelectValue>
+                  <SelectIcon>
+                    <CaretDownIcon aria-hidden='true' className='size-4' />
+                  </SelectIcon>
+                </SelectTrigger>
+                <SelectPortal>
+                  <SelectPositioner>
+                    <SelectPopup>
+                      <SelectList>
+                        {Array.from({ length: pageCount }, (_, index) => (
+                          <SelectItem key={index} value={String(index + 1)}>
+                            <SelectItemText>{index + 1}</SelectItemText>
+                          </SelectItem>
+                        ))}
+                      </SelectList>
+                    </SelectPopup>
+                  </SelectPositioner>
+                </SelectPortal>
+              </Select>
+              <span className='whitespace-nowrap text-sm text-muted-foreground'>of {pageCount}</span>
             </div>
-          )
-        }}
-      />
-    </div>
+            <Pagination aria-label='Table pages' className='mx-0 w-auto justify-end'>
+              <PaginationContent>
+                <PaginationItem>
+                  <PaginationPrevious
+                    href='#'
+                    aria-disabled={!table.getCanPreviousPage()}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      if (table.getCanPreviousPage()) table.previousPage()
+                    }}
+                  />
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationNext
+                    href='#'
+                    aria-disabled={!table.getCanNextPage()}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      if (table.getCanNextPage()) table.nextPage()
+                    }}
+                  />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
+          </div>
+        )
+      }}
+    />
   )
 }
 

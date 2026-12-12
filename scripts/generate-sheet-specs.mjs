@@ -4,7 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 /**
- * Generates src/showcase/specs/component-specs.generated.json from component
+ * Generates src/workbench/data/component-specs/component-specs.generated.json from component
  * source. The JSON is the reviewable record of facts that must not be
  * hand-copied:
  *
@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const srcDir = path.join(root, 'src')
 const uiDir = path.join(srcDir, 'components/ui')
-const outputPath = path.join(root, 'src/showcase/specs/component-specs.generated.json')
+const outputPath = path.join(root, 'src/workbench/data/component-specs/component-specs.generated.json')
 
 /**
  * High-traffic components whose own props are generated now. Phase 4 renders

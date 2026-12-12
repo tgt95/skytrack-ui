@@ -2,7 +2,7 @@ import { useId, useRef, useState } from 'react'
 import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
 import { Button } from '@/components/ui/button'
 import { FieldRoot, FieldLabel } from '@/components/ui/field'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 const OTP_LENGTH = 6
 

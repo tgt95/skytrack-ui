@@ -49,7 +49,7 @@
   --accent-foreground: var(--color-neutral-900); /* #171717 | old: #171717 */
 
   --canvas: var(--color-neutral-100); /* #f5f5f5 | old: color-mix(in oklab, var(--muted) 50%, transparent) */
-  --card-nested: color-mix(in oklch, var(--muted) 55%, var(--card));
+  --card-nested: color-mix(in oklch, var(--muted) 35%, var(--card));
   --card-nested-foreground: var(--foreground);
   --border-strong: var(--color-neutral-500);
   --foreground-static: var(--color-neutral-950);
@@ -105,7 +105,7 @@
   --accent-foreground: var(--color-neutral-50); /* #fafafa | old: #fafafa */
 
   --canvas: color-mix(in oklab, var(--muted) 25%, var(--background) 100%);
-  --card-nested: color-mix(in oklch, var(--muted) 40%, var(--card));
+  --card-nested: color-mix(in oklch, var(--muted) 35%, var(--card));
   --card-nested-foreground: var(--foreground);
   --border-strong: var(--color-neutral-500);
   --foreground-static: var(--color-neutral-950);

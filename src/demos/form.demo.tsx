@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input'
 import { CheckboxRoot } from '@/components/ui/checkbox'
 import { RadioRoot, RadioGroup } from '@/components/ui/radio'
 import { Button } from '@/components/ui/button'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 /** Mimics a server response for the homepage field. */
 async function submitHomepage(value: string) {

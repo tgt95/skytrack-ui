@@ -30,7 +30,7 @@ import {
 import { Tabs, TabsList, TabsTab } from '@/components/ui/tabs'
 import { Meter, MeterTrack, MeterIndicator } from '@/components/ui/meter'
 import { DataTable, type DataTableColumnDef } from '@/components/ui/data-table'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 type VM = {
   id: string

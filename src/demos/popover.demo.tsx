@@ -16,7 +16,7 @@ import {
   type PopoverChangeEventDetails
 } from '@/components/ui/popover'
 import { cn } from '@/lib/utils'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 function NotificationsBody() {
   return (

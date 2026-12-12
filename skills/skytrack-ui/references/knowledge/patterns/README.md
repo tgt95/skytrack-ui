@@ -14,9 +14,9 @@ Current coverage: 26 patterns map to 106 use-case examples (85 interactive examp
 
 - [Pattern routing index](../PATTERN_ROUTING.md): choose one pattern by user need and verify provenance.
 - [Component routing index](../COMPONENT_ROUTING.md): verify candidate library components independently.
-- [Pattern catalog](../../../../../src/showcase/pattern-library/catalog.ts): canonical IDs, source status, use guidance, design decisions, implementation notes, and component shortlist.
-- [Pattern page content](../../../../../src/showcase/pattern-library/page-content.ts): canonical section copy, demo scenarios, teaching points, citations, and limits.
-- [Pattern demos](../../../../../src/showcase/pattern-library/demos.tsx): implemented local example behavior.
+- [Pattern catalog](../../../../../src/workbench/pages/patterns/catalog.ts): canonical IDs, source status, use guidance, design decisions, implementation notes, and component shortlist.
+- [Pattern page content](../../../../../src/workbench/pages/patterns/content/index.ts): canonical section copy, demo scenarios, teaching points, citations, and limits.
+- [Pattern demos](../../../../../src/workbench/pages/patterns/demos/index.tsx): implemented local example behavior.
 
 Each pattern guide combines a decision summary with the detailed maintained guidance and example map. Source status matters: community catalog-only entries do not have detailed maintained source guidance. Local demos are samples, not production services or policy.
 

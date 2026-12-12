@@ -22,7 +22,7 @@ CI (`.github/workflows/ci.yml`) runs exactly these, in order:
 | Step | Command | What it proves |
 |---|---|---|
 | 1 | `npm run typecheck` | `tsc -p tsconfig.json` over sources and stories |
-| 2 | `npm run lint` | UI practice rules (a11y, shared helpers, class names) + every component registered in `component-specs.ts` |
+| 2 | `npm run lint` | UI practice rules (a11y, shared helpers, class names) + every component registered in `src/workbench/data/component-specs/index.ts` |
 | 3 | `npm run guardrails` | file-size budgets, import cycles, layer boundaries, deep imports |
 | 4 | `npm run guardrails:selftest` | the guardrail checker still catches its own fixtures |
 | 5 | `npm test` | unit, behaviour, smoke and **axe-core a11y** suites |
@@ -33,7 +33,7 @@ CI (`.github/workflows/ci.yml`) runs exactly these, in order:
 
 Run them locally before pushing; do not merge on a red run. `npm test` is the only step that needs
 jsdom, and it carries the a11y gate — a new axe finding fails the run unless it is in
-`src/showcase/a11y-baseline.json`.
+`src/workbench/a11y-baseline.json`.
 
 ### The a11y baseline
 
@@ -64,7 +64,7 @@ jsdom, and it carries the a11y gate — a new axe finding fails the run unless i
 | Design guide copy | `npm run sync:guide` | writes into the workspace design guide; review the diff before committing |
 
 A component is only "shipped" when it has a demo (`src/demos/<id>.demo.tsx`), a generated story
-(`node scripts/generate-stories.mjs`), and a row in `src/showcase/specs/component-specs.ts`.
+(`node scripts/generate-stories.mjs`), and a row in `src/workbench/data/component-specs/index.ts`.
 Story pages are generated — never hand-edit `src/stories/*`.
 
 ## 4. Browser pass (B1)

@@ -2,7 +2,7 @@ import * as React from 'react'
 import { Popover as BasePopover } from '@base-ui/react/popover'
 import { cn } from '@/lib/utils'
 import { focusRing } from '@/lib/focus-ring'
-import { PopupArrowGlyph } from '@/lib/popup-arrow'
+import { PopupArrowGlyph } from '@/lib/dom/popup-arrow'
 
 /** Native Base UI props for `PopoverTrigger`; styling comes from the call site. */
 export type PopoverTriggerProps = React.ComponentProps<typeof BasePopover.Trigger>
@@ -93,11 +93,7 @@ function PopoverArrow({ className, children, ...props }: React.ComponentProps<ty
 
 function PopoverTitle({ className, ...props }: React.ComponentProps<typeof BasePopover.Title>) {
   return (
-    <BasePopover.Title
-      data-slot='popover-title'
-      className={cn('h6 text-popover-foreground', className)}
-      {...props}
-    />
+    <BasePopover.Title data-slot='popover-title' className={cn('h6 text-popover-foreground', className)} {...props} />
   )
 }
 

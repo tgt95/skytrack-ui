@@ -2,7 +2,7 @@
 
 > A placeholder for a region with no records, results, or content, with optional media and actions.
 
-- Package version: `0.1.5`
+- Package version: `0.1.6`
 - Public export: `skytrack-ui/empty`
 - Implementation: [`src/components/ui/empty.tsx`](../../../../../src/components/ui/empty.tsx)
 - Public type declaration: [`dist-lib/components/ui/empty.d.ts`](../../../../../dist-lib/components/ui/empty.d.ts)
@@ -39,7 +39,7 @@ export function EmptyExample() {
 
 Use Empty whenever a region that normally holds content has none and people need to understand the state or act on it. Typical cases: an empty result set after filtering, a first-run list with no records, a panel waiting for a connection, or a table body with zero rows.
 
-Do not use Empty for a failed request or validation error — use `skytrack-ui/alert` so the failure and recovery path stay explicit. Do not use it as a loading placeholder; render a skeleton or progress treatment instead. For adding files, use `skytrack-ui/dropzone`; Empty describes the absence of content, it does not accept input itself.
+Do not use Empty for a failed request or validation error — use `skytrack-ui/alert` so the failure and recovery path stay explicit. Do not use it as a loading placeholder; render Skeleton for content-shaped placeholders, Spinner for indeterminate activity, or Progress when completion can be measured. For adding files, use `skytrack-ui/dropzone`; Empty describes the absence of content, it does not accept input itself.
 
 - Keep one message per region; nest Empty only when a card and its inner list are genuinely separate regions.
 - Omit `EmptyContent` when there is no authorized or useful next step. A dead-end empty state should be honest rather than invent an action.

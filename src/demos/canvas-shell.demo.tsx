@@ -19,7 +19,7 @@ import { FieldRoot, FieldLabel, FieldControl } from '@/components/ui/field'
 import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from '@/components/ui/toolbar'
 import { Menubar } from '@/components/ui/menubar'
 import { Menu, MenuTrigger, MenuPortal, MenuPositioner, MenuPopup, MenuItem } from '@/components/ui/menu'
-import type { DemoMeta } from '@/showcase/demo'
+import type { DemoMeta } from '@/workbench/shared/demo'
 
 const barTrigger =
   'h-6 rounded-(--radius) border-0 bg-transparent px-2 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-foreground data-popup-open:bg-accent data-popup-open:text-accent-foreground cursor-pointer'

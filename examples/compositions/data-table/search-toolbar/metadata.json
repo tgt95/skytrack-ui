@@ -1,0 +1,9 @@
+{
+  "title": "Search and toolbar",
+  "variant": "1.0",
+  "primaryComponent": "DataTable",
+  "description": "A searchable table with a compact action toolbar.",
+  "skytrackUiVersion": "0.1.6",
+  "recipeId": "data-table-search-toolbar",
+  "artifacts": ["composition.json", "Example.tsx"]
+}
