@@ -1,0 +1,10 @@
+import{n as e}from"./rolldown-runtime-DkW27tQK.js";import{n as t}from"./iframe-Bx40zfsQ.js";import{a as n,o as r}from"./utils-CHIMYDs3.js";import{n as i,t as a}from"./shiny-text-CIF94tr5.js";var o,s;function c(){return(c=e((()=>{i(),o=t(),s={id:`shiny-text`,title:`Shiny Text`,description:`A soft highlight sweeps across text.`,group:`Text Effects`,variants:[{name:`Loop`,render:()=>(0,o.jsx)(a,{className:`text-2xl font-semibold`,children:`Flight planning`})},{name:`On hover`,render:()=>(0,o.jsx)(a,{trigger:`hover`,shineColor:`var(--primary)`,className:`cursor-default text-xl font-medium`,children:`Hover to reveal`})},{name:`On view`,render:()=>(0,o.jsx)(a,{trigger:`view`,speed:1.5,shineWidth:24,className:`text-lg`,children:`Appears when in view`})}]}})))()}var l,u,d,f,p,m;function h(){return(h=e((()=>{r(),c(),l=t(),u={title:`Text Effects/Shiny Text`,parameters:{docs:{description:{component:`A soft highlight sweeps across text.`}}}},d={name:`Loop`,render:()=>(0,l.jsx)(n,{name:`Loop`,children:s.variants[0].render()})},f={name:`On hover`,render:()=>(0,l.jsx)(n,{name:`On hover`,children:s.variants[1].render()})},p={name:`On view`,render:()=>(0,l.jsx)(n,{name:`On view`,children:s.variants[2].render()})},m=[`Loop`,`OnHover`,`OnView`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  name: 'Loop',
+  render: () => <VariantBlock name={'Loop'}>{demo.variants[0].render()}</VariantBlock>
+}`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  name: 'On hover',
+  render: () => <VariantBlock name={'On hover'}>{demo.variants[1].render()}</VariantBlock>
+}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  name: 'On view',
+  render: () => <VariantBlock name={'On view'}>{demo.variants[2].render()}</VariantBlock>
+}`,...p.parameters?.docs?.source}}}})))()}h();export{d as Loop,f as OnHover,p as OnView,m as __namedExportsOrder,u as default};

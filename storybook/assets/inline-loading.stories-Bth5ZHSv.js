@@ -1,0 +1,13 @@
+import{n as e}from"./rolldown-runtime-DkW27tQK.js";import{n as t}from"./iframe-Bx40zfsQ.js";import{a as n,o as r}from"./utils-CHIMYDs3.js";import{a as i,r as a,t as o}from"./alert-C0t7COds.js";import{n as s,t as c}from"./inline-loading-CdPnqALX.js";var l,u;function d(){return(d=e((()=>{i(),s(),l=t(),u={id:`inline-loading`,title:`Inline Loading`,description:`Local status feedback for short operations, with an optional completion state.`,group:`Data Display`,variants:[{name:`Active`,render:()=>(0,l.jsx)(c,{label:`Saving mission…`})},{name:`Finished`,render:()=>(0,l.jsx)(c,{status:`finished`,successLabel:`Mission saved`})},{name:`Inactive`,render:()=>(0,l.jsx)(c,{status:`inactive`,label:`Saving mission…`})},{name:`Error`,render:()=>(0,l.jsx)(o,{variant:`destructive`,role:`alert`,className:`w-full max-w-sm`,children:(0,l.jsx)(a,{children:`Mission save failed.`})})}]}})))()}var f,p,m,h,g,_,v;function y(){return(y=e((()=>{r(),d(),f=t(),p={title:`Data Display/Inline Loading`,parameters:{docs:{description:{component:`Local status feedback for short operations, with an optional completion state.`}}}},m={name:`Active`,render:()=>(0,f.jsx)(n,{name:`Active`,children:u.variants[0].render()})},h={name:`Finished`,render:()=>(0,f.jsx)(n,{name:`Finished`,children:u.variants[1].render()})},g={name:`Inactive`,render:()=>(0,f.jsx)(n,{name:`Inactive`,children:u.variants[2].render()})},_={name:`Error`,render:()=>(0,f.jsx)(n,{name:`Error`,children:u.variants[3].render()})},v=[`Active`,`Finished`,`Inactive`,`Error`],m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  name: 'Active',
+  render: () => <VariantBlock name={'Active'}>{demo.variants[0].render()}</VariantBlock>
+}`,...m.parameters?.docs?.source}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
+  name: 'Finished',
+  render: () => <VariantBlock name={'Finished'}>{demo.variants[1].render()}</VariantBlock>
+}`,...h.parameters?.docs?.source}}},g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
+  name: 'Inactive',
+  render: () => <VariantBlock name={'Inactive'}>{demo.variants[2].render()}</VariantBlock>
+}`,...g.parameters?.docs?.source}}},_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{
+  name: 'Error',
+  render: () => <VariantBlock name={'Error'}>{demo.variants[3].render()}</VariantBlock>
+}`,..._.parameters?.docs?.source}}}})))()}y();export{m as Active,_ as Error,h as Finished,g as Inactive,v as __namedExportsOrder,p as default};
