@@ -44,6 +44,9 @@ step(`showcase build -> site/ (base ${base})`, () => {
 
 step('write GitHub Pages SPA fallback', () => {
   fs.copyFileSync(path.join(outDir, 'index.html'), path.join(outDir, '404.html'))
+  const changelogDir = path.join(outDir, 'changelogs')
+  fs.mkdirSync(changelogDir, { recursive: true })
+  fs.copyFileSync(path.join(outDir, 'index.html'), path.join(changelogDir, 'index.html'))
 })
 
 step('storybook build -> site/storybook/', () => {
