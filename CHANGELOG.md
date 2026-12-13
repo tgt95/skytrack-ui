@@ -34,10 +34,12 @@ Cut the current section for a release with `npm run changelog:cut -- <version>`.
 ### Fixed
 
 - Support direct GitHub Pages routes <!-- commit:66db464 -->
+- Publish changelog route entrypoint <!-- commit:4c4271f -->
 
 ### Docs
 
 - Record foundations and token changes <!-- commit:40c9f37 -->
+- Record Pages route fix <!-- commit:17ff4e0 -->
 
 ## [0.1.6] - 2026-12-07
 
