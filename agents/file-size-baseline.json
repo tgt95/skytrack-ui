@@ -39,7 +39,6 @@
     "src/workbench/data/component-specs/component-specs.overrides.ts": 941,
     "src/workbench/pages/tools/token-browser.tsx": 430,
     "src/workbench/pages/tools/token-guide.tsx": 497,
-    "src/workbench/pages/foundations/foundations-tokens.tsx": 555,
     "src/workbench/pages/foundations/index.tsx": 547,
     "src/workbench/pages/home/hero/DroneBlueprintHero.tsx": 519,
     "src/workbench/pages/home/hero/drone-blueprint-scene.ts": 402

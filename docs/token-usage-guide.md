@@ -10,7 +10,7 @@ Short reference for choosing the right semantic token when designing or implemen
 | **Default surface / input fill** | `bg-background` | `--background` | Default `<body>` fill, `Dialog`, `Input`, `DataTable` rows (`#ffffff` Light, `#171717` Dark). |
 | **Primary container (L1)** | `bg-card` | `--card` | `Card`, panels, and L3 groups nested inside `bg-card-nested` (`#ffffff` Light, `#262626` Dark). |
 | **Floating overlay** | `bg-popover` | `--popover` | `Popover`, `Menu`, `Select`, `Combobox`, `Command` popups. |
-| **Nested panel inside Card (L2)** | `bg-card-nested` | `--card-nested` | Secondary group inside a `Card` (`~#fafafa` Light, `~#303030` Dark). Pair with `text-card-nested-foreground`. |
+| **Nested panel inside Card (L2)** | `bg-card-nested` | `--card-nested` | Secondary group inside a `Card` (`~#fafafa` Light, `~#303030` Dark). Pair with `text-foreground`. |
 | **Interactive hover / highlight** | `hover:bg-accent`, `bg-accent` | `--accent` | Foreground-tinted alpha overlay (7% Light, 10% Dark) for `Menu`, `Select`, `Command`, ghost `Button`, and nested row hover/selection across `bg-canvas`, `bg-card`, `bg-card-nested`, and `bg-muted`. Pair with `text-accent-foreground`. |
 | **Secondary fill (chip / button)** | `bg-secondary` | `--secondary` | Secondary `Button`, `ComboboxChip`, active tab pill (`#e5e5e5` Light, `#404040` Dark). Pair with `text-secondary-foreground`. |
 | **Subdued track / header fill** | `bg-muted` | `--muted` | `Slider` / `Progress` / `Meter` / `Switch` tracks, table `<thead>`, skeletons. Pair with `text-muted-foreground`. |
@@ -33,7 +33,7 @@ SkyTrack UI combines Shadcn semantic roles with Carbon-inspired alternating dept
 ```text
 L0  bg-canvas           (page background behind cards)
 └─ L1  bg-card          (primary module / Card + border-border)
-   └─ L2  bg-card-nested      (nested group + text-card-nested-foreground)
+   └─ L2  bg-card-nested      (nested group + text-foreground)
       │   ├─ interactive rows: hover:bg-accent / bg-accent (alpha overlay)
       │   └─ secondary chips/buttons: bg-secondary (stays distinct above L2)
       └─ L3  bg-card          (deep group flips back to Card; place Inputs on bg-card-nested)
@@ -43,7 +43,7 @@ L0  bg-canvas           (page background behind cards)
 <main className='bg-canvas p-6'>
   <Card>
     <CardContent className='flex flex-col gap-4'>
-      <div className='rounded-(--radius) border border-border bg-card-nested p-4 text-card-nested-foreground'>
+      <div className='rounded-(--radius) border border-border bg-card-nested p-4 text-foreground'>
         <button className='rounded-(--radius) px-2.5 py-1.5 hover:bg-accent hover:text-accent-foreground'>
           Nested item
         </button>

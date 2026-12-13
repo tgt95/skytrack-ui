@@ -19,6 +19,7 @@ import * as React from 'react'
 export const actionsSpecimens: Record<string, ComponentSpecimens> = {
   card: {
     size: (value) => <CardSpecimen size={value} />,
+    'title size': (value) => <CardSpecimen titleSize={value} />,
     states: (state) => <CardSpecimen state={state} />
   },
   button: {

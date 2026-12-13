@@ -271,7 +271,7 @@ function parseImports(source, fromFile) {
 /** name -> type text, for `type X = ...` declarations (exported or not). */
 function parseTypeAliases(source) {
   const aliases = new Map()
-  const re = /(?:export\s+)?type\s+([A-Za-z_$][\w$]*)\s*=\s*/g
+  const re = /(?:export\s+)?type\s+([A-Za-z_$][\w$]*)(?:\s*<[^>]*>)?\s*=\s*/g
   let m
   while ((m = re.exec(source))) {
     const start = m.index + m[0].length
@@ -585,6 +585,11 @@ function expandPropsType(typeText, fromFile, followImportedAliases = true) {
       }
       if (/^(React\.)?ComponentProps\s*</.test(part)) continue
       if (/^(Partial|Record|Array|NonNullable|React\.)</.test(part)) continue
+      const genericAlias = part.match(/^([A-Za-z_$][\w$]*)\s*<[\s\S]*>$/)
+      if (genericAlias) {
+        resolveAlias(genericAlias[1], file, depth + 1, targetProps, targetAxes)
+        continue
+      }
       if (/^[A-Za-z_$][\w$]*$/.test(part)) {
         resolveAlias(part, file, depth + 1, targetProps, targetAxes)
       }
@@ -807,11 +812,12 @@ function collectComponentAxes(fileName) {
       }
     }
 
-    for (const [name, value] of collectParamDefaults(component.paramsText)) {
+    const partDefaults = collectParamDefaults(component.paramsText)
+    for (const [name, value] of partDefaults) {
       if (!defaults.has(name)) defaults.set(name, value)
     }
 
-    parts.push({ name: component.name, axes: partAxes })
+    parts.push({ name: component.name, axes: partAxes, defaults: partDefaults })
   }
 
   return { source: code, axes, parts, defaults }
@@ -864,8 +870,11 @@ function parseBracketed(text, keyword) {
 
 /** Generated axis candidates for one component, keyed by candidate name. */
 function generatedAxisValues(id, axisName) {
+  const [partName, candidateName] = axisName.includes('.') ? axisName.split('.', 2) : [undefined, axisName]
   const parts = generated.components[id]?.parts ?? []
-  return parts.flatMap((part) => part.axisCandidates.filter((candidate) => candidate.name === axisName))
+  return parts
+    .filter((part) => !partName || part.name === partName)
+    .flatMap((part) => part.axisCandidates.filter((candidate) => candidate.name === candidateName))
 }
 
 function parseAxes(axisText, id) {
@@ -1085,15 +1094,24 @@ for (const id of componentFiles) {
     if (declared.source) {
       // Explicit mapping. Own component first, then any component that defines
       // the named axis (e.g. a popover trigger variant is Button's variant).
-      const own = ownPartAxis(declared.source, declaredValues)
-      if (own) counterpart = { name: declared.source, values: own.entry.values, part: own.part }
-      else {
-        const ownFlat = collected.axes.get(declared.source)
+      const [sourcePart, sourceAxis] = declared.source.includes('.')
+        ? declared.source.split('.', 2)
+        : [undefined, declared.source]
+      const own = sourcePart
+        ? (() => {
+            const part = collected.parts.find((entry) => entry.name === sourcePart)
+            const entry = part?.axes.get(sourceAxis)
+            return entry ? { part: sourcePart, entry } : null
+          })()
+        : ownPartAxis(sourceAxis, declaredValues)
+      if (own) counterpart = { name: sourceAxis, values: own.entry.values, part: own.part }
+      else if (!sourcePart) {
+        const ownFlat = collected.axes.get(sourceAxis)
         if (ownFlat) counterpart = { name: declared.source, values: ownFlat.values }
         else {
-          const candidates = globalAxes.get(declared.source) ?? []
+          const candidates = globalAxes.get(sourceAxis) ?? []
           const pick = candidates.find((candidate) => valueSetsEqual(candidate.values, declaredValues)) ?? candidates[0]
-          if (pick) counterpart = { name: declared.source, values: pick.values, cross: true, part: pick.id }
+          if (pick) counterpart = { name: sourceAxis, values: pick.values, cross: true, part: pick.id }
           else {
             fail(`${id}: axis "${declared.name}" declares source "${declared.source}" that no component source defines`)
             continue
@@ -1163,7 +1181,10 @@ for (const id of componentFiles) {
     }
 
     if (!counterpart.cross) {
-      const sourceDefault = collected.defaults.get(counterpart.name)
+      const sourceDefault = counterpart.part != null
+        ? collected.parts.find((part) => part.name === counterpart.part)?.defaults.get(counterpart.name) ??
+          collected.defaults.get(counterpart.name)
+        : collected.defaults.get(counterpart.name)
       if (sourceDefault != null && declared.default != null && declared.default !== sourceDefault) {
         fail(
           `${id}: axis "${declared.name}" default "${declared.default}" does not match source default "${sourceDefault}"`

@@ -56,7 +56,7 @@ export function OverviewDashboard() {
               <div className='h1'>32.04</div>
             </div>
           </div>
-          <div className='flex flex-col bg-card-nested px-4 py-3 text-sm text-card-nested-foreground'>
+          <div className='flex flex-col bg-card-nested px-4 py-3 text-sm text-foreground'>
             <div className='flex items-center justify-between py-1'>
               <span className='text-muted-foreground'>Net Royalties</span>
               <span className='font-medium tabular-nums'>$0.00</span>

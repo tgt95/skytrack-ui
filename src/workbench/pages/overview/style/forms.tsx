@@ -1,4 +1,4 @@
-import { ArrowRightIcon, LockKeyIcon, WarningCircleIcon, XIcon } from '@phosphor-icons/react'
+import { LockKeyIcon, WarningCircleIcon, XIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { FieldRoot, FieldLabel } from '@/components/ui/field'
@@ -14,22 +14,28 @@ import {
   CardHeading,
   CardToolbar
 } from '@/components/ui/card'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { MiniSelect, PseudoQr } from '@/workbench/pages/overview/style/primitives'
 
-export function FormsSection() {
+export function FormsSection () {
   return (
     <>
       {/* Account access */}
-      <Card as='div' aria-labelledby='account-access-title' className='relative h-full p-6'>
+      <Card>
         <CardHeader>
           <CardHeading>
-            <CardTitle size='h5' id='account-access-title' className='heading'>
-              Account Access
-            </CardTitle>
+            <CardTitle>Account Access</CardTitle>
           </CardHeading>
           <CardDescription>Update your credentials or re-authenticate.</CardDescription>
         </CardHeader>
-        <CardContent className='flex flex-col gap-4'>
+        <CardContent className='flex flex-col gap-6'>
+          <Alert variant='destructive'>
+            <WarningCircleIcon className='size-5 shrink-0' aria-hidden='true' />
+            <div className='grid gap-1 w-full'>
+              <AlertTitle>Danger Zone</AlertTitle>
+              <AlertDescription>Archive account and remove catalog</AlertDescription>
+            </div>
+          </Alert>
           <FieldRoot>
             <FieldLabel>Email Address</FieldLabel>
             <Input type='email' defaultValue='artist@studio.inc' />
@@ -46,14 +52,6 @@ export function FormsSection() {
           <Button className='w-full'>
             <LockKeyIcon aria-hidden='true' /> Update Security
           </Button>
-          <a href='#danger' className='flex items-center gap-3 border border-border p-3 text-sm hover:bg-accent'>
-            <WarningCircleIcon aria-hidden='true' className='size-4 shrink-0 text-destructive' />
-            <span>
-              <span className='block font-medium'>Danger Zone</span>
-              <span className='block text-muted-foreground'>Archive account and remove catalog</span>
-            </span>
-            <ArrowRightIcon aria-hidden='true' className='ml-auto size-4' />
-          </a>
         </CardContent>
       </Card>
 

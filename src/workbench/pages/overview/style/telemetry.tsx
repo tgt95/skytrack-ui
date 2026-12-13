@@ -10,7 +10,6 @@ import {
   CardToolbar
 } from '@/components/ui/card'
 import { TrafficChart, publicAssetUrl } from '@/workbench/pages/overview/style/primitives'
-import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack } from '@/components/ui/slider'
 
 export function TelemetrySection() {
   return (
@@ -132,14 +131,6 @@ export function TelemetrySection() {
             <div className='absolute bottom-1 left-1 flex items-start gap-2 rounded-(--radius) border border-border px-3 py-2 bg-background/75 dark:bg-background/70 backdrop-blur-xs'>
               {/* Main telemetry row: ROLL/PITCH/YAW/ALT/SPEED + Battery */}
               <div className='flex items-center gap-3 text-xs text-muted-foreground'>
-                <Slider defaultValue={62} className='w-30'>
-                  <SliderControl>
-                    <SliderTrack>
-                      <SliderIndicator />
-                      <SliderThumb aria-label='Sample value' />
-                    </SliderTrack>
-                  </SliderControl>
-                </Slider>
                 <span className='flex items-center gap-1'>
                   <span className='sub-heading'>ROLL</span>
                   <span className='text-foreground'>0.0°</span>

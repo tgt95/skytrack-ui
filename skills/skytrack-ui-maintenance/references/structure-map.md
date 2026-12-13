@@ -7,7 +7,7 @@ src/main.tsx                         -> workbench/routing/App
 src/index.css                        theme entry
 src/components/ui/                   reusable component modules and public subpaths
 src/lib/                             public barrel, helpers, color/date/dom/variants
-src/styles/                          brand.css, primitive.css, shared-tokens.css
+archived/styles/                     brand.css, primitive.css, shared-tokens.css (reference only; do not import)
 src/demos/                           demo modules
 src/stories/                         generated Storybook stories
 src/workbench/shell/                 registry, shared navigation and headers

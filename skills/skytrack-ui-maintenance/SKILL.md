@@ -15,6 +15,7 @@ Use this skill for package structure changes, import-boundary fixes, generated p
 2. Use `@/` aliases for source imports and `@root/` for package-root assets. Keep `import.meta.glob` patterns relative as described in [import policy](references/import-policy.md).
 3. Keep one writer per path. Coordinate before another worker edits a path you own.
 4. In the Sheet specimen registry, keep each family's axis/state catalog and configured renderer together in `registry/families/<family>.tsx`; the root registry composes families. `npm run guardrails` rejects the old parallel `catalog/` and `dispatch/` trees.
+5. Treat `archived/` as reference-only. Do not import archived files into active source; keep active theme tokens in `src/index.css`.
 
 ## Work loop
 

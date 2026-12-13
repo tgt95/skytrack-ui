@@ -67,7 +67,7 @@ function CardDescription({ className, ...props }: CardDescriptionProps) {
   return (
     <div
       data-slot='card-description'
-      className={cn('mt-0.5 line-clamp-1 text-sm text-muted-foreground group-data-[size=lg]/card:text-base', className)}
+      className={cn('mt-0 line-clamp-1 text-sm text-muted-foreground', className)}
       {...props}
     />
   )

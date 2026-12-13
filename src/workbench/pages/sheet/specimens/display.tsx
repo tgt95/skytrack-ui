@@ -358,7 +358,7 @@ export function EmptySpecimen({ variant = 'default', size = 'default' }: { varia
 
 /* -------------------------------------------------------------------- Card */
 
-export function CardSpecimen({ size = 'md', state = 'standard' }: { size?: string; state?: string }) {
+export function CardSpecimen({ size = 'md', titleSize = 'h3', state = 'standard' }: { size?: string; titleSize?: string; state?: string }) {
   const titleId = React.useId()
   const isLong = state === 'long text clamping'
   const showDescription = state !== 'without description'
@@ -373,7 +373,7 @@ export function CardSpecimen({ size = 'md', state = 'standard' }: { size?: strin
     >
       <CardHeader>
         <CardHeading>
-          <CardTitle size='h3' id={titleId}>
+          <CardTitle size={titleSize as React.ComponentProps<typeof CardTitle>['size']} id={titleId}>
             {isLong ? 'A longer card title that stays on one line' : 'Mission summary'}
           </CardTitle>
           {showToolbar && (

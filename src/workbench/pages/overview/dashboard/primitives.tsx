@@ -165,12 +165,12 @@ export function ContributionCard() {
           </div>
         </div>
         <div className='grid grid-cols-2 gap-3'>
-          <div className='bg-card-nested p-4 text-card-nested-foreground'>
+          <div className='bg-card-nested p-4 text-foreground'>
             <div className='text-sm sub-heading'>Upcoming</div>
             <div className='mt-1 text-lg font-semibold'>May 25, 2024</div>
             <div className='text-sm text-muted-foreground'>$1,000 scheduled</div>
           </div>
-          <div className='bg-card-nested p-4 text-card-nested-foreground'>
+          <div className='bg-card-nested p-4 text-foreground'>
             <div className='text-sm sub-heading'>Auto-save plan</div>
             <div className='mt-1 text-lg font-semibold'>Accelerated</div>
             <div className='text-sm text-muted-foreground'>Recurring weekly</div>
@@ -287,7 +287,7 @@ export function SavingsCard() {
       </CardHeader>
 
       <CardContent className='flex flex-col gap-4'>
-        <div className='bg-card-nested p-6 text-card-nested-foreground'>
+        <div className='bg-card-nested p-6 text-foreground'>
           <div className='text-sm sub-heading mb-1'>Retirement</div>
           <div className='h2'>$420,000</div>
           <Progress value={65} className='mt-3'>
@@ -300,7 +300,7 @@ export function SavingsCard() {
             <span className='font-medium'>$273,000</span>
           </div>
         </div>
-        <div className='bg-card-nested p-6 text-card-nested-foreground'>
+        <div className='bg-card-nested p-6 text-foreground'>
           <div className='text-sm sub-heading mb-1'>Real estate</div>
           <div className='h2'>$85,000</div>
           <Progress value={32} className='mt-3'>

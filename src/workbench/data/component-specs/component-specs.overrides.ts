@@ -848,7 +848,10 @@ export const SPEC_OVERRIDES: ComponentSpecOverride[] = [
     id: 'card',
     title: 'Card',
     group: 'Layout',
-    axes: [{ name: 'size', from: 'size' }],
+    axes: [
+      { name: 'size', from: 'Card.size' },
+      { name: 'title size', from: 'CardTitle.size', source: 'CardTitle.size' }
+    ],
     states: [
       'standard',
       'without description',

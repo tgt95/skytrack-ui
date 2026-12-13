@@ -1,6 +1,4 @@
 import { ArrowRightIcon } from '@phosphor-icons/react'
-import { Button } from '@/components/ui/button'
-import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { Separator } from '@/components/ui/separator'
 import { Badge } from '@/components/ui/badge'
 import {
@@ -12,96 +10,10 @@ import {
   CardTitle,
   CardToolbar
 } from '@/components/ui/card'
-import { PseudoQr, BarcodeMark, miniProA8mini, publicAssetUrl } from '@/workbench/pages/overview/style/primitives'
+import { BarcodeMark, miniProA8mini } from '@/workbench/pages/overview/style/primitives'
+export { FlightCrewProfileCard as PreviewStyle0 } from '@/workbench/shared/flight-crew-profile-card'
 
-export function PreviewStyle0() {
-  return (
-    <Card as='div' aria-labelledby='flight-crew-title' className='relative h-full p-6 lg:col-span-2 xl:col-span-1'>
-      <CardHeader className='border-b border-border pb-3'>
-        <CardHeading>
-          <CardTitle size='h5' id='flight-crew-title' className='sub-heading text-foreground'>
-            FLIGHT CREW
-          </CardTitle>
-          <CardToolbar aria-label='Crew profile'>
-            <span className='text-xs sub-heading'>PROFILE 01</span>
-          </CardToolbar>
-        </CardHeading>
-      </CardHeader>
-      <CardContent className='flex flex-col gap-4'>
-        <div className='grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4'>
-          <div className='space-y-3'>
-            <Avatar className='size-32 rounded-(--radius) border-border border bg-muted text-2xl [clip-path:polygon(0_0,100%_0,100%_calc(100%-16px),calc(100%-16px)_100%,0_100%)]'>
-              <AvatarImage src={publicAssetUrl('images/lineart-avatar-1.png')} />
-              <svg
-                aria-hidden='true'
-                className='pointer-events-none absolute bottom-0 right-0 z-10 overflow-visible'
-                width='16'
-                height='16'
-                viewBox='0 0 16 16'
-              >
-                <path
-                  d='M0 16 16 0'
-                  fill='none'
-                  stroke='var(--border)'
-                  strokeWidth='1'
-                  vectorEffect='non-scaling-stroke'
-                />
-              </svg>
-            </Avatar>
-            <div className='flex flex-col gap-2'>
-              <div>
-                <h2 className='h2'>Sky-001</h2>
-                <p className='text-xs sub-heading mt-1'>Robotic Flight System</p>
-              </div>
-              <p className='text-sm'>SkyTrack Research Labs, VN</p>
-            </div>
-          </div>
-          <div className='flex flex-col justify-between min-h-0 h-full text-center'>
-            <Badge status='processing' count='ACTIVE NOW' />
-            <div className='mt-auto'>
-              <div className='text-7xl heading'>04</div>
-              <p className='mt-2 text-xs text-muted-foreground'>Missions today</p>
-            </div>
-          </div>
-        </div>
-        <Separator />
-        <div className='space-y-2'>
-          <p className='text-xs sub-heading'>About</p>
-          <p className='max-w-72 text-sm leading-5'>
-            Mapping coastlines and infrastructure with careful, repeatable flight plans.
-          </p>
-        </div>
-        <div className='flex flex-wrap items-center gap-2'>
-          <Badge variant='outline' count='Survey' />
-          <Badge variant='outline' count='Mapping' />
-          <Badge variant='outline' count='Inspection' />
-        </div>
-        <div className='flex items-center justify-between gap-4 p-3 -mx-2 bg-card-nested text-card-nested-foreground'>
-          <div className='space-y-2'>
-            <div className='flex flex-col gap-1'>
-              <p className='text-xs sub-heading'>Connect crew</p>
-              <p className='text-sm text-foreground'>Scan to open Sky-001&apos;s field card.</p>
-            </div>
-            <Button variant='outline'>View profile</Button>
-          </div>
-          <PseudoQr size={76} />
-        </div>
-        <div className='grid grid-cols-2 divide-x divide-border pt-3'>
-          <div className='pr-4'>
-            <p className='text-xs sub-heading'>Flights</p>
-            <p className='h2 mt-1 tabular-nums'>23</p>
-          </div>
-          <div className='pl-4'>
-            <p className='text-xs sub-heading'>Missions</p>
-            <p className='h2 mt-1 tabular-nums'>07</p>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  )
-}
-
-export function PreviewStyle2() {
+export function PreviewStyle2 () {
   return (
     <Card as='div' aria-labelledby='boarding-pass-title' className='relative h-full p-6 lg:col-span-2'>
       <CardHeader className='border-b border-border pb-4'>
@@ -171,22 +83,16 @@ export function PreviewStyle2() {
   )
 }
 
-export function PreviewStyle1() {
+export function PreviewStyle1 () {
   return (
     <Card
       as='div'
       aria-labelledby='vehicle-feature-title'
       className='relative h-full lg:col-span-2 xl:col-span-2 gap-0 p-0'
     >
-      <CardHeader className='border-b border-border p-6 pb-3'>
-        <CardHeading>
-          <CardTitle size='h5' id='vehicle-feature-title' className='sub-heading text-foreground'>
-            Unmanned Aerial Vehicle
-          </CardTitle>
-          <CardToolbar aria-label='Publication date'>
-            <span className='text-xs sub-heading'>Oct 25, 2026</span>
-          </CardToolbar>
-        </CardHeading>
+      <CardHeader className='border-b border-border p-6 flex flex-row justify-between gap-4'>
+        <span className='text-xs sub-heading'>Unmanned Aerial Vehicle</span>
+        <span className='text-xs sub-heading'>Oct 25, 2026</span>
       </CardHeader>
       <CardContent className='h-full p-0!'>
         <div className='grid gap-0 sm:grid-cols-[minmax(0,1fr)_12rem] min-h-0 h-full'>
@@ -226,7 +132,7 @@ export function PreviewStyle1() {
   )
 }
 
-export function PreviewStyle3() {
+export function PreviewStyle3 () {
   return (
     <Card as='div' aria-labelledby='design-principles-title' className='relative h-full p-6 lg:col-span-2 p-0! gap-0!'>
       <CardHeader className='p-6'>

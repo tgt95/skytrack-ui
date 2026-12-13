@@ -844,17 +844,24 @@
         },
         {
           "name": "CardTitle",
-          "description": "Title slot. Defaults to a div; `as` selects a semantic element. Supply visual styles via className.",
+          "description": "Title slot. Defaults to h4 typography and always renders as a div.",
           "passThrough": true,
           "inherited": "ComponentProps (Base UI pass-through, not expanded)",
-          "axisCandidates": [],
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["h1", "h2", "h3", "h4", "h5", "h6"],
+              "default": "h4",
+              "origin": "props"
+            }
+          ],
           "props": [
             {
-              "name": "as",
-              "type": "CardTitleElement",
-              "default": null,
+              "name": "size",
+              "type": "CardTitleSize",
+              "default": "h4",
               "required": false,
-              "description": null
+              "description": "Typography class; the title always renders as a div."
             }
           ]
         },

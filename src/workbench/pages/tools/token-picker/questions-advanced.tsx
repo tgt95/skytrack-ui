@@ -43,7 +43,7 @@ export const ADVANCED_QUESTIONS: Record<string, PickerQuestion> = {
             scope: 'Web only',
             summary: 'Intermediate surface step between --card and --secondary (#fafafa Light, #303030 Dark).',
             swatchClass: 'bg-card-nested',
-            pairWith: 'text-card-nested-foreground + border border-border',
+            pairWith: 'text-foreground + border border-border',
             dont: 'Avoid opaque bg-muted for L2 containers in Dark mode if they hold bg-secondary buttons or chips.'
           },
           {

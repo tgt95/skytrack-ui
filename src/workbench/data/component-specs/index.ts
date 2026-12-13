@@ -23,13 +23,14 @@ export type Axis = {
   default?: string
   /**
    * Generated axis candidate to take `values` and `default` from, e.g.
-   * `trigger variant` -> `variant`. Omit for curated axes that source cannot
-   * express (a composed part, an interaction state, or a curated subset).
+   * `trigger variant` -> `variant` or `CardTitle.size` for a named part.
+   * Omit for curated axes that source cannot express.
    */
   from?: string
   /**
    * Source axis this one maps to when the display name differs, e.g.
-   * `trigger variant` -> `variant`. Omit when the names already match.
+   * `trigger variant` -> `variant` or `title size` -> `CardTitle.size`.
+   * Omit when the names already match.
    */
   source?: string
   /** Why this axis cannot be derived from component source (guard escape hatch). */
@@ -100,9 +101,10 @@ function resolveAxis(componentId: string, axis: AxisOverride): Axis {
   if (!component) {
     throw new Error(`component-specs: no generated data for "${componentId}"`)
   }
-  const candidates = component.parts.flatMap((part) =>
-    part.axisCandidates.filter((candidate) => candidate.name === axis.from)
-  )
+  const [partName, axisName] = axis.from.includes('.') ? axis.from.split('.', 2) : [undefined, axis.from]
+  const candidates = component.parts
+    .filter((part) => !partName || part.name === partName)
+    .flatMap((part) => part.axisCandidates.filter((candidate) => candidate.name === axisName))
   if (candidates.length === 0) {
     throw new Error(`component-specs: ${componentId} axis "${axis.name}" needs generated "${axis.from}"`)
   }

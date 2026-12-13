@@ -141,7 +141,8 @@ export function readCompositionsPageFromUrl(): boolean {
 }
 
 export function readFoundationPageFromUrl(): FoundationPage {
-  return currentRoutePath() === '/foundations/color' ? 'color' : 'tokens'
+  const path = currentRoutePath()
+  return path === '/foundations/color' ? 'color' : 'tokens'
 }
 
 export function readFoundationTokensTabFromUrl(): FoundationTokensTab {

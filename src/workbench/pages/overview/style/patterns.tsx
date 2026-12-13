@@ -195,7 +195,7 @@ export function PatternsSection() {
           ))}
           <div
             role='alert'
-            className='border border-border bg-card-nested px-3 py-2 text-sm text-card-nested-foreground'
+            className='border border-border bg-card-nested px-3 py-2 text-sm text-foreground'
           >
             Pro teams get $100 in trial credit for 2 weeks after activation.
           </div>

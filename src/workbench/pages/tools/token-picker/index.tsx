@@ -158,7 +158,7 @@ export function TokenPicker({ onBackToTools }: { onBackToTools?: () => void }) {
                     {results.map((rec) => (
                       <div
                         key={rec.id}
-                        className='flex flex-col gap-4 rounded-(--radius) border border-border bg-card-nested p-4 text-card-nested-foreground'
+                        className='flex flex-col gap-4 rounded-(--radius) border border-border bg-card-nested p-4 text-foreground'
                       >
                         <div className='flex flex-wrap items-center justify-between gap-2'>
                           <h2 className='text-base font-medium text-foreground'>{rec.title}</h2>

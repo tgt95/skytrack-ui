@@ -20,7 +20,7 @@ Use these examples when a screen needs reusable groupings of SkyTrack UI compone
 
 - Page/shell canvas: `bg-canvas` (L0).
 - Primary card/module: `bg-card` (L1).
-- Nested group: `bg-card-nested` with `text-card-nested-foreground` (L2).
+- Nested group: `bg-card-nested` with `text-foreground` (L2).
 - Deep group: alternate back to `bg-card` (L3).
 - Choose card surfaces by meaningful module, state, or independent action; use semantic sections/headings or Fieldset first for smaller groups.
 - Group content by relationship before spacing: related status, progress, and supporting copy share a wrapper and use a tighter internal gap than the gap between modules.

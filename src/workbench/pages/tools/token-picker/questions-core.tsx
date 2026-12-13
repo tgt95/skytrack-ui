@@ -136,11 +136,11 @@ export const CORE_QUESTIONS: Record<string, PickerQuestion> = {
           },
           {
             id: 'secondary-foreground',
-            title: 'On secondary or nested card surface',
-            cssVar: '--secondary-foreground / --card-nested-foreground',
-            utility: 'text-secondary-foreground / text-card-nested-foreground',
+            title: 'On secondary surface or chip',
+            cssVar: '--secondary-foreground',
+            utility: 'text-secondary-foreground',
             scope: 'Shared (Web + Android)',
-            summary: 'Paired foreground for bg-secondary chips/buttons and bg-card-nested L2 panels.',
+            summary: 'Paired foreground for bg-secondary chips and buttons.',
             swatchClass: 'bg-secondary-foreground'
           },
           {

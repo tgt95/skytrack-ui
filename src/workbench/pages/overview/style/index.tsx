@@ -1,7 +1,12 @@
 import { Separator } from '@/components/ui/separator'
 import { Card, CardContent, CardHeader, CardHeading, CardTitle } from '@/components/ui/card'
 
-import { PreviewStyle0, PreviewStyle1, PreviewStyle2, PreviewStyle3 } from '@/workbench/pages/overview/style/previews'
+import {
+  PreviewStyle0,
+  PreviewStyle1,
+  PreviewStyle2,
+  PreviewStyle3
+} from '@/workbench/pages/overview/style/previews'
 import { TelemetrySection } from '@/workbench/pages/overview/style/telemetry'
 import { ControlsSection } from '@/workbench/pages/overview/style/controls'
 import { TablesSection } from '@/workbench/pages/overview/style/tables'

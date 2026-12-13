@@ -466,7 +466,7 @@ inherited cursor shows, not `not-allowed`). The number-field scrub area keeps `c
 ### Use tokens, not raw values
 
 Style with the semantic utilities that map to the CSS custom properties: `bg-canvas`, `bg-background`,
-`bg-card`, `bg-card-nested`, `text-card-nested-foreground`, `text-foreground`,
+`bg-card`, `bg-card-nested`, `text-foreground`,
 `text-muted-foreground`, `bg-primary`, `text-primary-foreground`, `border-border`,
 `border-border-strong`, `border-input`, `ring-ring`, `bg-destructive`, `bg-destructive-subtle`,
 `text-destructive`, `bg-accent`, `text-accent-foreground`, `text-success`, `bg-success`,

@@ -13,7 +13,6 @@ src/
   components/ui/                    component modules and flat public subpaths
   lib/                              barrel, generated entries, shared helpers
     variants/ date/ color/ dom/
-  styles/                           brand.css, primitive.css, shared-tokens.css
   demos/                            demo modules used by stories and workbench
   stories/                          generated Storybook stories; do not hand-edit
   workbench/                        root for the application source
@@ -53,6 +52,8 @@ src/
     testing/                          demo harness and component tests
     assets/                           workbench images
 ```
+
+Archived style sources live in `archived/styles/`. They are retained for possible future reference and must not be imported by active package or workbench code. Required semantic defaults live in `src/index.css`.
 
 Page entries use `index.tsx`, except `guidelines/index.ts`; the overview is organized under its `style/` and `dashboard/` entries. A nested page module such as the token picker also uses `index.tsx`. The nav/route key `showcase` is a view label for the overview page, not a folder.
 

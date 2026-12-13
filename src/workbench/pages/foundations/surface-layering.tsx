@@ -79,7 +79,7 @@ function LayerStackSpecimen({ theme }: { theme: 'light' | 'dark' }) {
 
         <CardContent className='flex flex-col gap-3'>
           {/* Level 2: Dedicated nested card token */}
-          <div className='flex flex-col gap-3 rounded-(--radius) border border-border bg-card-nested p-3.5 text-card-nested-foreground'>
+          <div className='flex flex-col gap-3 rounded-(--radius) border border-border bg-card-nested p-3.5 text-foreground'>
             <div className='flex flex-wrap items-center justify-between gap-2'>
               <span className='text-sm font-medium'>L2 Nested group</span>
               <Badge variant='subtle'>bg-card-nested</Badge>

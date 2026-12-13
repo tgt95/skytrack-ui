@@ -142,9 +142,9 @@ export const TOKEN_NOTES: TokenNote[] = [
     group: 'SkyTrack'
   },
   {
-    token: '--card-nested / --card-nested-foreground',
-    role: 'Secondary surface and its text.',
-    use: 'Groups nested inside Card; pair the surface with its foreground.',
+    token: '--card-nested',
+    role: 'Secondary surface inside Card.',
+    use: 'Groups nested inside Card; pair with text-foreground.',
     group: 'SkyTrack'
   },
   {
@@ -222,7 +222,7 @@ export const TOKEN_NOTES: TokenNote[] = [
   {
     token: '--chip-* / --input-* / --button-content-*',
     role: 'Component-specific fill, border, and content colors.',
-    use: 'Legacy component palettes declared in brand.css; prefer semantic tokens in current UI.',
+    use: 'Archived component palette from archived/styles/brand.css; inactive in the current UI.',
     group: 'SkyTrack'
   },
 

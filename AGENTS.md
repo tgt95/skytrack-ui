@@ -8,4 +8,6 @@ This repository owns reusable SkyTrack UI expertise, component knowledge, and pa
 
 For package file structure, import boundaries, generated exports/artifacts, or maintenance gates, also follow [`skills/skytrack-ui-maintenance/SKILL.md`](skills/skytrack-ui-maintenance/SKILL.md) and its routed references.
 
+Archived CSS under `archived/` is reference material only. Do not import archived files into runtime, workbench, or package entrypoints. Active theme tokens belong in `src/index.css`.
+
 For component implementation, verify each distinct UI need against the exact installed API, types, runtime source, and closest demo before selecting a fallback. Use only relevant sections from `implementation.md` and `AGENT_GUIDE.md`. Do not load every component page. A consuming workspace supplies its own end-to-end design and delivery workflow.

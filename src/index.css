@@ -10,9 +10,6 @@
 @import '@fontsource/ibm-plex-mono/600.css';
 @import '@fontsource/ibm-plex-mono/700.css';
 @import 'tailwindcss';
-@import './styles/brand.css';
-/* Shared semantic subset generated from the token source in skytrack-ui-android. */
-@import './styles/shared-tokens.css';
 
 /* Keep the variable heading font in the packaged stylesheet. Import its WOFF2
    assets directly because the generated Fontsource variable CSS trips Tailwind's parser. */
@@ -42,7 +39,34 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Align --secondary* with Tailwind neutral (instead of zinc in shared-tokens.css). */
+  /* Active semantic baseline, formerly generated in archived/styles/shared-tokens.css. */
+  --background: var(--color-white);
+  --foreground: var(--color-neutral-950);
+  --card: var(--color-white);
+  --card-foreground: var(--color-neutral-950);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-neutral-950);
+  --primary: #7357ff;
+  --primary-foreground: var(--color-violet-50);
+  --muted: var(--color-neutral-200);
+  --muted-foreground: var(--color-neutral-500);
+  --destructive: var(--color-red-600);
+  --border: var(--color-neutral-200);
+  --input: var(--color-neutral-200);
+  --ring: var(--color-neutral-400);
+  --radius: 2px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --font-family: 'IBM Plex Sans';
+  --font-body: 14px;
+  --font-label: 14px;
+  --font-title: 20px;
+  --font-headline: 24px;
+  /* Align --secondary* with Tailwind neutral rather than the archived baseline. */
   --secondary: var(--color-neutral-200); /* #e5e5e5 | old: #f4f4f5 */
   --secondary-foreground: var(--color-neutral-900); /* #171717 | old: #18181b */
   --accent: color-mix(in oklch, var(--foreground) 7%, transparent); /* old: #f5f5f5 */
@@ -50,7 +74,6 @@
 
   --canvas: var(--color-neutral-100); /* #f5f5f5 | old: color-mix(in oklab, var(--muted) 50%, transparent) */
   --card-nested: color-mix(in oklch, var(--muted) 35%, var(--card));
-  --card-nested-foreground: var(--foreground);
   --border-strong: var(--color-neutral-500);
   --foreground-static: var(--color-neutral-950);
   --foreground-inverse: var(--color-white);
@@ -93,6 +116,23 @@
 }
 
 .dark {
+  --background: var(--color-neutral-950);
+  --foreground: var(--color-neutral-50);
+  --card: var(--color-neutral-900);
+  --card-foreground: var(--color-neutral-50);
+  --popover: var(--color-neutral-900);
+  --popover-foreground: var(--color-neutral-50);
+  --primary: #ac9cff;
+  --primary-foreground: var(--color-neutral-950);
+  --muted: var(--color-neutral-800);
+  --muted-foreground: var(--color-neutral-400);
+  --destructive: var(--color-red-400);
+  --border: color-mix(in oklab, var(--color-white) 10%, transparent);
+  --input: color-mix(in oklab, var(--color-white) 15%, transparent);
+  --ring: var(--color-neutral-500);
+  --success: var(--color-green-400);
+  --warning: var(--color-orange-300);
+  --info: var(--color-blue-400);
   /* Lifted Shadcn dark surfaces (+1 Tailwind neutral step toward Carbon Gray 100; keeps Shadcn alpha borders/inputs). */
   --background: var(--color-neutral-900); /* #171717 | old: #0a0a0a */
   --card: var(--color-neutral-800); /* #262626 | old: #171717 */
@@ -106,7 +146,6 @@
 
   --canvas: color-mix(in oklab, var(--muted) 25%, var(--background) 100%);
   --card-nested: color-mix(in oklch, var(--muted) 35%, var(--card));
-  --card-nested-foreground: var(--foreground);
   --border-strong: var(--color-neutral-500);
   --foreground-static: var(--color-neutral-950);
   --foreground-inverse: var(--color-neutral-950);
@@ -162,7 +201,6 @@
     'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
   --color-canvas: var(--canvas);
   --color-card-nested: var(--card-nested);
-  --color-card-nested-foreground: var(--card-nested-foreground);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -266,27 +304,27 @@
 @layer components {
   /* Opt-in heading styles. Native h1–h6 elements keep browser/Tailwind defaults. */
   .h1 {
-    @apply text-4xl lg:text-5xl font-medium;
+    @apply tracking-tight text-4xl lg:text-5xl font-medium;
   }
 
   .h2 {
-    @apply text-3xl lg:text-4xl font-medium;
+    @apply tracking-tight text-3xl lg:text-4xl font-medium;
   }
 
   .h3 {
-    @apply text-2xl lg:text-3xl font-medium;
+    @apply tracking-tight text-2xl lg:text-3xl font-medium;
   }
 
   .h4 {
-    @apply text-xl lg:text-2xl font-medium;
+    @apply tracking-tight text-xl lg:text-2xl font-medium;
   }
 
   .h5 {
-    @apply text-xl font-medium;
+    @apply tracking-tight text-xl font-medium;
   }
 
   .h6 {
-    @apply text-lg font-medium;
+    @apply tracking-tight text-lg font-medium;
   }
 
   .h1,

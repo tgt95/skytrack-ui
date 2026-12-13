@@ -9,6 +9,7 @@ import {
   type ChartConfig
 } from '@/components/ui/chart'
 import miniProA8miniSvg from '@/workbench/assets/MiniPro_A8mini_blueprint_static.svg?raw'
+export { PseudoQr } from '@/workbench/shared/pseudo-qr'
 
 export const miniProA8mini = miniProA8miniSvg
 export const publicAssetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`
@@ -260,44 +261,6 @@ export function Kbd({ children }: { children: React.ReactNode }) {
     // <kbd className='pointer-events-none inline-flex min-w-6 items-center justify-center border border-border bg-muted px-1.5 py-0.5 text-xs select-none'>
     // {children}
     // </kbd>
-  )
-}
-
-export function PseudoQr({ size = 148 }: { size?: number }) {
-  const N = 21
-  const rand: boolean[] = []
-  let h = 7
-  for (let i = 0; i < N * N; i++) {
-    h = (h * 31 + i * 17 + 11) % 997
-    rand.push(h % 3 !== 0)
-  }
-  const on = (r: number, c: number) => {
-    const zones = [
-      [0, 0],
-      [0, N - 7],
-      [N - 7, 0]
-    ]
-    for (const [zr, zc] of zones) {
-      const lr = r - zr
-      const lc = c - zc
-      if (lr >= 0 && lr < 7 && lc >= 0 && lc < 7) {
-        const outer = lr === 0 || lr === 6 || lc === 0 || lc === 6
-        const inner = lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4
-        return outer || inner
-      }
-    }
-    return rand[r * N + c]
-  }
-  return (
-    <div className='border border-border bg-background p-3' style={{ width: size + 24 }}>
-      <div className='grid' style={{ gridTemplateColumns: `repeat(${N}, 1fr)`, width: size, height: size }}>
-        {Array.from({ length: N * N }, (_, i) => {
-          const r = Math.floor(i / N)
-          const c = i % N
-          return <div key={i} className={on(r, c) ? 'bg-foreground' : 'bg-transparent'} />
-        })}
-      </div>
-    </div>
   )
 }
 

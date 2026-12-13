@@ -396,7 +396,7 @@ export function AccountCardsSection() {
           </div>
           <div
             role='alert'
-            className='border border-border bg-card-nested px-3 py-2 text-sm text-card-nested-foreground'
+            className='border border-border bg-card-nested px-3 py-2 text-sm text-foreground'
           >
             <p className='font-medium'>New patient?</p>
             <p className='text-muted-foreground'>Please arrive 15 minutes early.</p>
@@ -469,7 +469,7 @@ export function AccountCardsSection() {
               </SelectPortal>
             </Select>
           </FieldRoot>
-          <div className='flex flex-col bg-card-nested px-4 py-2 text-sm text-card-nested-foreground'>
+          <div className='flex flex-col bg-card-nested px-4 py-2 text-sm text-foreground'>
             <div className='flex items-center justify-between py-1'>
               <span className='text-muted-foreground'>Estimated arrival</span>
               <span className='font-medium'>Today, Apr 14</span>

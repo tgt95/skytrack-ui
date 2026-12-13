@@ -28,7 +28,7 @@ const sampleCode = {
   nested: `<Card>\n  <CardHeader>Mission readiness</CardHeader>\n  <CardContent>\n    <div className="rounded-lg bg-card-nested p-4">\n      <Checklist />\n    </div>\n  </CardContent>\n</Card>`
 }
 
-function VehicleCard({ name, status, battery }: { name: string; status: string; battery: number }) {
+function VehicleCard ({ name, status, battery }: { name: string; status: string; battery: number }) {
   return (
     <Card size='sm' className='gap-3'>
       <CardHeader className='gap-2'>
@@ -48,7 +48,7 @@ function VehicleCard({ name, status, battery }: { name: string; status: string; 
   )
 }
 
-function RepeatedCardsPreview({ viewport }: { viewport: Viewport }) {
+function RepeatedCardsPreview ({ viewport }: { viewport: Viewport }) {
   const columns = viewport === 'desktop' ? 'grid-cols-3' : viewport === 'tablet' ? 'grid-cols-2' : 'grid-cols-1'
   return (
     <div className={`grid ${columns} gap-4`}>
@@ -59,7 +59,7 @@ function RepeatedCardsPreview({ viewport }: { viewport: Viewport }) {
   )
 }
 
-function MetricCard({ label, value, detail }: { label: string; value: string; detail: string }) {
+function MetricCard ({ label, value, detail }: { label: string; value: string; detail: string }) {
   return (
     <Card size='sm' className='gap-2'>
       <CardHeader>
@@ -71,7 +71,7 @@ function MetricCard({ label, value, detail }: { label: string; value: string; de
   )
 }
 
-function MixedModulesPreview({ viewport }: { viewport: Viewport }) {
+function MixedModulesPreview ({ viewport }: { viewport: Viewport }) {
   const columns = viewport === 'desktop' ? 'grid-cols-3' : 'grid-cols-1'
   const spanTwo = viewport === 'desktop' ? 'col-span-2' : ''
   return (
@@ -135,7 +135,7 @@ function MixedModulesPreview({ viewport }: { viewport: Viewport }) {
   )
 }
 
-function NestedSurfacesPreview() {
+function NestedSurfacesPreview () {
   return (
     <Card className='max-w-2xl'>
       <CardHeader>
@@ -143,40 +143,46 @@ function NestedSurfacesPreview() {
         <CardDescription>Complete checks before dispatch</CardDescription>
       </CardHeader>
       <CardContent className='space-y-3'>
-        <div className='rounded-(--radius) border border-border bg-card-nested p-4 text-card-nested-foreground'>
-          <div className='flex items-center justify-between gap-3'>
-            <div>
-              <p className='m-0 text-sm font-medium'>Pre-flight checklist</p>
-              <p className='mb-0 mt-1 text-xs text-muted-foreground'>Vehicle Atlas 04</p>
+        <div className='rounded-(--radius) bg-card-nested p-4 text-foreground'>
+          <div className='flex flex-col gap-1'>
+            <div className='flex items-center justify-between gap-3'>
+              <p className='text-lg font-medium'>Pre-flight checklist</p>
+              <Badge variant='default' status='success'>
+                3 of 4 complete
+              </Badge>
             </div>
-            <Badge variant='subtle' status='success'>
-              4 of 4 complete
-            </Badge>
+            <p className='text-sm text-muted-foreground'>Vehicle Atlas 04</p>
           </div>
-          <div className='mt-4 space-y-2 text-sm'>
-            <div className='flex items-center justify-between rounded-(--radius) bg-card px-3 py-2'>
-              <span>Battery health</span>
-              <span className='text-success'>Ready</span>
+          <div className='mt-4 text-sm'>
+            <div className='flex items-center justify-between rounded-(--radius) bg-card px-3 py-2 border border-border not-last:border-b-0'>
+              Battery health
+              <Badge variant='subtle' status='success'>
+                Ready
+              </Badge>
             </div>
-            <div className='flex items-center justify-between rounded-(--radius) bg-card px-3 py-2'>
-              <span>Propulsion system</span>
-              <span className='text-success'>Ready</span>
+            <div className='flex items-center justify-between rounded-(--radius) bg-card px-3 py-2 border border-border not-last:border-b-0'>
+              Propulsion system
+              <Badge variant='subtle' status='warning'>
+                Warning
+              </Badge>
             </div>
-            <div className='flex items-center justify-between rounded-(--radius) bg-card px-3 py-2'>
-              <span>Navigation lock</span>
-              <span className='text-success'>Ready</span>
+            <div className='flex items-center justify-between rounded-(--radius) bg-card px-3 py-2 border border-border not-last:border-b-0'>
+              Navigation lock
+              <Badge variant='subtle' status='success'>
+                Ready
+              </Badge>
             </div>
           </div>
         </div>
         <div className='flex justify-end'>
-          <Button size='sm'>Review mission</Button>
+          <Button>Review mission</Button>
         </div>
       </CardContent>
     </Card>
   )
 }
 
-function CompositionBlock({
+function CompositionBlock ({
   id,
   title,
   description,
@@ -256,7 +262,7 @@ function CompositionBlock({
   )
 }
 
-export function PageCompositions() {
+export function PageCompositions () {
   return (
     <div className='mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 pt-6 sm:px-6 lg:px-8'>
       <div className='flex flex-col gap-6'>
