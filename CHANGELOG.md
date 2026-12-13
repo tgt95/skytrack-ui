@@ -21,6 +21,7 @@ Cut the current section for a release with `npm run changelog:cut -- <version>`.
 - Refresh SkyTrack UI showcase and tokens <!-- commit:f7dbde6 -->
 - Restructure workbench and add text components <!-- commit:2dd1e22 -->
 - Add `InlineLoading` for inline progress with status-aware labels.
+- Reorganize foundations and token surfaces <!-- commit:4c0e132 -->
 
 ### Changed
 
