@@ -22,11 +22,11 @@
 
 Use these broad categories as a starting point across products. Adapt their names and examples to the product's objects, jobs, collaboration model, and settings. They are not a universal taxonomy or a required three-category limit.
 
-| Event category | Reusable examples |
-| :--- | :--- |
-| **Work and task activity** | An item is created, saved, edited, or reaches a new status; a task or background job starts, progresses, completes, or fails; readiness or approval changes. |
-| **Collaboration and access** | An item is shared, assigned, mentioned, or commented on; access, ownership, or a role changes; shared work is updated. |
-| **Workspace and system updates** | A member, resource, setting, or integration is added or changed; a service becomes unavailable; a quota, entitlement, or plan changes. |
+| Event category                   | Reusable examples                                                                                                                                            |
+| :------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Work and task activity**       | An item is created, saved, edited, or reaches a new status; a task or background job starts, progresses, completes, or fails; readiness or approval changes. |
+| **Collaboration and access**     | An item is shared, assigned, mentioned, or commented on; access, ownership, or a role changes; shared work is updated.                                       |
+| **Workspace and system updates** | A member, resource, setting, or integration is added or changed; a service becomes unavailable; a quota, entitlement, or plan changes.                       |
 
 Product teams define preference groups against their own event categories. Add or split categories when users need separate control or events require materially different handling. Avoid a catch-all category that hides useful meaning.
 
@@ -80,24 +80,24 @@ If an unknown changes user impact or required behavior, keep it unresolved and o
 
 Select the lowest accurate status. Use text and icon/color together; never rely on color alone.
 
-| Status | When to choose |
-| :--- | :--- |
-| **Informational** | Neutral update, helpful workspace state, or orientation. |
-| **Success** | A requested operation completed cleanly. |
-| **Warning** | A potential risk or prerequisite needs attention. |
-| **Error** | An operation failed or a service is unavailable and the user needs remediation. |
+| Status            | When to choose                                                                  |
+| :---------------- | :------------------------------------------------------------------------------ |
+| **Informational** | Neutral update, helpful workspace state, or orientation.                        |
+| **Success**       | A requested operation completed cleanly.                                        |
+| **Warning**       | A potential risk or prerequisite needs attention.                               |
+| **Error**         | An operation failed or a service is unavailable and the user needs remediation. |
 
 ## Presentation guide
 
-| Presentation | Use when | Persistence and action | Maturity or constraint |
-| :--- | :--- | :--- | :--- |
-| **Inline Alert** | Feedback belongs beside an affected field, panel, or form action. | Persists until resolved or explicitly dismissed. Omit Close when resolution is mandatory. | Keep near affected content and do not cover working controls. Aim for two concise lines. |
-| **Toast** | A brief, non-critical result follows an action or background completion. | Non-actionable only for timed dismissal. Auto-dismiss only when safe to miss and recoverable through a persistent surface. | No default timeout, stack limit, or queue policy. Never use a timed Toast for critical or required information. |
-| **Actionable Alert/Toast** | The user may take one optional next step, such as Undo or View. | One concise action; never auto-dismiss. | Do not assume focus moves to the notice. Verify component behavior. Route overflow to a page, panel, or dialog. |
-| **Callout** | Initial page context explains a nearby control or state. | Informational or Warning only. No dismiss or action button; a short explanatory text link is allowed. | Show on initial page load. Do not use for action results, background events, Success, or Error. |
-| **Banner** | A product-wide announcement needs high visibility. | Persistence and dismissal must be defined per feature. | Experimental. Place below the global header, let it scroll with content, and show at most one active Banner. Do not promise cross-session persistence without policy and implementation evidence. |
-| **Notification panel** | Users need to review accumulated asynchronous events later. | History, unread state, grouping, deduplication, and preferences require an explicit feature brief. | Experimental. Do not imply the demo provides storage or these behaviors. |
-| **Push/OS delivery** | A user is outside the product and an external alert is justified. | Define consent, preferences, platform behavior, and deep links. | Requires separate product and implementation decisions. Do not request permission on page load. |
+| Presentation               | Use when                                                                 | Persistence and action                                                                                                     | Maturity or constraint                                                                                                                                                                            |
+| :------------------------- | :----------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Inline Alert**           | Feedback belongs beside an affected field, panel, or form action.        | Persists until resolved or explicitly dismissed. Omit Close when resolution is mandatory.                                  | Keep near affected content and do not cover working controls. Aim for two concise lines.                                                                                                          |
+| **Toast**                  | A brief, non-critical result follows an action or background completion. | Non-actionable only for timed dismissal. Auto-dismiss only when safe to miss and recoverable through a persistent surface. | No default timeout, stack limit, or queue policy. Never use a timed Toast for critical or required information.                                                                                   |
+| **Actionable Alert/Toast** | The user may take one optional next step, such as Undo or View.          | One concise action; never auto-dismiss.                                                                                    | Do not assume focus moves to the notice. Verify component behavior. Route overflow to a page, panel, or dialog.                                                                                   |
+| **Callout**                | Initial page context explains a nearby control or state.                 | Informational or Warning only. No dismiss or action button; a short explanatory text link is allowed.                      | Show on initial page load. Do not use for action results, background events, Success, or Error.                                                                                                   |
+| **Banner**                 | A product-wide announcement needs high visibility.                       | Persistence and dismissal must be defined per feature.                                                                     | Experimental. Place below the global header, let it scroll with content, and show at most one active Banner. Do not promise cross-session persistence without policy and implementation evidence. |
+| **Notification panel**     | Users need to review accumulated asynchronous events later.              | History, unread state, grouping, deduplication, and preferences require an explicit feature brief.                         | Experimental. Do not imply the demo provides storage or these behaviors.                                                                                                                          |
+| **Push/OS delivery**       | A user is outside the product and an external alert is justified.        | Define consent, preferences, platform behavior, and deep links.                                                            | Requires separate product and implementation decisions. Do not request permission on page load.                                                                                                   |
 
 Dialogs are interaction patterns rather than notification presentations:
 
@@ -173,13 +173,13 @@ Before implementation, verify the installed component version, exports, types, r
 
 ## Interactive and visual examples
 
-| Example ID | Teaches | Evidence boundary |
-| :--- | :--- | :--- |
-| `notifications-inline-context` | Persistent status near affected work. | Visual reference; does not establish a product-wide severity policy. |
-| `notifications-toast-brief` | Brief completion feedback. | Interactive; does not establish a timeout, queue, or persistent history. |
-| `notifications-callout-on-load` | Initial informational guidance by a related field. | Visual reference; does not define callout behavior for action results. |
-| `notifications-panel-review` | Later review of accumulated updates. | Interactive preview; storage, preferences, grouping, and deduplication are not modeled. |
-| `notifications-actionable-or-modal` | Optional action and a route to critical decisions. | Interactive; focus behavior is not established by its initial-render sample. |
+| Example ID                          | Teaches                                            | Evidence boundary                                                                       |
+| :---------------------------------- | :------------------------------------------------- | :-------------------------------------------------------------------------------------- |
+| `notifications-inline-context`      | Persistent status near affected work.              | Visual reference; does not establish a product-wide severity policy.                    |
+| `notifications-toast-brief`         | Brief completion feedback.                         | Interactive; does not establish a timeout, queue, or persistent history.                |
+| `notifications-callout-on-load`     | Initial informational guidance by a related field. | Visual reference; does not define callout behavior for action results.                  |
+| `notifications-panel-review`        | Later review of accumulated updates.               | Interactive preview; storage, preferences, grouping, and deduplication are not modeled. |
+| `notifications-actionable-or-modal` | Optional action and a route to critical decisions. | Interactive; focus behavior is not established by its initial-render sample.            |
 
 ## Maintenance rule
 

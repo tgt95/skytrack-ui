@@ -52,10 +52,12 @@ installed tarball contain the same API. Do not custom-build a need until its can
 verified and the map records the exact missing capability and why supported parts cannot compose
 it. If no suitable package component exists, record a non-blocking `CONCERN`, inform the Owner in the
 existing task/handoff, and use the smallest semantic native fallback unless the Owner directs
-otherwise; execution mode alone does not change this default. A style preference alone is not a
-capability gap. Fix confirmed visual defects through
-verified props/slots first; local fallbacks need a concrete unmet behavior, semantic, accessibility,
-or visual constraint and a record of why the installed composition cannot satisfy it. Reuse
+otherwise; execution mode alone does not change this default. A vague style preference alone is not a
+capability gap. For visual requirements, try supported variants, props, slots, and compositions,
+then public `className` with design tokens/Tailwind. A concrete reference or testable visual target
+that remains unmet may use a scoped CSS override while retaining the library component. A local
+fallback component remains separate and needs a concrete behavior, semantic, accessibility, or
+structural capability gap with evidence why the installed composition cannot satisfy it. Reuse
 supported components and compatible demos; verify each part and prop against installed
 source/types. If runtime source is not shipped, record that limitation and inspect the actual
 installed entry implementation instead. Never invent compound parts or
@@ -84,13 +86,16 @@ an API. If a supported slot cannot satisfy the IA, record the capability mismatc
 supported table composition only if it satisfies the required data and interactions. No DataTable
 API change is authorized by this rule. If the control is omitted, no separate note is required just
 to record its omission.
-Internal-class CSS overrides are allowed only to repair a reproduced functional or accessibility
-defect after verifying that no public API, supported slot, or composition can fix it. A visual
-preference, density, or typography normalization is not an exception. The agent may repair without
-prior Owner approval when evidence is complete. Scope the selector under a unique wrapper to the
-exact component/class; never use a global selector. Record inspected API/types, package version and
-runtime source, closest demo, alternatives tried/rejected and why, and a screenshot or reproduction
-steps. Verify the repaired behavior/accessibility. Fail handoff when any evidence item is missing.
+Scoped CSS overrides of library components are allowed for a concrete reference or testable visual
+requirement only after supported variants, props, slots, compositions, and public `className` with
+tokens/Tailwind are shown insufficient. Keep the library component; do not fork/replace it for a
+visual-only gap. When the design target is part of the authorized task, the agent may apply an
+evidence-complete override without separate approval. Scope the selector beneath a unique
+screen/component wrapper; prefer a stable package `data-slot` when available, otherwise use the
+narrowest verified selector. Never use a global selector. Record the target/reference, installed
+package version, component/API/types/runtime and closest demo checked, why public options failed,
+selector scope, and screenshot or reproducible render check. If the pattern recurs, propose a reusable
+library API/variant instead of duplicating overrides. Missing evidence fails handoff.
 Use semantic status tokens instead of raw palettes.
 Before coding, include a heading inventory in the IA outline: each visible heading, its parent,
 semantic element/level, visual hierarchy role, and required class. Determine visual role from its
@@ -105,15 +110,16 @@ chronological `FILE-READ-LOG.md`; otherwise do not create or append one. Always 
 rendered need against the map.
 Treat a missing component-coverage row, unexplained fallback, unverified content claim, clipped label, or
 map-to-code mismatch as a failed handoff; typecheck success does not waive these checks.
-For synthetic or local operational examples, label the page as sample/demo data, keep dates,
-totals, percentages, and dataset scopes internally consistent, and distinguish simulation from
-live system state. For every displayed category percentage, calculate `count / total × 100`, state
+For synthetic or local operational examples, keep dates, totals, percentages, and dataset scopes
+internally consistent. Do not add visible sample/demo/simulation labels unless the Owner requests
+them, even if the data could look live. Never claim an external operation succeeded when the local
+UI only simulated it. For every displayed category percentage, calculate `count / total × 100`, state
 the rounding precision, and total the rounded shares shown in the UI. Never claim the displayed
 shares sum to exactly 100.0% when their rounded total differs; do not silently adjust a category
 to force 100%. Do not invent telemetry events, safety policy, thresholds, or prescriptive
 operational actions. When policy is unavailable, say so and use neutral example follow-up text;
-do not present generic wording as an approved directive. Record claims, data scope, disclosures,
-and source/prompt basis in `CONTENT-AUDIT.md`. A label such as “Prompt requirement” or
+do not present generic wording as an approved directive. Record claims, data scope, the disclosure
+decision, and source/prompt basis in `CONTENT-AUDIT.md`. A label such as “Prompt requirement” or
 “Design policy constraint” is not a citation: record an opened `file:line` plus an exact source
 excerpt. Inventory every rendered per-record `nextAction`, safety/policy threshold, and
 operational recommendation as its own audit row. Synthetic sample data may provide illustrative
@@ -150,9 +156,9 @@ section numbers, or authority of handbooks/specifications. A citation is valid o
 source was supplied or actually inspected; when `DEBUG=true`, its read log must also show it was
 opened. The checker validates the source file and exact excerpt in either mode. If no source is available, state that policy is
 unavailable and refer people generically to approved operating guidance. If local demo state
-simulates a real operational action, label the interaction/result in product UI as a simulation
-and state that no live system changed; never display a simulated success as a real connection or
-command result. For cards and content surfaces, use padding by nesting level (24/16/12/8px); do not pad
+simulates a real operational action, never display an unverified success as a real connection or
+command result; do not add a simulation disclaimer unless the Owner requests it. For cards and
+content surfaces, use padding by nesting level (24/16/12/8px); do not pad
 layout-only wrappers. Separate content groups by 24px and group headings from content by 12–16px.
 Forms use 16px gaps and switch from one to two columns responsively when space allows.
 When a control needs a visible label, description, or validation message, compose it with the

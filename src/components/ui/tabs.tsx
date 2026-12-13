@@ -222,7 +222,6 @@ function TabsPanel({ className, ...props }: React.ComponentProps<typeof BaseTabs
       className={cn(
         'flex-1 outline-none',
         'transition-opacity duration-150 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0 motion-reduce:transition-none',
-        focusRing,
         className
       )}
       {...props}

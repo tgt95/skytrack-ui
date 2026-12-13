@@ -14,19 +14,19 @@ function BasicRadioGroup() {
       </FieldLabel>
       <RadioGroup aria-labelledby={id} defaultValue='fuji-apple'>
         <FieldItem>
-          <FieldLabel className='flex items-center gap-2 font-normal'>
+          <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
             <RadioRoot value='fuji-apple' />
             Fuji
           </FieldLabel>
         </FieldItem>
         <FieldItem>
-          <FieldLabel className='flex items-center gap-2 font-normal'>
+          <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
             <RadioRoot value='gala-apple' />
             Gala
           </FieldLabel>
         </FieldItem>
         <FieldItem>
-          <FieldLabel className='flex items-center gap-2 font-normal'>
+          <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
             <RadioRoot value='granny-smith-apple' />
             Granny Smith
           </FieldLabel>
@@ -47,13 +47,13 @@ function ControlledRadioGroup() {
       </FieldLabel>
       <RadioGroup aria-labelledby={id} value={value} onValueChange={(next) => setValue(String(next))}>
         <FieldItem>
-          <FieldLabel className='flex items-center gap-2 font-normal'>
+          <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
             <RadioRoot value='ssd' />
             SSD
           </FieldLabel>
         </FieldItem>
         <FieldItem>
-          <FieldLabel className='flex items-center gap-2 font-normal'>
+          <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
             <RadioRoot value='hdd' />
             HDD
           </FieldLabel>
@@ -80,13 +80,13 @@ export const demo: DemoMeta = {
           </FieldLabel>
           <RadioGroup aria-labelledby='storage-type-label' defaultValue='ssd'>
             <FieldItem>
-              <FieldLabel className='flex items-center gap-2 font-normal'>
+              <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
                 <RadioRoot value='ssd' />
                 SSD
               </FieldLabel>
             </FieldItem>
             <FieldItem>
-              <FieldLabel className='flex items-center gap-2 font-normal'>
+              <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
                 <RadioRoot value='hdd' />
                 HDD
               </FieldLabel>
@@ -151,13 +151,13 @@ export const demo: DemoMeta = {
             <FieldsetRoot render={<RadioGroup />}>
               <FieldsetLegend>Storage type</FieldsetLegend>
               <FieldItem>
-                <FieldLabel className='flex items-center gap-2'>
+                <FieldLabel className='flex cursor-pointer items-center gap-2'>
                   <RadioRoot value='ssd' />
                   SSD
                 </FieldLabel>
               </FieldItem>
               <FieldItem>
-                <FieldLabel className='flex items-center gap-2'>
+                <FieldLabel className='flex cursor-pointer items-center gap-2'>
                   <RadioRoot value='hdd' />
                   HDD
                 </FieldLabel>

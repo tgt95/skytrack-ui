@@ -6,7 +6,9 @@ import { demo } from '@/demos/number-field.demo'
 
 const meta = {
   title: 'Forms/Number Field',
-  parameters: { docs: { description: { component: 'A numeric input with increment and decrement controls.' } } }
+  parameters: {
+    docs: { description: { component: 'A numeric input with optional increment and decrement controls.' } }
+  }
 } satisfies Meta
 
 export default meta
@@ -17,37 +19,42 @@ export const Demo: Story = {
   render: () => <VariantBlock name={'Demo'}>{demo.variants[0].render()}</VariantBlock>
 }
 
+export const VerticalSteppers: Story = {
+  name: 'Vertical steppers',
+  render: () => <VariantBlock name={'Vertical steppers'}>{demo.variants[1].render()}</VariantBlock>
+}
+
+export const WithoutSteppers: Story = {
+  name: 'Without steppers',
+  render: () => <VariantBlock name={'Without steppers'}>{demo.variants[2].render()}</VariantBlock>
+}
+
 export const Controlled: Story = {
   name: 'Controlled',
-  render: () => <VariantBlock name={'Controlled'}>{demo.variants[1].render()}</VariantBlock>
+  render: () => <VariantBlock name={'Controlled'}>{demo.variants[3].render()}</VariantBlock>
 }
 
 export const MinMaxAndStep: Story = {
   name: 'Min, max and step',
-  render: () => <VariantBlock name={'Min, max and step'}>{demo.variants[2].render()}</VariantBlock>
+  render: () => <VariantBlock name={'Min, max and step'}>{demo.variants[4].render()}</VariantBlock>
 }
 
 export const XsInline: Story = {
   name: 'XS inline',
-  render: () => <VariantBlock name={'XS inline'}>{demo.variants[3].render()}</VariantBlock>
-}
-
-export const ButtonAlignedSizes: Story = {
-  name: 'Button-aligned sizes',
-  render: () => <VariantBlock name={'Button-aligned sizes'}>{demo.variants[4].render()}</VariantBlock>
+  render: () => <VariantBlock name={'XS inline'}>{demo.variants[5].render()}</VariantBlock>
 }
 
 export const Disabled: Story = {
   name: 'Disabled',
-  render: () => <VariantBlock name={'Disabled'}>{demo.variants[5].render()}</VariantBlock>
+  render: () => <VariantBlock name={'Disabled'}>{demo.variants[6].render()}</VariantBlock>
 }
 
 export const ReadOnly: Story = {
   name: 'Read only',
-  render: () => <VariantBlock name={'Read only'}>{demo.variants[6].render()}</VariantBlock>
+  render: () => <VariantBlock name={'Read only'}>{demo.variants[7].render()}</VariantBlock>
 }
 
 export const FormIntegration: Story = {
   name: 'Form integration',
-  render: () => <VariantBlock name={'Form integration'}>{demo.variants[7].render()}</VariantBlock>
+  render: () => <VariantBlock name={'Form integration'}>{demo.variants[8].render()}</VariantBlock>
 }

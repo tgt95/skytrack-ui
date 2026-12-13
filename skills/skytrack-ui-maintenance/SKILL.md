@@ -14,6 +14,7 @@ Use this skill for package structure changes, import-boundary fixes, generated p
 1. `package.json#exports` is the public API contract. Internal moves must preserve it.
 2. Use `@/` aliases for source imports and `@root/` for package-root assets. Keep `import.meta.glob` patterns relative as described in [import policy](references/import-policy.md).
 3. Keep one writer per path. Coordinate before another worker edits a path you own.
+4. In the Sheet specimen registry, keep each family's axis/state catalog and configured renderer together in `registry/families/<family>.tsx`; the root registry composes families. `npm run guardrails` rejects the old parallel `catalog/` and `dispatch/` trees.
 
 ## Work loop
 
@@ -21,11 +22,11 @@ Use this skill for package structure changes, import-boundary fixes, generated p
 
 ## Reference router
 
-| Need | Read |
-|---|---|
-| Find a file's layer and its allowed edges | [Structure map](references/structure-map.md) |
-| Resolve an import violation or relative exception | [Import policy](references/import-policy.md) |
-| Move or remove a file safely | [Move playbook](references/move-playbook.md) |
-| Choose and run package checks | [Gate commands](references/gate-commands.md) |
-| Add a public component and demo | [New component](references/new-component.md) |
-| Add a showcase view | [New showcase page](references/new-showcase-page.md) |
+| Need                                              | Read                                                 |
+| ------------------------------------------------- | ---------------------------------------------------- |
+| Find a file's layer and its allowed edges         | [Structure map](references/structure-map.md)         |
+| Resolve an import violation or relative exception | [Import policy](references/import-policy.md)         |
+| Move or remove a file safely                      | [Move playbook](references/move-playbook.md)         |
+| Choose and run package checks                     | [Gate commands](references/gate-commands.md)         |
+| Add a public component and demo                   | [New component](references/new-component.md)         |
+| Add a showcase view                               | [New showcase page](references/new-showcase-page.md) |

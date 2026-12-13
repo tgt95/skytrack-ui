@@ -41,10 +41,15 @@ the exact installed package/type/runtime/demo paths, and keep the component/API/
 A full-file read of `AGENT_GUIDE.md` fails the pre-code gate only when DEBUG logging is enabled for
 ordinary implementation and rule-probe tasks. A task explicitly auditing the entire guide must pass
 `--allow-full-guide-read` to both checker stages.
-Prefer installed components and compositions. A style preference alone does not justify replacing a
-component; fix confirmed appearance defects through supported props/slots/classes first. A local
-fallback requires a concrete unmet behavior, semantic, accessibility, or visual constraint and
-evidence why verified installed parts cannot satisfy it.
+Use installed components and compositions as the primary implementation. Verify the installed API
+and closest demo; try supported variants, props, slots, and compositions first, then public
+`className` with design tokens/Tailwind. If a concrete reference or testable visual requirement still
+cannot be met, a CSS override scoped to that component is allowed while retaining the library
+component. A vague preference alone is not enough. Never use a global selector or fork/replace a
+component for a visual-only gap. Record and render-check the override under
+[implementation gates](implementation-gates.md); if the same override recurs, propose a reusable
+library API/variant. A custom/native fallback is a separate choice and still needs a concrete
+capability gap and evidence why supported parts cannot satisfy it.
 
 Read the root router, implementation guide, package guide, these compact rules, and the component
 routing index before application source changes. Chronological read proof is required only when
@@ -80,7 +85,14 @@ row navigation, page/row/selection action scope, return behavior, and empty/load
 states. Preserve useful context on return and decide how these relationships adapt on mobile. Full
 IA method and rationale: [design-system-implementation.md](implementation.md#research-and-plan-information-architecture).
 
-For product UI, inherit the established domain navigation and structure page content around the task. Keep each object's fields together; order object groups by task sequence and dependencies. Split fields only when workflow requires it. Use sections for groups serving one task, tabs for independent groups, steps for sequential stages with clear inputs/outputs, and split view for selecting an item while viewing/editing its details. Add breadcrumbs only for nested routes where they aid orientation; do not duplicate navigation.
+For product UI, inherit the established domain navigation and structure page content around the task. Keep each object's fields together; order object groups by task sequence and dependencies. Split fields only when workflow requires it. Use sections for groups serving one task, tabs for independent groups, steps for sequential stages with clear inputs/outputs, and split view for selecting an item while viewing/editing its details. Every sub-page entered from a parent context needs a clear in-context return affordance: use Breadcrumb for hierarchical location, Back for drill-in or sequential flow, and Close for an overlay or drawer. Do not rely on global navigation when it does not return to the prior context; avoid duplicating an equivalent breadcrumb or return control.
+
+### Icon and disabled-state tooltips
+
+- When an icon-only control replaces a visible action label, provide a concise Tooltip that names the action on hover. The control still needs its own accessible name; Tooltip text does not replace it.
+- When a lead icon stands in for a data attribute or category, provide a Tooltip that names what the adjacent value represents. A value and unit such as `0.08 kg` do not identify the measured attribute by themselves. Skip the Tooltip when visible text already names that attribute or the icon is purely decorative.
+- When a disabled control's reason is not clear from the surrounding context or common mental model, provide a hover Tooltip explaining why it is unavailable. For this rule, hover is sufficient; no extra keyboard-focus fallback is required.
+- Avoid explanatory Tooltips for universally recognizable icons or states when their meaning is already clear from the control label and context.
 
 Table controls are task-specific. Decide from the table's objects, roles, and tasks whether people
 need to customize visible columns; the DataTable demo is a reference, not a required feature list.
@@ -100,6 +112,22 @@ target viewport and keeps all values readable without overlap or clipping. See
 [DataTable column widths](knowledge/components/data-table.md#column-widths).
 
 Group information by meaningful object and relationship; subdivide large groups semantically. Show decision-critical and required/safety details clearly; progressively disclose advanced or infrequent information. Prefer semantic headings/sections or `Fieldset` before surfaces. Cards remain flexible by abstraction level; follow the SkyTrack surface layering order: `bg-canvas` (L0 page/shell canvas) → `bg-card` (L1 primary card) → `bg-card-nested` with `text-card-nested-foreground` (L2 nested group) → alternate back to `bg-card` (L3 deep group). Interactive rows use alpha-based `hover:bg-accent` / `bg-accent` (without stacking extra opacity modifiers like `bg-accent/50`) so hover/active states stay legible on every surface level; avoid placing `bg-secondary` directly onto opaque `bg-muted` in dark mode. Do not make every small group a card by default.
+
+### Page and shell background selection
+
+- Keep the package-wide `body` default on `bg-background`. Select a screen's surface at its page or shell root rather than changing the global body style for one composition.
+- Use `bg-canvas` when a page organizes several distinct cards or modules on one continuous work surface, as in a long overview or dashboard. Use `bg-background` when one focused content surface is the main composition and a separate canvas layer adds no useful hierarchy.
+- Treat page length and number of data categories as clues, not hard rules. Follow an explicit reference, check the contrast between page and card surfaces in both themes, and keep the surface hierarchy clear.
+
+### Proximity and spacing hierarchy
+
+- Group information by meaning and task before assigning gaps. Items that describe the same object, state, action, or progress belong in one semantic wrapper and stay visually close.
+- Use smaller gaps inside a related group than between independent groups. `gap-2` or `gap-3` inside a group and `gap-4` between major groups are starting points; confirm the component's own spacing and the rendered density.
+- A parent's `gap-*` spaces its direct children as peers. When several direct children form one information unit, wrap them in a nested container and set the smaller internal gap there. For example, keep a status row, progress bar, and progress caption together; keep the card header farther from that group.
+- Before adding another card or surface, check whether a semantic wrapper and clearer spacing express the relationship. Do not use large sibling gaps to imply that related details are separate modules.
+- Review the rendered screen: related information should scan as one unit, while unrelated groups should remain distinct. Re-group or adjust the inner/outer gaps when that relationship is unclear.
+
+For JSX examples of repeated cards, mixed page modules, and nested surfaces, see [Page compositions](knowledge/page-compositions.md) and the live gallery at `/components/compositions`.
 
 Form grids use one column on narrow screens and one to two as the desktop baseline; allow up to four when short peer fields benefit from density. Set field spans from control type and expected content length, and retain logical mobile order. Use 16px gaps unless the reference or task requires otherwise.
 
@@ -135,20 +163,20 @@ human-readable; never show a raw machine value such as `all`.
 
 ### Component defaults and internal-style overrides
 
-Preserve component-owned typography, casing, tracking, and documented visual defaults. Use public
-props, slots, and supported compositions for a task-specific requirement. Do not target internal
-library classes from consumer CSS to standardize appearance or satisfy a visual preference; for
-example, do not use a selector such as `.ms-report-table .text-sm` to rewrite all DataTable text.
-Do not add a styled child around a label merely to counter the component's typography.
+Preserve component-owned typography, casing, tracking, and documented visual defaults by default.
+Use public props, slots, compositions, and `className` with SkyTrack tokens/Tailwind first. Do not
+target internal library classes to standardize appearance, normalize typography, or satisfy a vague
+visual preference; for example, do not rewrite every DataTable text style. Do not add a styled child
+around a label merely to counter component typography.
 
-An internal-class CSS override is allowed only to repair a reproduced functional or accessibility
-defect after verifying that no public API, supported slot, or composition can fix it. Visual
-preference, density alone, or a wish to make every component 16px is not an exception. The agent
-may make an evidence-complete repair without prior Owner approval. Scope the selector under a
-unique wrapper to the exact component/class; never use a global selector. Record the inspected
-API/types, package version and runtime source, closest demo, attempted alternatives and why each
-failed, plus a screenshot or reproducible steps. Validate the repaired behavior/accessibility and
-include the evidence in the handoff. Missing evidence fails the handoff.
+For a concrete reference or testable visual requirement that public mechanisms cannot meet, an
+evidence-complete CSS override may proceed when that requirement is part of the authorized task.
+Keep the library component and scope the selector under a unique screen/component wrapper; prefer a
+stable package `data-slot` when available, never use a global selector. Record the design target,
+package version, component/API/types/runtime and demo inspected, why public options were insufficient,
+the selector scope, and a screenshot or reproducible render check. If the same override recurs, stop
+duplicating it and propose a reusable library API/variant. Do not fork or replace a component for a
+visual-only gap. Missing evidence fails the handoff; see [implementation gates](implementation-gates.md).
 
 For example, preserve the installed `DataTable` header/cell defaults and use ordinary string
 headers when sufficient; do not add `text-base` header spans or blanket CSS. Preserve `Badge`
@@ -178,32 +206,29 @@ Map each outline landmark and heading to its source location and rendered DOM ro
 landmark without matching implementation evidence is a failed handoff. The coordinator verifies
 the rendered `main` and heading roles in the desktop browser when access is available.
 
-Do not place implementation-policy notes in product UI (for example, a statement about the absence
-of a composite score or the radius token) unless that information helps the actual user task. Treat
-synthetic values as illustrative sample data and label them as such when a viewer could mistake them
-for live operations. Do not invent numeric safety thresholds, severity cutoffs, regulatory claims,
-or imperative operational actions. A sample/illustrative disclaimer does not validate or make up
-for missing operational policy. Use a cited Owner/source policy; when none is supplied, say that the
-threshold policy is unavailable and refer people to their approved operating guidance. Do not infer
-flight actions from synthetic values. Never invent the name, section number, contents, or authority
-of a handbook, OEM manual, regulation, or other policy source. A source citation is valid only when
-the source was supplied or actually inspected; when `DEBUG=true`, also log that read. The checker
-validates the cited source and excerpt in either mode. Otherwise refer generically to approved
-operating guidance.
+Do not add implementation-policy notes or generic demo/sample/prototype caveats to product UI unless
+the Owner explicitly requests them. This includes labels such as `Demo only`, `Sample data`, `Local
+demo`, `not live`, or `no live system changed`. Keep truthful, actionable status, error, warning,
+availability, and data-quality messages that help users understand the actual product state. If a
+local interaction simulates an external action, never claim that the external operation succeeded
+unless it actually did; keep the result copy accurate without adding an unrequested simulation
+disclaimer.
 
-If a local demo simulates a real operational action, label the action/result visibly as a simulation
-and say that no live system changed. A report disclaimer does not correct product copy that says a
-link was restored, a command was accepted, or a handshake was verified when no real system was
-contacted.
+Treat synthetic values as synthetic in implementation records and keep totals, percentages, dates,
+and cohort scopes internally consistent; clearly distinguish separate datasets in the audit. Do not
+add a visible sample/demo label solely because data is synthetic or could be mistaken for live state
+unless the Owner requests it. Do not invent telemetry events, numeric safety thresholds, severity
+cutoffs, regulatory claims, or imperative operational actions. A label or disclaimer does not
+validate missing policy. Use a cited Owner/source policy; when none is supplied, say that a required
+threshold policy is unavailable and keep follow-up wording neutral. Do not infer flight actions from
+synthetic values. Never invent the name, section number, contents, or authority of a handbook, OEM
+manual, regulation, or other policy source. A source citation is valid only when the source was
+supplied or actually inspected; when `DEBUG=true`, also log that read. The checker validates the
+cited source and excerpt in either mode. Otherwise refer generically to approved operating guidance.
 
-For synthetic dashboards or operational examples, show a visible `Sample data`/`Local demo`
-disclosure wherever figures could be mistaken for live state. Keep metric totals, percentages,
-dates, and cohort scopes consistent; clearly label distinct datasets. Do not invent telemetry
-events, policy thresholds, severity cutoffs, or imperative operations actions. If policy is not
-supplied, state that its threshold is unavailable and use neutral example follow-up wording. Create
-`CONTENT-AUDIT.md` listing each claim, status, key metric, time range, and action with its source or
-prompt basis, sample/simulation classification, data-scope check, visible disclosure, and code
-location.
+Create `CONTENT-AUDIT.md` listing each claim, status, key metric, time range, and action with its
+source or prompt basis, sample/simulation classification, data-scope check, disclosure decision
+(Owner-requested or omitted under this rule), and code location.
 For category distributions with displayed percentages, calculate each share as `count / total × 100`,
 state the rounding precision, and total the rounded values shown in `Consistency / Calculation` as
 `Displayed rounded shares: sum(...) = N%`. Verify the sum against the chart/table. Do not claim the
@@ -226,9 +251,9 @@ safety thresholds.
 For every computed metric or aggregate, include the exact formula, input rows, resulting value, and
 dataset scope in `Consistency / Calculation`; verify it against the rendered/source data. Never call
 one record's reading a fleet or cohort aggregate. Audit every visible status/severity label. If a
-synthetic classification lacks authoritative policy, keep it neutral or mark it illustrative-only
-and explicitly not an approved operational classification; a general sample disclosure does not
-make that label authoritative.
+synthetic classification lacks authoritative policy, omit it or use neutral wording; do not present
+it as an operational classification. A sample/demo label does not make an unsupported classification
+authoritative.
 
 Control labels and selected values must describe the user's choice, not expose a raw implementation
 value such as `all`, `q1`, or an enum key. Use dates/ranges that match the data; call a range Q1/Q2

@@ -13,7 +13,7 @@ export const demo: DemoMeta = {
       name: 'Default',
       render: () => (
         <FieldRoot className='flex-row justify-center tems-center gap-2'>
-          <FieldLabel className='flex items-center gap-2'>
+          <FieldLabel className='flex cursor-pointer items-center gap-2'>
             <CheckboxRoot defaultChecked />
             Enable notifications
           </FieldLabel>
@@ -24,7 +24,7 @@ export const demo: DemoMeta = {
       name: 'Indeterminate',
       render: () => (
         <FieldRoot className='flex-row items-center gap-2'>
-          <FieldLabel className='flex items-center gap-2'>
+          <FieldLabel className='flex cursor-pointer items-center gap-2'>
             <CheckboxRoot indeterminate />
             Mixed selection
           </FieldLabel>
@@ -54,7 +54,7 @@ export const demo: DemoMeta = {
       name: 'Labeling a checkbox',
       render: () => (
         <FieldRoot className='flex-row items-center gap-2'>
-          <FieldLabel className='flex items-center gap-2'>
+          <FieldLabel className='flex cursor-pointer items-center gap-2'>
             <CheckboxRoot />
             Accept terms and conditions
           </FieldLabel>
@@ -88,7 +88,7 @@ export const demo: DemoMeta = {
       render: () => (
         <Form className='w-64'>
           <FieldRoot name='stayLoggedIn'>
-            <FieldLabel className='flex items-center gap-2'>
+            <FieldLabel className='flex cursor-pointer items-center gap-2'>
               <CheckboxRoot defaultChecked />
               Stay logged in for 7 days
             </FieldLabel>

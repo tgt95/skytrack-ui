@@ -22,7 +22,7 @@ export function OverviewStyle({ className = '' }: { className?: string }) {
             Host Grotesk - IBM Plex Sans / Mono
           </p>
           <CardHeading className='h-auto items-start'>
-            <CardTitle id='type-rhythm-title' as='h2' className='h1 line-clamp-none'>
+            <CardTitle size='h2' id='type-rhythm-title' className='line-clamp-none'>
               Designing <br /> with rhythm and hierarchy
             </CardTitle>
           </CardHeading>

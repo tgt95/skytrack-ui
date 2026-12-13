@@ -11,7 +11,7 @@
 
 ## Usage
 
-Use Split Button when one action is clearly dominant and the menu holds variants or follow-ups of that same action: **Save** with *Save as draft*, **Export** with *Export as CSV*, **Publish** with *Schedule*.
+Use Split Button when one action is clearly dominant and the menu holds variants or follow-ups of that same action: **Save** with _Save as draft_, **Export** with _Export as CSV_, **Publish** with _Schedule_.
 
 - **Fit:** The primary action covers most cases; the menu is the short tail of related options.
 - **Avoid:** Actions of equal weight, unrelated commands, navigation, filters, or settings.
@@ -35,10 +35,10 @@ The primary half acts immediately. The caret opens a menu; nothing opens from th
 - **Menu:** Owned by Menu, including arrow keys, Escape, outside click, and focus return. Do not build a custom popup.
 - **Unavailable action:** Disable the action half and keep the menu reachable when its items are still valid.
 
-| Do                                                                  | Don't                                                                | Why                                                                     |
-| ------------------------------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Pair one dominant action with a short list of related actions.      | Use a split button for commands with equal weight or unrelated jobs. | The joined control implies a hierarchy that the commands do not have.   |
-| Keep the caret menu short and scoped to the same object and task.   | Hide unrelated page or system commands behind the caret.              | People scan the primary label and expect the menu to continue it.        |
+| Do                                                                | Don't                                                                | Why                                                                   |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Pair one dominant action with a short list of related actions.    | Use a split button for commands with equal weight or unrelated jobs. | The joined control implies a hierarchy that the commands do not have. |
+| Keep the caret menu short and scoped to the same object and task. | Hide unrelated page or system commands behind the caret.             | People scan the primary label and expect the menu to continue it.     |
 
 **Live demo variant:** `Disabled action`
 

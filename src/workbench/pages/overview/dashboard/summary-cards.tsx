@@ -134,7 +134,7 @@ export function SummaryCardsSection() {
       <Card aria-labelledby='usage-cycle-title'>
         <CardHeader>
           <CardHeading>
-            <CardTitle id='usage-cycle-title' className='text-sm font-medium'>
+            <CardTitle size='h2' id='usage-cycle-title' className='font-medium'>
               5 days remaining in cycle
             </CardTitle>
           </CardHeading>

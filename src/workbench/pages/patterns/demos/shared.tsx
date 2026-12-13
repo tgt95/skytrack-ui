@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { FullscreenPreview } from '@/workbench/shared/fullscreen-preview'
 import {
   ToastClose,
   ToastContent,
@@ -107,9 +108,12 @@ export function UseCaseSection({
           <span className='text-xs font-semibold sub-heading uppercase tracking-wider text-muted-foreground'>
             {demo.interactive ? 'Interactive example' : 'Visual example'}
           </span>
-          <span className='text-xs font-semibold sub-heading uppercase tracking-wider text-muted-foreground'>
-            {demo.interactive ? 'Try it' : 'Reference'}
-          </span>
+          <div className='flex items-center gap-2'>
+            <span className='text-xs font-semibold sub-heading uppercase tracking-wider text-muted-foreground'>
+              {demo.interactive ? 'Try it' : 'Reference'}
+            </span>
+            <FullscreenPreview title={title}>{children}</FullscreenPreview>
+          </div>
         </div>
         <div className='@container flex min-h-80 min-w-0 flex-wrap items-center justify-center gap-4 p-4 sm:p-6'>
           <div className='min-w-0 w-full space-y-4'>

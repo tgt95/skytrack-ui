@@ -32,8 +32,8 @@ Dragging or using the keyboard changes the space assigned to neighboring panels.
 
 Set an explicit height on the group and choose panel constraints from the content. The group fills its parent size, so provide a definite height through `style`. On narrow screens, use a stacked or single-panel layout when two regions cannot remain useful side by side. Do not rely on users to resize around clipped or inaccessible content.
 
-| Do | Don't | Why |
-| --- | --- | --- |
+| Do                                                                | Don't                                                                                  | Why                                                                 |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | Keep two related work areas visible and set useful minimum sizes. | Split unrelated destinations or let a panel shrink until its content becomes unusable. | Resizing should support one task while preserving readable content. |
 
 **Live demo variant:** `Vertical`

@@ -16,6 +16,7 @@ Use Select when people need to choose from a compact, predefined list of options
 SkyTrack UI's Select supports multiple selection (`multiple` prop) when the option set is compact and selection benefits from remaining visible.
 
 When choosing between selection components:
+
 - **Radio Group vs. Single Select:** Use Radio Group when a short set of mutually exclusive options fits comfortably and benefits from being visible at once. Use single Select when space is limited or people need to choose from a longer list.
 - **Checkbox Group vs. Multi-Select:** Use Checkbox Group when the choices fit comfortably together and people benefit from comparing them without opening a dropdown. Use multi-select Select when space constraints make a visible group impractical.
 - **Combobox vs. Select:** Use Combobox (or Autocomplete for single-item lookups) when the list is long, dynamic, or requires keyword search and filtering. Select does not provide built-in search.

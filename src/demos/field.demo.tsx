@@ -126,7 +126,7 @@ export const demo: DemoMeta = {
         <FieldGroup className='w-64'>
           <FieldRoot name='contactUpdates'>
             <FieldItem>
-              <FieldLabel className='flex items-center gap-2 font-normal'>
+              <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
                 <CheckboxRoot value='email' />
                 Email me product updates
               </FieldLabel>

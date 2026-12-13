@@ -373,7 +373,7 @@ export function CardSpecimen({ size = 'md', state = 'standard' }: { size?: strin
     >
       <CardHeader>
         <CardHeading>
-          <CardTitle as='h3' id={titleId}>
+          <CardTitle size='h3' id={titleId}>
             {isLong ? 'A longer card title that stays on one line' : 'Mission summary'}
           </CardTitle>
           {showToolbar && (

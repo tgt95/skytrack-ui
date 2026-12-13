@@ -34,7 +34,7 @@ export function ComponentsCatalog({ filtered, onSelectComponent }: ComponentsCat
                         onSelectComponent(demo.id)
                       }
                     }}
-                    className='cursor-pointer overflow-hidden rounded-(--radius) border border-border bg-card text-left hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-primary'
+                    className='cursor-pointer overflow-hidden rounded-(--radius) border border-border bg-card text-left hover:-translate-y-0.5 hover:shadow-xs hover:border-border-strong focus-visible:outline-2 focus-visible:outline-primary transition-all'
                   >
                     <div
                       className={`showcase-thumbnail thumbnail-${demo.id} flex h-64 items-center justify-center overflow-hidden bg-card-nested p-6`}
@@ -47,7 +47,7 @@ export function ComponentsCatalog({ filtered, onSelectComponent }: ComponentsCat
                         <ThumbnailPreview demo={demo} />
                       </div>
                     </div>
-                    <div className='flex items-center justify-between gap-3 border-t border-border p-4'>
+                    <div className='flex items-center justify-between gap-3 border-t border-border px-4 py-3'>
                       <div className='font-medium'>{demo.title}</div>
                       <Badge
                         count={

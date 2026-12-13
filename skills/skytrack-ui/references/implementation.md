@@ -15,9 +15,9 @@ do not copy their shell or require vendor floorplan names.
 
 If project evidence is missing or conflicting about the user task, objects, or flow; no suitable pattern exists; or multiple plausible IA structures would materially change groupings, order, or task path, research external IA patterns for that assignment. Cite useful sources and compare them with SkyTrack's constraints; do not copy another product's structure without checking fit. If material uncertainty remains, ask only the decision needed to proceed under the selected mode.
 
-For product UI, preserve established domain navigation and use the user's task flow to structure each screen. Reuse the existing shell, menu, route names, and placement; mark the active location. Add breadcrumbs only for genuinely nested routes when they improve orientation. Do not create duplicate navigation.
+For product UI, preserve established domain navigation and use the user's task flow to structure each screen. Reuse the existing shell, menu, route names, and placement; mark the active location. Every sub-page entered from a parent context needs an in-context return affordance: Breadcrumb for hierarchy, Back for drill-in or sequential flow, Close for an overlay or drawer. Do not rely on global navigation if it does not return to the prior context, and do not duplicate an equivalent route cue.
 
-Group related information meaningfully, generally by domain object. Keep fields for one object together and order object groups by task sequence and dependencies. Split an object's fields only when the actual workflow requires it. Subdivide large groups by semantic relationship rather than an arbitrary field-count threshold. Keep required and safety-critical information visible; show what supports the current decision first and progressively disclose advanced or infrequent details.
+Group related information meaningfully, generally by domain object. Keep fields for one object together and order object groups by task sequence and dependencies. Split an object's fields only when the actual workflow requires it. Subdivide large groups by semantic relationship rather than an arbitrary field-count threshold. Keep required and safety-critical information visible; show what supports the current decision first and progressively disclose advanced or infrequent details. For icon-only actions and meaningful lead icons that replace an explicit label, add a hover Tooltip naming the action or data attribute. Do not repeat visible labels or explain decorative/self-evident icons. Give icon-only controls an accessible name independently of Tooltip copy. Explain non-obvious disabled reasons in a hover Tooltip; keyboard fallback is not required by this rule.
 
 Choose page structure by relationship and sequence: use sections for groups serving the same task, tabs for independent groups users move between, steps for sequential stages with clear inputs and outputs, and split view when users select an item and inspect or edit its details alongside it.
 
@@ -29,7 +29,7 @@ failure states; each should explain the current condition and the next useful ac
 decide how object identity, filters, selection actions, and list/detail navigation adapt. Do not
 only compress the desktop layout.
 
-Use semantic sections/headings or `Fieldset` to express relationships before adding a visual surface. Cards are flexible: add a surface when it clarifies a distinct module, state, or independent action; nested cards may express deeper abstraction when the content warrants it. Do not turn every subgroup into a card. For multi-level layouts, follow SkyTrack surface layering: `bg-canvas` (L0 page/shell) → `bg-card` (L1 card) → `bg-card-nested` with `text-card-nested-foreground` (L2 nested group) → alternate back to `bg-card` (L3 deep group). Interactive rows use alpha-based `hover:bg-accent` / `bg-accent` (avoid extra opacity modifiers like `bg-accent/50`); avoid placing `bg-secondary` directly over opaque `bg-muted` in dark mode, and keep `Input` inside dark L3 on `bg-card-nested` (or `bg-background/70`) so field depth remains clear. Verify text/surface contrast in supported themes and keep color token-linked.
+Use semantic sections/headings or `Fieldset` to express relationships before adding a visual surface. Cards are flexible: add a surface when it clarifies a distinct module, state, or independent action; nested cards may express deeper abstraction when the content warrants it. Do not turn every subgroup into a card. Keep the global `body` on `bg-background`; choose `bg-canvas` or `bg-background` at the page/shell root based on composition. Multi-card/module pages generally use canvas, while one focused content surface may use background. For multi-level layouts, follow SkyTrack surface layering: `bg-canvas` (L0 page/shell) → `bg-card` (L1 card) → `bg-card-nested` with `text-card-nested-foreground` (L2 nested group) → alternate back to `bg-card` (L3 deep group). Interactive rows use alpha-based `hover:bg-accent` / `bg-accent` (avoid extra opacity modifiers like `bg-accent/50`); avoid placing `bg-secondary` directly over opaque `bg-muted` in dark mode, and keep `Input` inside dark L3 on `bg-card-nested` (or `bg-background/70`) so field depth remains clear. Verify text/surface contrast in supported themes and keep color token-linked.
 
 For form grids, use one column on narrow screens and one to two columns as the desktop baseline. Let content justify up to four columns for short, same-level fields when higher density improves scanning. Choose each field's span from its control type and expected value length: long text, URLs, or descriptive values need more space; compact values may share a row. Preserve logical grouping and mobile order. Use a 16px form gap unless the reference or task specifies otherwise.
 
@@ -87,9 +87,11 @@ If any check fails, do not keep shrinking labels or compressing the plot. Change
 
 Treat these slice/series counts as evidence-informed defaults, not proof that every chart under the threshold is readable. Check the real data, reference, task, and viewport; state a material exception and its rationale. The chart-quality evidence is task-based: ask whether users can identify the takeaway, distinguish the relevant values, retrieve exact values when needed, and use the chart without relying on color or hover alone.
 
-Evidence basis: [Cleveland & McGill, *Graphical Perception* (1984)](https://doi.org/10.1080/01621459.1984.10478080) compares accuracy across visual encodings; [CFPB data visualization guidance](https://cfpb.github.io/design-system/guidelines/data-visualization-guidelines) and the [UK Analysis Function chart checklist](https://analysisfunction.civilservice.gov.uk/policy-store/charts-a-checklist/) provide operational category/series and accessibility heuristics. The UK checklist explicitly avoids a universal label-size minimum because published charts can be resized; use rendered legibility checks instead.
+Evidence basis: [Cleveland & McGill, _Graphical Perception_ (1984)](https://doi.org/10.1080/01621459.1984.10478080) compares accuracy across visual encodings; [CFPB data visualization guidance](https://cfpb.github.io/design-system/guidelines/data-visualization-guidelines) and the [UK Analysis Function chart checklist](https://analysisfunction.civilservice.gov.uk/policy-store/charts-a-checklist/) provide operational category/series and accessibility heuristics. The UK checklist explicitly avoids a universal label-size minimum because published charts can be resized; use rendered legibility checks instead.
 
 ## Inspect and compose
+
+Group content by meaning before assigning spacing. Keep details for the same object, state, or action in one semantic wrapper; use a tighter internal gap than the gap between independent modules. A parent's `gap-*` spaces direct children as peers, so wrap related siblings before applying that parent gap. Follow [Proximity and spacing hierarchy](UI_RULES.md#proximity-and-spacing-hierarchy) and confirm the rendered grouping.
 
 - **Load the installed package theme first:** every consumer of `skytrack-ui` imports
   `skytrack-ui/styles.css` exactly once from its app entry point. Before evaluating component
@@ -157,11 +159,12 @@ Evidence basis: [Cleveland & McGill, *Graphical Perception* (1984)](https://doi.
   each mapped path and installed export even when read logging is off. Re-run the gate when a
   component, export, or package version changes. Keep the generated gate record; the final stage
   checks that its evidence hashes still match and that app source changed after its PASS timestamp.
+
 - Read logging is disabled by default. Only when the environment is exactly `DEBUG=true`, maintain
   `FILE-READ-LOG.md` chronologically by prefixing logger calls with `DEBUG=true`, for example:
   `DEBUG=true node skills/skytrack-ui/references/scripts/read-and-log.mjs --path <file> --reason <why>`.
   The helper records timestamp, content SHA-256, logger method, and read scope. Use `--heading
-  "<exact heading>"` or a narrow `--lines` range for long references. A full-file `AGENT_GUIDE.md`
+"<exact heading>"` or a narrow `--lines` range for long references. A full-file `AGENT_GUIDE.md`
   read fails preflight only when DEBUG logging is enabled, unless the task explicitly audits the
   entire guide and both checker stages include `--allow-full-guide-read`. When DEBUG is unset or
   differs from the exact string `true`, do not invoke the logger or create/append the log, leave map
@@ -180,13 +183,17 @@ Evidence basis: [Cleveland & McGill, *Graphical Perception* (1984)](https://doi.
 - If no candidate or supported composition meets the requirement, state the concrete missing
   capability and why available parts cannot satisfy it. When the library meets only part of the
   requirement, retain that part and custom-build only the gap.
-- Broad custom CSS is allowed using DS tokens and Tailwind utilities. Prefer supported variants/props
-  when they fit. A substantially different visual design may justify a local component composed from
-  library primitives. A visual preference or shorter implementation is not a capability gap. Fix a
-  confirmed appearance defect through a verified prop, slot, class, or composition first. A fallback
-  needs a concrete unmet behavior, semantic, accessibility, or visual requirement; record the
-  attempted supported composition and why it cannot satisfy that requirement. Preserve verified
-  APIs and accessibility; avoid copying library internals or brittle deep selectors.
+- Prefer the installed component's supported variant, prop, slot, or composition, then its public
+  `className` with SkyTrack tokens/Tailwind. If a concrete reference or testable visual requirement
+  remains unmet, an authorized task may use a CSS override scoped to the component while retaining
+  it. A vague preference alone does not qualify. Never fork or replace a library component for a
+  visual-only gap. Record the target, installed API evidence, why public options fail, selector scope,
+  and rendered result; see `implementation-gates.md`. If the same override recurs, propose a reusable
+  library API/variant instead of duplicating CSS.
+- A local custom/native fallback is separate from a CSS override. Use one only for a concrete
+  behavior, semantic, accessibility, or structural capability gap; record why verified library
+  parts cannot meet that need. A substantially different screen composition may combine library
+  primitives, but must not replace a supported component solely to achieve a visual preference.
 - Use semantic HTML for structure and library controls for interactive parts. Create shared app
   components only when reuse is demonstrated; do not automatically promote route-specific
   compositions into the shared package.
@@ -217,12 +224,14 @@ Evidence basis: [Cleveland & McGill, *Graphical Perception* (1984)](https://doi.
 - Add `CONTENT-AUDIT.md` for substantive/delegated screens. Inventory user-facing claims, status
   labels, numeric metrics, date ranges, and next actions; cite the supplied prompt/source, identify
   each item as sourced, synthetic sample, or local simulation, record its dataset scope and
-  consistency check, and point to its visible disclosure and code location. Synthetic operational
-  data must be labeled as a local sample/demo where it could look live. Keep related totals,
+  consistency check, and record the disclosure decision and code location. Do not add a visible
+  demo/sample/simulation label unless the Owner requests one, even when synthetic data could look
+  live. Keep related totals,
   percentages, cohorts, and dates coherent or label distinct scopes. Never invent live telemetry,
   safety policies/thresholds, or prescriptive operational instructions. If policy is unavailable,
   state that fact and keep follow-up wording neutral; generic “approved guidance” text is not proof
-  of an actual directive. Local simulations must visibly state that no live system changed.
+  of an actual directive. Never claim an external operation succeeded when the local UI only
+  simulated it; do not add a simulation disclaimer unless the Owner requests one.
   `CONTENT-AUDIT.md` must use `Source evidence` and `Consistency / Calculation` columns. For sourced claims, give the opened
   `file:line` and an exact quoted excerpt that supports the claim; generic labels such as
   “Prompt requirement,” “official,” or “design policy” are not evidence. A synthetic-only row must
@@ -231,15 +240,15 @@ Evidence basis: [Cleveland & McGill, *Graphical Perception* (1984)](https://doi.
   repeated per-record actions. Only the exact cited excerpt supports the wording it contains;
   citing another line in the same file does not authorize unrelated values or actions. The
   implementation and generated audit/report files are not product-policy sources. A sample
-  disclosure does not authorize directive copy. When the provided prompt and opened source files do
+  label does not authorize directive copy. When the provided prompt and opened source files do
   not authorize an operational command, remove it or use neutral wording that explicitly says no
   authorized action was supplied; do not infer a flight command from the metric or status.
 - Audit safety/severity labels as claims too. Do not assign warning/critical/reserve status from a
-  synthetic percentage when no supplied policy defines its meaning. Use neutral sample wording or
-  clearly mark the label as illustrative-only and not an approved operational classification.
+  synthetic percentage when no supplied policy defines its meaning. Omit the unsupported label or
+  use neutral wording; do not present it as an operational classification.
   Audit every rendered status/severity label, including badges and per-record classifications.
-  Synthetic classifications must be explicitly illustrative-only and not approved policy; a general
-  sample-data banner does not authorize a safety classification. Aggregate labels must be calculated
+  Keep synthetic provenance in the internal content audit; do not expose an illustrative-only label
+  or sample-data banner unless the Owner requests it. Aggregate labels must be calculated
   from the stated dataset, not copied from one record or invented independently. Record the exact
   formula, input rows, resulting value, and scope in the content audit. Keep totals, percentages, and
   dates mathematically consistent; a separate synthetic metric must name its separate scope. For a
@@ -284,8 +293,8 @@ cell.
 
 For every coverage row, verify the named subpath against `node_modules/skytrack-ui/package.json`'s
 actual `exports`; record the exact resolved declaration and runtime paths under that installed
-  package. A source-checkout declaration/runtime file, even at the same version, cannot prove the
-  consumer API. A missing installed source file is an explicit evidence gap: inspect
+package. A source-checkout declaration/runtime file, even at the same version, cannot prove the
+consumer API. A missing installed source file is an explicit evidence gap: inspect
 the installed export target and record the limitation before the preflight gate. Use the nearest
 compatible demo as a composition example, then validate every part and prop against installed
 types/runtime. Do not start UI implementation until the shared preflight gate accepts these exact
@@ -320,16 +329,18 @@ props, slots, and supported compositions for task-specific requirements. Do not 
 library classes from consumer CSS for visual normalization or preference, and do not add styled
 children merely to counter component typography.
 
-An internal-class CSS override is allowed only to repair a reproduced functional or accessibility
-defect after verifying no public API, supported slot, or composition can fix it. Visual preference,
-density alone, or a wish to make every component 16px is not an exception. An agent may apply an
-evidence-complete repair without prior Owner approval. Scope the selector under a unique wrapper to
-the exact component/class; never use a global selector. Record the inspected API/types, package
-version and runtime source, closest demo, attempted alternatives and why each failed, and screenshot
-or reproducible steps. Validate the repaired behavior/accessibility and include evidence in the
-handoff; missing evidence fails the handoff. Preserve `DataTable` header/cell defaults and `Badge`
-default size, uppercase, and tracking;
-do not add redundant `text-base`, `normal-case`, or blanket CSS overrides.
+For a concrete reference or testable visual requirement that public variants, props, slots,
+compositions, and `className` with SkyTrack tokens/Tailwind cannot meet, an authorized task may use an
+evidence-complete CSS override while retaining the library component. A vague preference, density
+alone, or a wish to make every component 16px is not enough. Scope the selector under a unique
+screen/component wrapper; prefer a stable package `data-slot` when available, otherwise use the
+narrowest verified selector. Never use a global selector or fork/replace a component for a
+visual-only gap. Record the target/reference, installed package version, component/API/types/runtime
+and closest demo inspected, why public options failed, selector scope, and screenshot or
+reproducible render check. If the pattern recurs, propose a reusable library API/variant. Missing
+evidence fails the handoff; see [implementation gates](implementation-gates.md). Preserve
+`DataTable` header/cell defaults and `Badge` default size, uppercase, and tracking; do not add
+redundant `text-base`, `normal-case`, or blanket CSS overrides.
 
 Before handoff, verify heading-role classes against the outline, check computed heading families
 when browser evidence is available, and confirm badges/labels do not wrap into fragments, clip,
@@ -343,17 +354,18 @@ action and one meaningful control and confirm the visible result. If the interac
 real operation, confirm the UI continues to state that it is simulated. Date/range labels must match
 the represented dates; only use Q1/Q2 when the applicable fiscal calendar is defined.
 
-Keep implementation-policy explanations out of product copy unless they help the user task. Identify
-synthetic data as illustrative where it could be mistaken for live operations. Do not invent numeric
-safety thresholds, severity cutoffs, regulatory claims, or imperative operational actions. A sample
-disclaimer does not make an invented policy valid. Use cited Owner/source policy; if none is supplied,
-state that the policy is unavailable and direct people to approved operating guidance. Do not infer
-flight actions from synthetic values. Never invent a policy document name, section number, contents,
-or authority. A citation is valid only when its source was supplied or actually inspected; when
-`DEBUG=true`, the read log must also show it was opened. The checker validates the cited file and
-exact excerpt in either mode. Otherwise use a generic reference to approved operating guidance. If a local demo simulates a real
-operational action, label the action/result in product UI as simulated and state that no live system
-changed; a report disclaimer is not enough.
+Keep implementation-policy explanations and generic demo/sample/prototype disclaimers out of product
+copy unless the Owner requests them. Preserve truthful, actionable status, error, warning,
+availability, and data-quality messages. Identify synthetic provenance in internal content audits;
+visible demo/sample labels require an Owner request. Do not claim an external action succeeded when
+the local UI only simulated it. Do not invent numeric safety thresholds, severity cutoffs, regulatory
+claims, or imperative operational actions. A label or disclaimer does not make an invented policy
+valid. Use cited Owner/source policy; if none is supplied, state that the policy is unavailable and
+direct people to approved operating guidance. Do not infer flight actions from synthetic values.
+Never invent a policy document name, section number, contents, or authority. A citation is valid only
+when its source was supplied or actually inspected; when `DEBUG=true`, the read log must also show it
+was opened. The checker validates the cited file and exact excerpt in either mode. Otherwise use a
+generic reference to approved operating guidance.
 
 When `DEBUG=true`, log prompt and instruction files when actually opened. If a rule was injected by
 the runtime and no file was read, identify it as injected instead of claiming a read. Count actual
@@ -372,7 +384,7 @@ For substantive or delegated UI work, run `node skills/skytrack-ui/references/sc
 before code. After implementation run `--stage final` with `--source-root`, `--coverage`,
 `--typography`, `--report`, `--ia`, `--reconciliation`, `--component-typography`,
 `--semantic-colors`, `--radius-audit`, `--content-audit`, `--interaction-audit`, and the same
-  `--package-tarball` and `--gate-record`. Add `--read-log <FILE-READ-LOG.md>` to both stages only
+`--package-tarball` and `--gate-record`. Add `--read-log <FILE-READ-LOG.md>` to both stages only
 when `DEBUG=true`; prefix logger commands with the same exact environment value. The final stage
 requires exactly one installed `skytrack-ui/styles.css` import and resolves/inspects its installed
 export directly. Add `--require-main` for page routes. For prompt probes,

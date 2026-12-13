@@ -79,11 +79,11 @@ Render order is media, title, description, then actions. Every part is optional;
 
 `size` scales spacing, the media mark, and the copy:
 
-| Size      | Root padding | Gap | Default media | Title      | Description |
-| --------- | ------------ | --- | ------------- | ---------- | ----------- |
-| `sm`      | 16px         | 8px | 20px mark     | `text-sm`  | `text-xs`   |
-| `default` | 24px         | 16px (media-title), 8px (title-description) | 24px mark | `text-sm` | `text-sm` |
-| `lg`      | 40px         | 16px| 28px mark     | `text-base`| `text-sm`   |
+| Size      | Root padding | Gap                                         | Default media | Title       | Description |
+| --------- | ------------ | ------------------------------------------- | ------------- | ----------- | ----------- |
+| `sm`      | 16px         | 8px                                         | 20px mark     | `text-sm`   | `text-xs`   |
+| `default` | 24px         | 16px (media-title), 8px (title-description) | 24px mark     | `text-sm`   | `text-sm`   |
+| `lg`      | 40px         | 16px                                        | 28px mark     | `text-base` | `text-sm`   |
 
 Empty has no interactive states of its own. Actions inside `EmptyContent` keep their own focus, hover, and disabled states. There is no loading, error, or selected state; those belong to the component or region that owns the data.
 
@@ -104,14 +104,14 @@ Empty has no interactive states of its own. Actions inside `EmptyContent` keep t
 Import named parts from `skytrack-ui/empty` (or `@/components/ui/empty` locally):
 `Empty`, `EmptyMedia`, `EmptyTitle`, `EmptyDescription`, `EmptyContent`, `emptyVariants`.
 
-| Prop        | Target          | Type                              | Default     |
-| ----------- | --------------- | --------------------------------- | ----------- |
-| `variant`   | `Empty`         | `'default' \| 'simple'`           | `'default'` |
-| `size`      | `Empty`         | `'sm' \| 'default' \| 'lg'`       | `'default'` |
-| `className` | All parts       | `string`                          | `undefined` |
-| `children`  | `EmptyMedia`    | `React.ReactNode`                 | built-in mark |
-| `icon`      | `EmptyMedia`    | `React.ComponentType<{ className?: string }>` | `FolderDashedIcon` |
-| `children`  | `EmptyContent`  | `React.ReactNode`                 | `undefined` |
+| Prop        | Target         | Type                                          | Default            |
+| ----------- | -------------- | --------------------------------------------- | ------------------ |
+| `variant`   | `Empty`        | `'default' \| 'simple'`                       | `'default'`        |
+| `size`      | `Empty`        | `'sm' \| 'default' \| 'lg'`                   | `'default'`        |
+| `className` | All parts      | `string`                                      | `undefined`        |
+| `children`  | `EmptyMedia`   | `React.ReactNode`                             | built-in mark      |
+| `icon`      | `EmptyMedia`   | `React.ComponentType<{ className?: string }>` | `FolderDashedIcon` |
+| `children`  | `EmptyContent` | `React.ReactNode`                             | `undefined`        |
 
 `Empty` and every part accept standard `div` props, so `id`, `role`, `aria-*`, and data attributes pass through. Parts read the root context; used outside `Empty`, they fall back to `variant='default'` and `size='default'`. Use `emptyVariants` only when you need the root's class recipe on another element.
 

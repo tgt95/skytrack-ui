@@ -25,7 +25,7 @@ export function TablesSection() {
       <Card as='div' aria-labelledby='invoice-title' className='relative h-full p-6 xl:col-span-2'>
         <CardHeader>
           <CardHeading>
-            <CardTitle id='invoice-title' as='h5' className='h5 heading'>
+            <CardTitle size='h5' id='invoice-title' className='heading'>
               Invoice #INV-2847
             </CardTitle>
             <CardToolbar aria-label='Invoice status'>
@@ -83,7 +83,7 @@ export function TablesSection() {
       <Card as='div' aria-labelledby='kitchen-island-title' className='relative h-full p-6'>
         <CardHeader>
           <CardHeading>
-            <CardTitle id='kitchen-island-title' as='h5' className='h5 heading'>
+            <CardTitle size='h5' id='kitchen-island-title' className='heading'>
               Kitchen Island
             </CardTitle>
             <CardToolbar aria-label='Kitchen light power'>
@@ -130,7 +130,7 @@ export function TablesSection() {
       <Card as='div' aria-labelledby='shortcuts-title' className='relative h-full p-6'>
         <CardHeader>
           <CardHeading>
-            <CardTitle id='shortcuts-title' as='h5' className='h5 heading'>
+            <CardTitle size='h5' id='shortcuts-title' className='heading'>
               Shortcuts
             </CardTitle>
           </CardHeading>
@@ -166,7 +166,7 @@ export function TablesSection() {
       <Card as='div' aria-labelledby='notifications-title' className='relative h-full p-6'>
         <CardHeader>
           <CardHeading>
-            <CardTitle id='notifications-title' as='h5' className='h5 heading'>
+            <CardTitle size='h5' id='notifications-title' className='heading'>
               Notifications
             </CardTitle>
           </CardHeading>

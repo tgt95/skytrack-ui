@@ -18,7 +18,7 @@ decorative and expose loading state on its containing region.
 ```tsx
 import { Skeleton } from '@/components/ui/skeleton'
 
-<section role='status' aria-label='Loading mission details' aria-busy='true'>
+;<section role='status' aria-label='Loading mission details' aria-busy='true'>
   <Skeleton className='mb-2 h-4 w-2/3' />
   <Skeleton className='h-4 w-full' />
 </section>

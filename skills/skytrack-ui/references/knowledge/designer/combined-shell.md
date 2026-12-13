@@ -27,10 +27,10 @@ Use Combined / Hybrid Shell for extensive enterprise cloud platforms and multi-p
 - **Contextual synchronization:** Changing the active module in the top bar instantly reloads the left sub-navigation without a full-page reload.
 - **Master-detail workspace:** Workspace grid pairs live resource tables with an inline property inspector panel for selected entities.
 
-| Do | Don't | Why |
-| --- | --- | --- |
-| Clearly separate macro suite selection (top) from micro task navigation (left). | Mix specific task links into the top bar. | Spatial separation clarifies global platform scope versus local task scope. |
-| Always show the active datacenter region and deployment environment prominently in the header. | Hide regional or tenant context. | Explicit regional awareness prevents accidental modifications on live production clusters. |
+| Do                                                                                             | Don't                                     | Why                                                                                        |
+| ---------------------------------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Clearly separate macro suite selection (top) from micro task navigation (left).                | Mix specific task links into the top bar. | Spatial separation clarifies global platform scope versus local task scope.                |
+| Always show the active datacenter region and deployment environment prominently in the header. | Hide regional or tenant context.          | Explicit regional awareness prevents accidental modifications on live production clusters. |
 
 **Live demo variant:** `Default`
 

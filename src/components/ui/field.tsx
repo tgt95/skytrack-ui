@@ -9,7 +9,7 @@ import type {
   FieldRootState
 } from '@base-ui/react/field'
 import { cn } from '@/lib/utils'
-import { focusRing } from '@/lib/focus-ring'
+import { focusRingInset } from '@/lib/focus-ring'
 import { CONTROL_SIZE_CLASSES, type ControlSize } from '@/lib/control-sizes'
 
 function mergeFieldClassName<State>(
@@ -77,7 +77,7 @@ function FieldControl({ className, size = 'default', ...props }: FieldControlPro
           'placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground',
           'data-disabled:cursor-not-allowed data-disabled:opacity-50',
           'data-invalid:border-destructive data-invalid:ring-destructive/20',
-          focusRing
+          focusRingInset
         ],
         className
       )}

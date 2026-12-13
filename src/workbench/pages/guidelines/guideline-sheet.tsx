@@ -3,6 +3,7 @@ import { CheckIcon, CopyIcon } from '@phosphor-icons/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { DemoMeta } from '@/workbench/shared/demo'
+import { FullscreenPreview } from '@/workbench/shared/fullscreen-preview'
 import { MarkdownRenderer } from '@/workbench/shared/guidelines/markdown-renderer'
 import type { ParsedGuideline } from '@/workbench/shared/guidelines/types'
 
@@ -188,7 +189,16 @@ export function ComponentGuidelineSheet({ guideline, demo, allDemos }: Component
                           Live preview: {activeVariant ? activeVariant.name : 'Preview'}
                         </span>
                       </div>
-                      {requestedVariantName && <Badge size='sm' count={tabKey} />}
+                      <div className='flex items-center gap-2'>
+                        {requestedVariantName && <Badge size='sm' count={tabKey} />}
+                        {activeVariant && (
+                          <FullscreenPreview title={`${targetDemo.title} · ${activeVariant.name}`}>
+                            <SheetDemoErrorBoundary name={activeVariant.name}>
+                              {activeVariant.render()}
+                            </SheetDemoErrorBoundary>
+                          </FullscreenPreview>
+                        )}
+                      </div>
                     </div>
                     <div className='flex min-h-36 w-full min-w-0 flex-wrap items-center justify-center gap-4 overflow-x-auto p-4 bg-muted/5'>
                       {activeVariant ? (

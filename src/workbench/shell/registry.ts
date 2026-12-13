@@ -105,6 +105,10 @@ export function pathForView(view: View, _panel?: ShowcasePanel | SheetPanel, com
   return `${BASE_PATH}${routes[view]}`
 }
 
+export function pathForCompositions(): string {
+  return `${BASE_PATH}/components/compositions`
+}
+
 export function pathForTools(panel?: ToolsPanel): string {
   const route =
     panel === 'sheet'
@@ -127,8 +131,13 @@ const LEGACY_VIEW_ALIASES: Record<string, ShowcasePanel> = {
 
 export function readComponentFromUrl(): string | null {
   const routeId = currentRoutePath().match(/^\/components\/([^/]+)$/)?.[1]
+  if (routeId === 'compositions') return null
   const id = routeId ? decodeURIComponent(routeId) : new URLSearchParams(window.location.search).get('component')
   return id && demosMap[id] ? id : null
+}
+
+export function readCompositionsPageFromUrl(): boolean {
+  return currentRoutePath() === '/components/compositions'
 }
 
 export function readFoundationPageFromUrl(): FoundationPage {

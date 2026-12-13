@@ -122,6 +122,7 @@ import {
   CardHeadingProps,
   CardProps,
   CardTitleProps,
+  CardTitleSize,
   CardToolbarProps
 } from '@/components/ui/card'
 import {
@@ -406,7 +407,8 @@ import {
   NumberFieldIncrement,
   NumberFieldInput,
   NumberFieldScrubArea,
-  NumberFieldScrubAreaCursor
+  NumberFieldScrubAreaCursor,
+  NumberFieldGroupLayout
 } from '@/components/ui/number-field'
 import { OTPField, OTPFieldInput, OTPFieldSeparator } from '@/components/ui/otp-field'
 import { PageHeader, PageHeaderProps } from '@/components/ui/page-header'
@@ -1083,6 +1085,7 @@ export type {
   CardHeadingProps,
   CardProps,
   CardTitleProps,
+  CardTitleSize,
   CardToolbarProps,
   ChartConfig,
   ChartContainerProps,
@@ -1146,6 +1149,7 @@ export type {
   InputProps,
   MenuItemVariantProps,
   MenuRootHandle,
+  NumberFieldGroupLayout,
   PageHeaderProps,
   PopoverChangeEventDetails,
   PopoverTriggerProps,

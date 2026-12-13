@@ -7,24 +7,9 @@ export const designerPracticeRegistry: DesignerPracticeRegistry = {
     Layout: [
       {
         recommended: (
-          <ToggleGroup
-            defaultValue={['list']}
-            className='flex rounded-(--radius) border border-border p-0.5 bg-muted/40'
-          >
-            <Toggle
-              value='list'
-              size='default'
-              className='px-2.5 py-1 rounded-sm data-pressed:bg-background data-pressed:shadow-xs'
-            >
-              List
-            </Toggle>
-            <Toggle
-              value='grid'
-              size='default'
-              className='px-2.5 py-1 rounded-sm data-pressed:bg-background data-pressed:shadow-xs'
-            >
-              Grid
-            </Toggle>
+          <ToggleGroup aria-label='Content view' variant='segmented' size='default' defaultValue={['list']}>
+            <Toggle value='list'>List</Toggle>
+            <Toggle value='grid'>Grid</Toggle>
           </ToggleGroup>
         ),
         discouraged: (

@@ -53,7 +53,7 @@ If the installed version disagrees with this guide, the installed version wins â
 Before coding, list each distinct visible UI need in a concise component-coverage map: control,
 status, data presentation, or interaction; include nested visuals such as a meter or badge inside a
 table cell. A parent card/table does not cover its child needs. For each candidate record the
-  installed version/export, declaration path, actual runtime implementation path, compatible demo,
+installed version/export, declaration path, actual runtime implementation path, compatible demo,
 optional DEBUG read-log entries, and decision. Group repeated instances. For a single isolated repair, keep the map
 inline in working notes. A router scan is discovery only and does not complete the map.
 
@@ -193,8 +193,10 @@ intentional; a below-body default is not automatically a defect or an exception.
 
 Use explicit size utilities only when a named visual role, documented component variant, or
 verified design requirement calls for them. Use the established `.h3` page-title and `.h4` card-title
-roles, with semantic heading elements selected independently from the document outline. A Report
-card title uses `.h4`; do not require a specific tag level solely for that visual style. Keep
+roles through caller-provided `className`; `CardTitle` always renders a `div` and defaults to `.h4`
+typography. Use its `size="h1"` through `size="h6"` prop for typography. A title used as a heading needs
+`role="heading"` and `aria-level`. A Report card title uses `.h4`; do not require a specific heading
+level solely for that visual style. Keep
 `.sub-heading` limited to its documented eyebrow, assistive-label, sidebar-group, and option-menu
 group roles. Set control values to human-readable labels rather than raw values such as `all`.
 
@@ -205,19 +207,18 @@ library default below `text-base` does not need to be justified as an exception 
 authored below-base/arbitrary utilities and deliberate changes. Status labels remain decision data;
 do not restyle them merely to satisfy a generic font-size baseline.
 
-Preserve component-owned typography, casing, tracking, and documented visual defaults. Use public
-props, slots, and supported compositions for a task-specific requirement. Do not target internal
-library classes from consumer CSS to standardize appearance or satisfy a visual preference; do not
-add a styled child around a label merely to counter the component's typography.
+Preserve component-owned typography, casing, tracking, and documented visual defaults by default.
+Use supported variants, props, slots, and compositions first, then public `className` with SkyTrack
+tokens/Tailwind. Do not target internal classes to normalize appearance or satisfy a vague
+preference.
 
-An internal-class CSS override is allowed only to repair a reproduced functional or accessibility
-defect after verifying that no public API, supported slot, or composition can fix it. Visual
-preference, density alone, or a wish to make every component 16px is not an exception. The agent
-may make an evidence-complete repair without prior Owner approval. Scope the selector under a
-unique wrapper to the exact component/class; never use a global selector. Record the inspected
-API/types, package version and runtime source, closest demo, attempted alternatives and why each
-failed, plus a screenshot or reproducible steps. Validate the repaired behavior/accessibility and
-include the evidence in the handoff. Missing evidence fails the handoff.
+For a concrete reference or testable visual requirement that those public mechanisms cannot meet, a
+CSS override may be used while retaining the library component. Scope it under a unique
+screen/component wrapper, prefer a stable `data-slot` when available, and never use a global
+selector. Record the target, installed API/version checked, why public options failed, selector scope,
+and rendered verification. If the pattern recurs, propose a library API/variant. Do not fork or
+replace a component for a visual-only gap. Follow the full evidence requirements in
+[`implementation-gates.md`](implementation-gates.md).
 
 For example, preserve the installed `DataTable` header/cell defaults and use ordinary string
 headers when sufficient; do not add `text-base` header spans or blanket CSS. Preserve `Badge`
@@ -237,16 +238,16 @@ Before handoff, compare the typography audit with code and inspect the rendered 
 token, or stylesheet delivery could fail. Verify page and card heading font families when browser
 inspection is available. Don't treat component defaults as text-size exceptions.
 
-Do not show implementation-policy notes as product copy unless they aid the user's task. Mark
-synthetic sample values where they could be mistaken for live operational data. Never invent numeric
-safety thresholds, severity cutoffs, regulatory claims, imperative operational directions, or the
-name/section/authority of a handbook or policy. A source citation is valid only when the source was
-provided or actually inspected; when `DEBUG=true`, the read log must also show it was opened. A
-sample disclaimer does not validate an invented policy.
+Do not show implementation-policy notes or generic demo/sample/prototype disclaimers in product copy
+unless the Owner requests them. Preserve truthful, actionable status, warning, availability, and
+data-quality messages. Never claim an external operation succeeded when a local demo only simulated
+it. Never invent numeric safety thresholds, severity cutoffs, regulatory claims, imperative
+operational directions, or the name/section/authority of a handbook or policy. A source citation is
+valid only when the source was provided or actually inspected; when `DEBUG=true`, the read log must
+also show it was opened. A label or disclaimer does not validate an invented policy.
 Use cited Owner/source policy; when none is supplied, say that policy is unavailable and refer
 people generically to approved operating guidance. Do not infer flight actions from synthetic
-values. If a local demo simulates an operational action, label its UI result as simulated and say
-that no live system changed. Check badges and labels at their rendered width: clipping, overlap,
+values. Check badges and labels at their rendered width: clipping, overlap,
 overflow, or fragmented wrapping fails visual review.
 
 For substantive screen content, treat this as a hard evidence gate: inventory each rendered
@@ -550,6 +551,10 @@ one is a last resort and needs a written reason.
 ## 6. Composition rules
 
 These matter most â€” breaking them causes real bugs, not just style drift.
+
+**Group by meaning before setting gaps.** Keep one object's status, indicator, and supporting text in one semantic wrapper with a smaller internal gap. Use a larger gap between independent modules. A parent's `gap-*` spaces each direct child as a peer; wrap related siblings before relying on that parent gap. Follow the normative [Proximity and spacing hierarchy](UI_RULES.md#proximity-and-spacing-hierarchy) rule and inspect the rendered result.
+
+**Use contextual cues.** Give icon-only controls accessible names and hover Tooltips; use a Tooltip for a meaningful lead icon that stands in for the data attribute, and for a non-obvious disabled reason. Every sub-page needs a contextual Breadcrumb, Back, or Close affordance. Keep the global body on `bg-background`; choose page/shell `bg-canvas` for multi-module compositions and `bg-background` for one focused content surface. See [UI_RULES.md](UI_RULES.md) for exceptions and details.
 
 **Keep the compound structure.** Base UI components are multi-part: a `Root` plus `Trigger`,
 `Portal`, `Positioner`, `Popup`, and part-specific extras (`Backdrop`, `Viewport`, `Header`,

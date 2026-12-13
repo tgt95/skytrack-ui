@@ -2,7 +2,7 @@
 
 > A field for entering a number and adjusting it in controlled increments.
 
-- Package version: `0.1.5`
+- Package version: `0.1.6`
 - Public export: `skytrack-ui/number-field`
 - Implementation: [`src/components/ui/number-field.tsx`](../../../../../src/components/ui/number-field.tsx)
 - Public type declaration: [`dist-lib/components/ui/number-field.d.ts`](../../../../../dist-lib/components/ui/number-field.d.ts)
@@ -21,7 +21,7 @@ Use Slider for approximate values across a broad range. Use Input for values tha
 
 ## Types
 
-Choose compact or standard numeric entry based on density and alignment with adjacent controls.
+Choose horizontal stepper controls for a compact inline field, or vertical steppers in a right-side rail when a clearer increase/decrease affordance is useful. The vertical layout places increase above decrease. Choose compact or standard numeric entry based on density and alignment with adjacent controls.
 
 ## Behavior
 
@@ -35,7 +35,7 @@ Values snap to configured step increments. When minimum or maximum bounds are re
 
 Give the field a visible label and add instructions when they help people enter a valid value. Keep 16px between fields.
 
-Align the field with nearby controls. Use a compact size in dense layouts only when the value remains easy to read and change.
+Align the field with nearby controls. Use a compact size in dense layouts only when the value remains easy to read and change. Input focus styling stays on the input; stepper focus styling appears when a stepper itself receives focus.
 
 | Do                                                                                                                            | Don't                                                                                                  | Why                                                                        |
 | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |

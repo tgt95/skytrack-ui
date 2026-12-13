@@ -19,7 +19,7 @@ export function PreviewStyle0() {
     <Card as='div' aria-labelledby='flight-crew-title' className='relative h-full p-6 lg:col-span-2 xl:col-span-1'>
       <CardHeader className='border-b border-border pb-3'>
         <CardHeading>
-          <CardTitle id='flight-crew-title' as='h5' className='text-xs sub-heading text-foreground'>
+          <CardTitle size='h5' id='flight-crew-title' className='sub-heading text-foreground'>
             FLIGHT CREW
           </CardTitle>
           <CardToolbar aria-label='Crew profile'>
@@ -106,7 +106,7 @@ export function PreviewStyle2() {
     <Card as='div' aria-labelledby='boarding-pass-title' className='relative h-full p-6 lg:col-span-2'>
       <CardHeader className='border-b border-border pb-4'>
         <CardHeading>
-          <CardTitle id='boarding-pass-title' as='h5' className='h5 heading'>
+          <CardTitle size='h5' id='boarding-pass-title' className='heading'>
             Mission boarding pass
           </CardTitle>
           <CardToolbar aria-label='Mission status'>
@@ -180,7 +180,7 @@ export function PreviewStyle1() {
     >
       <CardHeader className='border-b border-border p-6 pb-3'>
         <CardHeading>
-          <CardTitle id='vehicle-feature-title' as='h5' className='text-xs sub-heading text-foreground'>
+          <CardTitle size='h5' id='vehicle-feature-title' className='sub-heading text-foreground'>
             Unmanned Aerial Vehicle
           </CardTitle>
           <CardToolbar aria-label='Publication date'>
@@ -232,7 +232,7 @@ export function PreviewStyle3() {
       <CardHeader className='p-6'>
         <p className='text-xs sub-heading'>Mission studio</p>
         <CardHeading>
-          <CardTitle id='design-principles-title' as='h2' className='h1 line-clamp-none'>
+          <CardTitle size='h2' id='design-principles-title' className='line-clamp-none'>
             Plan with clarity
           </CardTitle>
           <CardToolbar aria-label='Design principle'>

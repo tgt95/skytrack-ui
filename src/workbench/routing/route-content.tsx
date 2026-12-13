@@ -37,6 +37,7 @@ import {
   type View
 } from '@/workbench/shell/registry'
 import { ComponentsCatalog } from '@/workbench/pages/catalog'
+import { PageCompositions } from '@/workbench/pages/compositions'
 import { TokenPicker } from '@/workbench/pages/tools/token-picker'
 import { PageBreadcrumbs } from '@/workbench/shell/page-breadcrumbs'
 import { GridFrame } from '@/workbench/shell/grid-frame'
@@ -45,6 +46,7 @@ import { PageHeader } from '@/workbench/shell/page-header'
 type AppRouteContentProps = {
   view: View
   componentId: string | null
+  compositionsPage: boolean
   toolsPanel: ToolsPanel | null
   foundationPage: FoundationPage
   foundationTokensTab: FoundationTokensTab
@@ -53,6 +55,7 @@ type AppRouteContentProps = {
   dark: boolean
   filtered: DemoMeta[]
   onNavigateToComponent: (id: string | null) => void
+  onNavigateToCompositions: () => void
   onNavigateToView: (view: View) => void
   onNavigateToTool: (panel: ToolsPanel) => void
   onNavigateToFoundationPage: (page: FoundationPage) => void
@@ -65,6 +68,7 @@ type AppRouteContentProps = {
 export function AppRouteContent({
   view,
   componentId,
+  compositionsPage,
   toolsPanel,
   foundationPage,
   foundationTokensTab,
@@ -73,6 +77,7 @@ export function AppRouteContent({
   dark,
   filtered,
   onNavigateToComponent,
+  onNavigateToCompositions,
   onNavigateToView,
   onNavigateToTool,
   onNavigateToFoundationPage,
@@ -143,8 +148,17 @@ export function AppRouteContent({
             <SidebarGroup>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton size='default' isActive={!componentId} onClick={() => onNavigateToComponent(null)}>
+                  <SidebarMenuButton
+                    size='default'
+                    isActive={!componentId && !compositionsPage}
+                    onClick={() => onNavigateToComponent(null)}
+                  >
                     All components
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton size='default' isActive={compositionsPage} onClick={onNavigateToCompositions}>
+                    Compositions
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
@@ -187,25 +201,42 @@ export function AppRouteContent({
                     { label: demosMap[componentId].title }
                   ]}
                 />
+              ) : compositionsPage ? (
+                <PageBreadcrumbs
+                  items={[
+                    { label: 'Components', href: '/components', onClick: () => onNavigateToComponent(null) },
+                    { label: 'Page compositions' }
+                  ]}
+                />
               ) : undefined
             }
-            title={componentId ? demosMap[componentId].title : 'All components'}
+            title={
+              componentId ? demosMap[componentId].title : compositionsPage ? 'Page compositions' : 'All components'
+            }
             description={
-              componentId
-                ? audience === 'designer'
-                  ? (designerGuidelinesBySlug[componentId]?.description ?? demosMap[componentId].description)
-                  : demosMap[componentId].description
-                : 'Browse by category or search for a component to view its examples and guidance.'
+              compositionsPage
+                ? 'Reusable page sections built with SkyTrack UI components.'
+                : componentId
+                  ? audience === 'designer'
+                    ? (designerGuidelinesBySlug[componentId]?.description ?? demosMap[componentId].description)
+                    : demosMap[componentId].description
+                  : 'Browse by category or search for a component to view its examples and guidance.'
             }
           />
           <GridFrame>
-            <main className='min-w-0 flex-1'>
-              <TabsPanel value='designer' className='min-w-0 outline-none'>
-                {renderAudienceContent('designer')}
-              </TabsPanel>
-              <TabsPanel value='developer' className='min-w-0 outline-none'>
-                {renderAudienceContent('developer')}
-              </TabsPanel>
+            <main className={`min-w-0 flex-1 pb-24 ${compositionsPage ? 'bg-background' : ''}`}>
+              {compositionsPage ? (
+                <PageCompositions />
+              ) : (
+                <>
+                  <TabsPanel value='designer' className='min-w-0 outline-none'>
+                    {renderAudienceContent('designer')}
+                  </TabsPanel>
+                  <TabsPanel value='developer' className='min-w-0 outline-none'>
+                    {renderAudienceContent('developer')}
+                  </TabsPanel>
+                </>
+              )}
             </main>
           </GridFrame>
         </div>

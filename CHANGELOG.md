@@ -20,6 +20,15 @@ Cut the current section for a release with `npm run changelog:cut -- <version>`.
 - Refresh showcase navigation and components <!-- commit:c724e17 -->
 - Refresh SkyTrack UI showcase and tokens <!-- commit:f7dbde6 -->
 - Restructure workbench and add text components <!-- commit:2dd1e22 -->
+- Add `InlineLoading` for inline progress with status-aware labels.
+
+### Changed
+
+- `CardTitle` always renders a `div` and uses its `size` prop to select `h1`–`h6` typography, defaulting to `h4`.
+- Use an inset focus ring on inputs, selects, and fields that sit flush against clipped containers.
+- `NumberField` gains horizontal and vertical group layouts with size-aware steppers.
+- `ToggleGroup` segmented items gain a pressed border and size-aware padding.
+- Page headers use roomier `p-6` padding.
 
 ## [0.1.6] - 2026-12-07
 

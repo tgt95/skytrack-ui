@@ -1,6 +1,6 @@
 # Import policy
 
-Use `@/...` aliases for source imports and `@root/...` for package-root assets. The guardrail rejects every parsed `../` specifier, UI/lib imports from `src/workbench` or `src/demos`, UI deep imports, layer violations, routing imports from unauthorized callers, UI cycles, and file-size overruns. These rules are fixture-verified; run `npm run guardrails` against the live tree and require it to pass.
+Use `@/...` aliases for source imports and `@root/...` for package-root assets. The guardrail rejects every parsed `../` specifier, UI/lib imports from `src/workbench` or `src/demos`, UI deep imports, layer violations, routing imports from unauthorized callers, UI cycles, file-size overruns, and split Sheet specimen catalog/dispatch trees. These rules are fixture-verified; run `npm run guardrails` against the live tree and require it to pass.
 
 The exact messages come from `scripts/architecture-guardrails.cjs`; each layer violation names the importing file and specifier:
 

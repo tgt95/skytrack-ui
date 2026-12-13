@@ -1,6 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
-  TerminalIcon,
   MagnifyingGlassIcon,
   PlusIcon,
   ArrowRightIcon,
@@ -10,13 +9,36 @@ import {
   CheckCircleIcon
 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardHeading, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
-import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from '@/components/ui/command'
+import {
+  Command,
+  CommandInput,
+  CommandList,
+  CommandEmpty,
+  CommandGroup,
+  CommandItem,
+  CommandShortcut
+} from '@/components/ui/command'
+import { PageHeader } from '@/components/ui/page-header'
+import { ShellDemoBrand } from './shell-demo.shared'
 import type { DemoMeta } from '@/workbench/shared/demo'
 
 export function CommandFirstShellMock() {
-  const [paletteOpen, setPaletteOpen] = useState(true)
+  const [paletteOpen, setPaletteOpen] = useState(false)
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k' && !event.altKey && !event.shiftKey) {
+        event.preventDefault()
+        setPaletteOpen((open) => !open)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
 
   const commands = [
     { id: 'new-invoice', label: 'Create new Invoice', group: 'Actions', icon: PlusIcon },
@@ -27,115 +49,125 @@ export function CommandFirstShellMock() {
   ]
 
   return (
-    <div className='flex h-[420px] w-full flex-col overflow-hidden rounded-(--radius) border border-border bg-background text-xs shadow-xs relative'>
-      {/* 1. Header with Prominent Command Search Bar */}
-      <header className='flex h-12 shrink-0 items-center justify-between border-b border-border bg-card px-4'>
-        <div className='flex items-center gap-2'>
-          <div className='flex size-6 items-center justify-center rounded-(--radius) bg-primary text-primary-foreground font-bold'>
-            <TerminalIcon className='size-4' />
-          </div>
-          <span className='font-bold text-foreground'>Linear Flow</span>
-        </div>
-
-        {/* Global Command Bar Input Trigger */}
-        <div className='w-80 max-w-full'>
-          <Button
-            variant='outline'
-            onClick={() => setPaletteOpen(true)}
-            className='h-8 w-full justify-between font-normal text-muted-foreground hover:text-foreground px-3 text-xs bg-muted/30'
-          >
-            <div className='flex items-center gap-2'>
-              <MagnifyingGlassIcon className='size-3.5' />
-              <span>Search or type a command...</span>
-            </div>
-            <Badge size='sm' count='⌘ K' className='rounded-(--radius) text-[10px]' />
+    <div
+      data-shell-demo-frame
+      className='relative flex h-120 w-full flex-col overflow-hidden rounded-(--radius) border border-border bg-canvas text-foreground shadow-xs'
+    >
+      <header className='flex h-14 shrink-0 items-center justify-between border-b border-border bg-card px-3'>
+        <ShellDemoBrand name='SkyFlow' />
+        <div className='w-80'>
+          <Button variant='outline' onClick={() => setPaletteOpen(true)} className='w-full justify-between'>
+            <span className='flex items-center gap-2'>
+              <MagnifyingGlassIcon />
+              Search or type a command...
+            </span>
+            <Badge count='⌘ K' variant='outline' />
           </Button>
         </div>
-
-        <div className='flex items-center gap-2'>
-          <Button size='sm' variant='outline' onClick={() => setPaletteOpen(!paletteOpen)} className='h-7 text-xs'>
+        <div className='flex items-center gap-3'>
+          <Button variant='outline' onClick={() => setPaletteOpen(!paletteOpen)}>
             {paletteOpen ? 'Close Overlay' : 'Open Palette'}
           </Button>
-          <Avatar size='xs'>
-            <AvatarFallback className='text-[10px]'>DX</AvatarFallback>
+          <Avatar>
+            <AvatarFallback>DX</AvatarFallback>
           </Avatar>
         </div>
       </header>
 
-      {/* 2. Main Content Area (Background Workspace) */}
-      <main className='flex-1 overflow-y-auto p-4 space-y-4 bg-background'>
-        <div className='flex items-center justify-between'>
-          <div>
-            <h3 className='text-sm font-semibold text-foreground'>Command Center</h3>
-            <p className='text-xs text-muted-foreground'>
-              Keyboard-first workspace designed for high-frequency operations.
-            </p>
-          </div>
-          <Badge size='sm' count='Power User Mode' variant='outline' />
-        </div>
-
-        <div className='grid grid-cols-1 sm:grid-cols-3 gap-3'>
-          <div className='rounded-(--radius) border border-border bg-card p-3'>
-            <div className='text-xs sub-heading text-muted-foreground'>Recent Activity</div>
-            <div className='mt-1 font-semibold text-foreground'>Deployed v4.12.0 to US-East</div>
-            <div className='mt-1 flex items-center gap-1 text-[10px] text-success'>
-              <CheckCircleIcon className='size-3' /> Success · 14m ago
+      <div className='min-h-0 flex-1 overflow-y-auto'>
+        <PageHeader
+          className='sticky top-0 z-20'
+          title='Command Center'
+          toolbar={
+            <div>
+              <Badge count='Power User Mode' variant='outline' />
             </div>
-          </div>
-          <div className='rounded-(--radius) border border-border bg-card p-3'>
-            <div className='text-xs sub-heading text-muted-foreground'>Active Workflows</div>
-            <div className='mt-1 font-semibold text-foreground'>18 pipelines healthy</div>
-            <div className='mt-1 text-[10px] text-muted-foreground'>Avg execution 120ms</div>
-          </div>
-          <div className='rounded-(--radius) border border-border bg-card p-3'>
-            <div className='text-xs sub-heading text-muted-foreground'>Quick Key</div>
-            <div className='mt-1 font-mono font-medium text-foreground'>Press ⌘+K anytime</div>
-            <div className='mt-1 text-[10px] text-muted-foreground'>Jump directly to any entity</div>
-          </div>
-        </div>
-      </main>
+          }
+        >
+          <p className='text-muted-foreground'>Keyboard-first workspace designed for high-frequency operations.</p>
+        </PageHeader>
 
-      {/* 3. Command Palette Overlay using SkyTrack UI Command */}
+        <div className='grid grid-cols-1 gap-4 p-6 sm:grid-cols-3'>
+          <Card size='md'>
+            <CardHeader>
+              <CardHeading>
+                <CardTitle>Recent Activity</CardTitle>
+              </CardHeading>
+            </CardHeader>
+            <CardContent>
+              <p>Deployed v4.12.0 to US-East</p>
+              <p className='flex items-center gap-2 text-success'>
+                <CheckCircleIcon />
+                Success · 14m ago
+              </p>
+            </CardContent>
+          </Card>
+          <Card size='md'>
+            <CardHeader>
+              <CardHeading>
+                <CardTitle>Active Workflows</CardTitle>
+              </CardHeading>
+            </CardHeader>
+            <CardContent>
+              <p>18 pipelines healthy</p>
+              <p className='text-muted-foreground'>Avg execution 120ms</p>
+            </CardContent>
+          </Card>
+          <Card size='md'>
+            <CardHeader>
+              <CardHeading>
+                <CardTitle>Quick Key</CardTitle>
+              </CardHeading>
+            </CardHeader>
+            <CardContent>
+              <p className='font-mono'>Press ⌘+K anytime</p>
+              <p className='text-muted-foreground'>Jump directly to any entity</p>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+
       {paletteOpen && (
-        <div className='absolute inset-0 bg-background/60 backdrop-blur-xs flex items-start justify-center pt-8 z-20 p-4'>
-          <div className='w-full max-w-md rounded-(--radius) border border-border bg-popover shadow-lg overflow-hidden'>
-            <Command className='rounded-none bg-transparent'>
-              <CommandInput placeholder='Type a command or jump to entity...' className='text-xs h-9' />
-              <CommandList className='max-h-52 text-xs'>
-                <CommandEmpty>No results found.</CommandEmpty>
+        <div
+          className='absolute inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4 pt-[12%]'
+          // fixed inset-0 z-50 overflow-y-auto overscroll-contain flex items-start justify-center p-4 pt-[12vh]
+          onClick={() => setPaletteOpen(false)}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') setPaletteOpen(false)
+          }}
+        >
+          <div
+            role='dialog'
+            aria-modal='true'
+            aria-label='Command palette'
+            className='w-full max-w-xl'
+            onClick={(event) => event.stopPropagation()}
+          >
+            <Command className='h-auto max-h-[80%] shadow-lg'>
+              <CommandInput placeholder='Type a command or jump to entity...' autoFocus />
+              <CommandList>
+                <CommandEmpty />
                 <CommandGroup heading='Suggestions'>
-                  {commands.map((cmd) => {
-                    const Icon = cmd.icon
+                  {commands.map((command) => {
+                    const Icon = command.icon
                     return (
-                      <CommandItem
-                        key={cmd.id}
-                        onSelect={() => setPaletteOpen(false)}
-                        className='text-xs py-2 flex items-center justify-between cursor-pointer'
-                      >
-                        <div className='flex items-center gap-2'>
-                          <Icon className='size-3.5 text-muted-foreground' />
-                          <span>{cmd.label}</span>
-                        </div>
-                        <Badge size='sm' count={cmd.group} variant='outline' className='text-[10px]' />
+                      <CommandItem key={command.id} onSelect={() => setPaletteOpen(false)}>
+                        <Icon />
+                        <span>{command.label}</span>
+                        <Badge count={command.group} variant='outline' className='ml-auto' />
                       </CommandItem>
                     )
                   })}
                 </CommandGroup>
               </CommandList>
+              <CommandGroup heading='Keyboard shortcuts'>
+                <CommandItem className='bg-card-nested' disabled>
+                  <span>Navigate with ↑ and ↓</span>
+                  <CommandShortcut>Select with ↵</CommandShortcut>
+                  <CommandShortcut>Esc to close</CommandShortcut>
+                </CommandItem>
+              </CommandGroup>
             </Command>
-
-            <div className='flex items-center justify-between border-t border-border bg-muted/30 px-3 py-1.5 text-[10px] text-muted-foreground'>
-              <span>Navigate with ↑ and ↓</span>
-              <span>Select with ↵</span>
-              <Button
-                size='sm'
-                variant='ghost'
-                onClick={() => setPaletteOpen(false)}
-                className='h-auto p-0 text-[10px] text-muted-foreground hover:text-foreground'
-              >
-                Esc to close
-              </Button>
-            </div>
           </div>
         </div>
       )}
@@ -148,10 +180,5 @@ export const demo: DemoMeta = {
   title: 'Command-driven / Search-first Shell',
   description: 'Command palette and search-first shell minimizing chrome and maximizing keyboard velocity.',
   group: 'UI shell',
-  variants: [
-    {
-      name: 'Default',
-      render: () => <CommandFirstShellMock />
-    }
-  ]
+  variants: [{ name: 'Default', render: () => <CommandFirstShellMock /> }]
 }

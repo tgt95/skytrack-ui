@@ -12,14 +12,14 @@ import {
 import { TrafficChart, publicAssetUrl } from '@/workbench/pages/overview/style/primitives'
 import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack } from '@/components/ui/slider'
 
-export function TelemetrySection () {
+export function TelemetrySection() {
   return (
     <>
       {/* Traffic */}
       <Card as='div' aria-labelledby='traffic-channels-title' className='relative h-full p-6'>
         <CardHeader>
           <CardHeading>
-            <CardTitle id='traffic-channels-title' as='h5' className='h5 heading'>
+            <CardTitle size='h5' id='traffic-channels-title' className='heading'>
               Traffic channels
             </CardTitle>
           </CardHeading>
@@ -50,7 +50,7 @@ export function TelemetrySection () {
       <Card as='div' aria-labelledby='drone-telemetry-title' className='relative h-full p-6 lg:col-span-2'>
         <CardHeader>
           <CardHeading>
-            <CardTitle id='drone-telemetry-title' as='h5' className='h5 heading'>
+            <CardTitle size='h5' id='drone-telemetry-title' className='heading'>
               Drone Telemetry
             </CardTitle>
             <CardToolbar aria-label='Telemetry status'>

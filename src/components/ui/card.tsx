@@ -50,13 +50,15 @@ function CardHeading({ className, ...props }: CardHeadingProps) {
   )
 }
 
-export type CardTitleProps = React.ComponentProps<'h2'> & {
-  /** Choose the heading level that matches the page outline. */
-  as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
+export type CardTitleSize = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
+export type CardTitleProps = Omit<React.ComponentProps<'div'>, 'style'> & {
+  /** Typography class; the title always renders as a div. */
+  size?: CardTitleSize
 }
 
-function CardTitle({ as: Heading = 'h2', className, ...props }: CardTitleProps) {
-  return <Heading data-slot='card-title' className={cn('m-0 line-clamp-1 h4', className)} {...props} />
+/** Title slot. Defaults to h4 typography and always renders as a div. */
+function CardTitle({ size = 'h4', className, ...props }: CardTitleProps) {
+  return <div data-slot='card-title' className={cn('m-0 line-clamp-1', size, className)} {...props} />
 }
 
 export type CardDescriptionProps = React.ComponentProps<'p'>

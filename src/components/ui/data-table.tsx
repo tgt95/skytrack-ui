@@ -31,7 +31,7 @@ import {
 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { CheckboxRoot } from '@/components/ui/checkbox'
-import { Empty, EmptyMedia, EmptyTitle, EmptyDescription } from '@/components/ui/empty'
+import { Empty, EmptyMedia, EmptyDescription } from '@/components/ui/empty'
 import { RadioGroup, RadioRoot } from '@/components/ui/radio'
 import { Search } from '@/components/ui/search'
 import {
@@ -146,7 +146,7 @@ export type DataTableProps<TData extends RowData> = {
   className?: string
 }
 
-function DataTable<TData extends RowData> ({
+function DataTable<TData extends RowData>({
   columns,
   data,
   enableRowSelection = false,

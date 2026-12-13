@@ -205,7 +205,7 @@ const customerDetailsById: Record<string, { workspace: string; region: string; l
   'C-1048': { workspace: 'Contour Analytics', region: 'Bristol, UK', lastActivity: 'Active 1 hour ago' }
 }
 
-function getInitials (name: string) {
+function getInitials(name: string) {
   return name
     .split(' ')
     .map((part) => part[0])
@@ -286,7 +286,7 @@ const columns: DataTableColumnDef<Customer>[] = [
 
 type CustomerTableInstance = DataTableRenderProps<Customer>['table']
 
-function CustomerSelectionSearch ({
+function CustomerSelectionSearch({
   table,
   placeholder = 'Search records'
 }: {
@@ -315,7 +315,7 @@ function CustomerSelectionSearch ({
   )
 }
 
-function CustomerTable () {
+function CustomerTable() {
   return (
     <DataTable
       data={customers}
@@ -331,7 +331,7 @@ function CustomerTable () {
   )
 }
 
-function CustomerDetails ({ customer }: { customer: Customer }) {
+function CustomerDetails({ customer }: { customer: Customer }) {
   const details = customerDetailsById[customer.id]
 
   return (
@@ -354,11 +354,11 @@ function CustomerDetails ({ customer }: { customer: Customer }) {
 
 const referenceCustomers = customers.slice(0, 7)
 
-function DefaultCustomerTable () {
+function DefaultCustomerTable() {
   return <DataTable data={referenceCustomers} columns={columns} getRowId={(customer) => customer.id} pageSize={7} />
 }
 
-function SelectableCustomerTable () {
+function SelectableCustomerTable() {
   return (
     <DataTable
       data={referenceCustomers}
@@ -372,7 +372,7 @@ function SelectableCustomerTable () {
   )
 }
 
-function RowDetailsCustomerTable () {
+function RowDetailsCustomerTable() {
   return (
     <DataTable
       data={referenceCustomers}
@@ -388,7 +388,7 @@ function RowDetailsCustomerTable () {
   )
 }
 
-function CustomControlsCustomerTable () {
+function CustomControlsCustomerTable() {
   return (
     <DataTable
       data={referenceCustomers}
@@ -437,7 +437,7 @@ function CustomControlsCustomerTable () {
   )
 }
 
-function SingleSelectCustomerTable () {
+function SingleSelectCustomerTable() {
   return (
     <DataTable
       data={referenceCustomers}
@@ -452,9 +452,9 @@ function SingleSelectCustomerTable () {
   )
 }
 
-function BatchActionsCustomerTable () {
+function BatchActionsCustomerTable() {
   const [rows, setRows] = React.useState(referenceCustomers)
-  const [archivedCount, setArchivedCount] = React.useState(0)
+  const [, setArchivedCount] = React.useState(0)
 
   return (
     <div className='w-full space-y-3'>
@@ -506,7 +506,7 @@ function BatchActionsCustomerTable () {
   )
 }
 
-function CollapsedSearchCustomerTable () {
+function CollapsedSearchCustomerTable() {
   const [open, setOpen] = React.useState(false)
 
   return (
@@ -559,7 +559,7 @@ function CollapsedSearchCustomerTable () {
   )
 }
 
-function DensityAndStripeCustomerTable () {
+function DensityAndStripeCustomerTable() {
   const [size, setSize] = React.useState<'xs' | 'sm' | 'md' | 'lg' | 'xl'>('md')
   const sizes = [
     { value: 'xs', label: 'XS' },
@@ -602,7 +602,7 @@ function DensityAndStripeCustomerTable () {
   )
 }
 
-function LoadingAndEmptyCustomerTables () {
+function LoadingAndEmptyCustomerTables() {
   return (
     <div className='flex w-full flex-col gap-6'>
       <section className='w-full space-y-2' aria-labelledby='loading-customer-table-heading'>
@@ -671,7 +671,7 @@ const candidateColumns: DataTableColumnDef<Candidate>[] = [
   }
 ]
 
-function filterBySelectedValues (
+function filterBySelectedValues(
   row: { getValue: (columnId: string) => unknown },
   columnId: string,
   filterValue: unknown
@@ -688,7 +688,7 @@ type MultiSelectFilterOption = {
   badgeStatus?: 'processing' | 'success' | 'warning' | 'error'
 }
 
-function MultiSelectFilter ({
+function MultiSelectFilter({
   label,
   options,
   selectedValues,
@@ -725,7 +725,7 @@ function MultiSelectFilter ({
   )
 }
 
-function CandidateFilters ({ table }: { table: CandidateTable }) {
+function CandidateFilters({ table }: { table: CandidateTable }) {
   const initialized = useRef(false)
 
   useEffect(() => {
@@ -787,7 +787,7 @@ function CandidateFilters ({ table }: { table: CandidateTable }) {
   )
 }
 
-function CandidateFilterTable () {
+function CandidateFilterTable() {
   return (
     <DataTable
       data={candidates}

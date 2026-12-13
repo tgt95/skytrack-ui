@@ -122,7 +122,11 @@ describe('Patterns page rendering', () => {
     expect(calloutExample).toBeTruthy()
     expect(within(calloutExample!).getByRole('note', { name: 'Page-load callout' })).toBeTruthy()
     expect(within(calloutExample!).getByRole('textbox', { name: 'Workspace name' })).toHaveProperty('readOnly', true)
-    expect(within(calloutExample!).queryByRole('button')).toBeNull()
+    expect(
+      within(calloutExample!)
+        .getAllByRole('button')
+        .filter((button) => button.textContent?.trim() !== 'Fullscreen')
+    ).toHaveLength(0)
     expect(within(calloutExample!).getByText(/stays beside the field/)).toBeTruthy()
 
     const toastExample = container.querySelector<HTMLElement>('[data-pattern-example-id="notifications-toast-brief"]')
@@ -460,9 +464,11 @@ describe('Patterns page rendering', () => {
       for (const demo of PATTERN_PAGE_CONTENT[pattern.id].demos.filter((item) => !item.interactive)) {
         const example = container.querySelector<HTMLElement>(`[data-pattern-example-id="${demo.id}"]`)
         expect(example, `${demo.id} is missing from ${pattern.id}`).toBeTruthy()
-        const liveControls = example!.querySelectorAll(
-          'button:not([disabled]):not([aria-disabled="true"]), input:not([aria-hidden="true"]):not([disabled]):not([readonly]), input[type="date"]:not([disabled]), textarea:not([disabled]):not([readonly]), select:not([disabled]), [role="radio"]:not([aria-disabled="true"]):not([aria-readonly="true"]), [role="checkbox"]:not([aria-disabled="true"]):not([aria-readonly="true"]), [role="combobox"]:not([aria-disabled="true"]), a[href]'
-        )
+        const liveControls = Array.from(
+          example!.querySelectorAll(
+            'button:not([disabled]):not([aria-disabled="true"]), input:not([aria-hidden="true"]):not([disabled]):not([readonly]), input[type="date"]:not([disabled]), textarea:not([disabled]):not([readonly]), select:not([disabled]), [role="radio"]:not([aria-disabled="true"]):not([aria-readonly="true"]), [role="checkbox"]:not([aria-disabled="true"]):not([aria-readonly="true"]), [role="combobox"]:not([aria-disabled="true"]), a[href]'
+          )
+        ).filter((control) => !(control instanceof HTMLButtonElement && control.textContent?.trim() === 'Fullscreen'))
         expect(
           liveControls.length,
           `${demo.id} is marked static but has operable controls: ${Array.from(liveControls)

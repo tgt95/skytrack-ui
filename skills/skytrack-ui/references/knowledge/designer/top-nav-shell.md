@@ -27,10 +27,10 @@ Use Top Navigation Shell for analytics dashboards, business intelligence platfor
 - **Tab switching:** Horizontal navigation items indicate current active route via underline indicator and high-contrast text.
 - **Contextual action bar:** Subheader buttons update dynamically according to the active report view (e.g., date-range parameters, CSV export).
 
-| Do | Don't | Why |
-| --- | --- | --- |
-| Limit top navigation items to between 5 and 7 primary categories. | Add more than 8 horizontal tabs that overflow or wrap onto multiple lines. | Top bar width is physically bounded; excessive items cause visual clutter and layout breakage. |
-| Use secondary dropdown menus for account settings and auxiliary utilities. | Neglect responsive mobile behavior. | On narrow viewports, top navigation must collapse into an accessible drawer sheet. |
+| Do                                                                         | Don't                                                                      | Why                                                                                            |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Limit top navigation items to between 5 and 7 primary categories.          | Add more than 8 horizontal tabs that overflow or wrap onto multiple lines. | Top bar width is physically bounded; excessive items cause visual clutter and layout breakage. |
+| Use secondary dropdown menus for account settings and auxiliary utilities. | Neglect responsive mobile behavior.                                        | On narrow viewports, top navigation must collapse into an accessible drawer sheet.             |
 
 **Live demo variant:** `Default`
 

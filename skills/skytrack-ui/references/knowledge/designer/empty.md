@@ -32,10 +32,10 @@ Empty is static. Nothing expands, collapses, or opens from the placeholder itsel
 - **Actions:** Any buttons or links in the action row behave like their standard components, including keyboard focus and disabled states.
 - **Filtered results:** The message should name the active query or filter when that context is not obvious, so the state does not look like a system failure.
 
-| Do                                                                    | Don't                                                              | Why                                                          |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------ |
-| Name the state and keep one clear next step.                          | Show “No data” with no context or path forward.                    | People need to know whether the state is expected or broken. |
-| Offer an action only when the person can actually complete it.        | Show a create or retry action the person has no permission to use. | A dead-end action makes the state misleading.                |
+| Do                                                             | Don't                                                              | Why                                                          |
+| -------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------ |
+| Name the state and keep one clear next step.                   | Show “No data” with no context or path forward.                    | People need to know whether the state is expected or broken. |
+| Offer an action only when the person can actually complete it. | Show a create or retry action the person has no permission to use. | A dead-end action makes the state misleading.                |
 
 **Live demo variant:** `Inline in panel`
 

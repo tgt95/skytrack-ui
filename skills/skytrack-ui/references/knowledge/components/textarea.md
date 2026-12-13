@@ -19,7 +19,7 @@ native label with `htmlFor` and the Textarea's `id`.
 import { FieldDescription, FieldLabel, FieldRoot } from '@/components/ui/field'
 import { Textarea } from '@/components/ui/textarea'
 
-<FieldRoot>
+;<FieldRoot>
   <FieldLabel htmlFor='mission-notes'>Mission notes</FieldLabel>
   <Textarea id='mission-notes' placeholder='Add mission details' />
   <FieldDescription>Share details for the next operator.</FieldDescription>

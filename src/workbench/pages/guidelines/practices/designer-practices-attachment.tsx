@@ -8,8 +8,7 @@ import {
   AttachmentMedia
 } from '@/components/ui/attachment'
 import { Button } from '@/components/ui/button'
-import { FileIcon } from '@phosphor-icons/react/dist/icons/File'
-
+import { FileIcon } from '@phosphor-icons/react'
 export const designerPracticeRegistry: DesignerPracticeRegistry = {
   attachment: {
     Behavior: [

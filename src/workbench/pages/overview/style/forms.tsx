@@ -23,7 +23,7 @@ export function FormsSection() {
       <Card as='div' aria-labelledby='account-access-title' className='relative h-full p-6'>
         <CardHeader>
           <CardHeading>
-            <CardTitle id='account-access-title' as='h5' className='h5 heading'>
+            <CardTitle size='h5' id='account-access-title' className='heading'>
               Account Access
             </CardTitle>
           </CardHeading>
@@ -61,7 +61,7 @@ export function FormsSection() {
       <Card as='div' aria-labelledby='preferences-title' className='relative h-full p-6'>
         <CardHeader>
           <CardHeading>
-            <CardTitle id='preferences-title' as='h5' className='h5 heading'>
+            <CardTitle size='h5' id='preferences-title' className='heading'>
               Preferences
             </CardTitle>
             <CardToolbar aria-label='Preferences actions'>
@@ -111,7 +111,7 @@ export function FormsSection() {
       <Card as='div' aria-labelledby='receiving-method-title' className='relative h-full p-6'>
         <CardHeader>
           <CardHeading>
-            <CardTitle id='receiving-method-title' as='h5' className='h5 heading'>
+            <CardTitle size='h5' id='receiving-method-title' className='heading'>
               Receiving Method
             </CardTitle>
             <CardToolbar aria-label='Receiving method actions'>
@@ -161,7 +161,7 @@ export function FormsSection() {
       <Card as='div' aria-labelledby='device-connect-title' className='relative h-full p-6'>
         <CardHeader className='text-center'>
           <CardHeading className='h-auto justify-center'>
-            <CardTitle id='device-connect-title' as='h5' className='h5 heading'>
+            <CardTitle size='h5' id='device-connect-title' className='heading'>
               Scan to connect your mobile device
             </CardTitle>
           </CardHeading>

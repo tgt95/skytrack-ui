@@ -30,10 +30,10 @@ Left Navigation Shell provides two primary display states:
 - **Active destination highlighting:** Current route highlighted with high-contrast accent background and distinct font weight.
 - **Persistent breadcrumbs:** Top action subheader keeps persistent location breadcrumbs to allow single-click backtracking.
 
-| Do | Don't | Why |
-| --- | --- | --- |
+| Do                                                                                                  | Don't                                                                                     | Why                                                                                 |
+| --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | Group navigation items into clear semantic groups and provide category search when items exceed 10. | Overload the top level with unorganized flat links that force endless vertical scrolling. | Organized categorization prevents decision fatigue and accelerates visual scanning. |
-| Provide persistent breadcrumbs inside the content header to anchor current hierarchy depth. | Remove breadcrumb trails on nested detail screens. | Breadcrumbs reinforce orientation and enable direct upward navigation. |
+| Provide persistent breadcrumbs inside the content header to anchor current hierarchy depth.         | Remove breadcrumb trails on nested detail screens.                                        | Breadcrumbs reinforce orientation and enable direct upward navigation.              |
 
 **Live demo variant:** `Default`
 

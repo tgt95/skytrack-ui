@@ -4,6 +4,8 @@ import {
   hasLegacyView,
   pathForView,
   readComponentFromUrl,
+  pathForCompositions,
+  readCompositionsPageFromUrl,
   readShowcasePanelFromUrl,
   readSheetPanelFromUrl,
   readToolsPanelFromUrl,
@@ -24,6 +26,7 @@ import {
 export function useWorkbenchNavigation() {
   const [view, setView] = useState<View>(readViewFromUrl)
   const [componentId, setComponentId] = useState<string | null>(readComponentFromUrl)
+  const [compositionsPage, setCompositionsPage] = useState<boolean>(readCompositionsPageFromUrl)
   const [showcasePanel, setShowcasePanel] = useState<ShowcasePanel>(readShowcasePanelFromUrl)
   const [sheetPanel, setSheetPanel] = useState<SheetPanel>(readSheetPanelFromUrl)
   const [toolsPanel, setToolsPanel] = useState<ToolsPanel | null>(readToolsPanelFromUrl)
@@ -38,6 +41,7 @@ export function useWorkbenchNavigation() {
     window.history.pushState({ view: nextView }, '', url)
     setView(nextView)
     setComponentId(null)
+    setCompositionsPage(false)
     setToolsPanel(null)
     if (nextView === 'foundations') {
       setFoundationPage('tokens')
@@ -112,12 +116,25 @@ export function useWorkbenchNavigation() {
     window.history.pushState({ view: 'components', component: nextComponentId }, '', url)
     setView('components')
     setComponentId(nextComponentId)
+    setCompositionsPage(false)
+  }
+
+  const navigateToCompositions = () => {
+    const url = new URL(window.location.href)
+    url.pathname = pathForCompositions()
+    url.search = ''
+    url.hash = ''
+    window.history.pushState({ view: 'components', page: 'compositions' }, '', url)
+    setView('components')
+    setComponentId(null)
+    setCompositionsPage(true)
   }
 
   useEffect(() => {
     const syncViewFromUrl = () => {
       setView(readViewFromUrl())
       setComponentId(readComponentFromUrl())
+      setCompositionsPage(readCompositionsPageFromUrl())
       setShowcasePanel(readShowcasePanelFromUrl())
       setSheetPanel(readSheetPanelFromUrl())
       setToolsPanel(readToolsPanelFromUrl())
@@ -150,6 +167,7 @@ export function useWorkbenchNavigation() {
   return {
     view,
     componentId,
+    compositionsPage,
     showcasePanel,
     sheetPanel,
     toolsPanel,
@@ -161,6 +179,7 @@ export function useWorkbenchNavigation() {
     returnToTools,
     navigateToFoundationPage,
     navigateToFoundationTokensTab,
-    navigateToComponent
+    navigateToComponent,
+    navigateToCompositions
   }
 }

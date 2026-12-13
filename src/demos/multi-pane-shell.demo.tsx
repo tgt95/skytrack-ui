@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import {
   TrayIcon,
   PaperPlaneTiltIcon,
@@ -8,10 +8,14 @@ import {
   PaperclipIcon
 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardHeading, CardTitle, CardToolbar } from '@/components/ui/card'
 import { Search } from '@/components/ui/search'
 import { Badge } from '@/components/ui/badge'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import {
+  SidebarProvider,
+  Sidebar,
+  SidebarInset,
   SidebarContent,
   SidebarGroup,
   SidebarGroupContent,
@@ -21,6 +25,8 @@ import {
   SidebarMenuButton,
   SidebarMenuBadge
 } from '@/components/ui/sidebar'
+import { PageHeader } from '@/components/ui/page-header'
+import { ShellDemoBrand } from './shell-demo.shared'
 import type { DemoMeta } from '@/workbench/shared/demo'
 
 export function MultiPaneShellMock() {
@@ -68,53 +74,47 @@ export function MultiPaneShellMock() {
     }
   ]
 
-  const activeItem = items.find((i) => i.id === selectedTicketId) ?? items[0]
+  const activeItem = items.find((item) => item.id === selectedTicketId) ?? items[0]
 
   return (
-    <div className='flex h-[420px] w-full flex-col overflow-hidden rounded-(--radius) border border-border bg-background text-xs shadow-xs'>
-      {/* Top Header: Global Search */}
-      <header className='flex h-11 shrink-0 items-center justify-between border-b border-border bg-card px-3'>
-        <div className='flex items-center gap-2'>
-          <div className='flex size-6 items-center justify-center rounded-(--radius) bg-primary text-primary-foreground font-bold'>
-            IN
-          </div>
-          <span className='font-bold text-foreground'>Invoice Desk</span>
+    <div
+      data-shell-demo-frame
+      className='flex h-120 w-full flex-col overflow-hidden rounded-(--radius) border border-border bg-canvas text-foreground shadow-xs'
+    >
+      <header className='flex h-14 shrink-0 items-center justify-between border-b border-border bg-card px-3'>
+        <div className='flex items-center gap-3'>
+          <ShellDemoBrand name='Invoice Desk' />
         </div>
-
-        <div className='w-72'>
-          <Search size='sm' placeholder='Search invoice #, customer ID, or tag...' className='h-7 text-xs' />
+        <div className='w-80'>
+          <Search placeholder='Search invoice #, customer ID, or tag...' />
         </div>
-
-        <div className='flex items-center gap-2'>
-          <Avatar size='xs'>
-            <AvatarFallback className='text-[10px]'>AS</AvatarFallback>
-          </Avatar>
-        </div>
+        <Avatar>
+          <AvatarFallback>AS</AvatarFallback>
+        </Avatar>
       </header>
 
-      {/* 3-Column Body in pure flex flow */}
-      <div className='relative flex flex-1 overflow-hidden min-h-0'>
-        {/* Column 1: Navigation / Folders */}
-        <aside className='w-44 shrink-0 border-r border-border bg-sidebar/40 text-xs flex flex-col overflow-y-auto'>
-          <SidebarContent className='p-2'>
-            <SidebarGroup className='p-0'>
-              <SidebarGroupLabel className='text-xs sub-heading px-2'>Queues</SidebarGroupLabel>
+      <SidebarProvider
+        className='min-h-0 flex-1 overflow-hidden'
+        style={{ '--sidebar-width': '16rem' } as CSSProperties}
+      >
+        <Sidebar collapsible='none'>
+          <SidebarContent>
+            <SidebarGroup>
+              <SidebarGroupLabel>Queues</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
                   {folders.map((folder) => {
                     const Icon = folder.icon
-                    const isCurrent = selectedFolder === folder.id
                     return (
                       <SidebarMenuItem key={folder.id}>
                         <SidebarMenuButton
-                          isActive={isCurrent}
+                          isActive={selectedFolder === folder.id}
                           onClick={() => setSelectedFolder(folder.id)}
-                          className='text-xs'
                         >
-                          <Icon className='size-3.5' />
+                          <Icon />
                           <span>{folder.label}</span>
                         </SidebarMenuButton>
-                        {folder.count && <SidebarMenuBadge className='text-[10px]'>{folder.count}</SidebarMenuBadge>}
+                        {folder.count && <SidebarMenuBadge>{folder.count}</SidebarMenuBadge>}
                       </SidebarMenuItem>
                     )
                   })}
@@ -122,140 +122,140 @@ export function MultiPaneShellMock() {
               </SidebarGroupContent>
             </SidebarGroup>
           </SidebarContent>
-        </aside>
+        </Sidebar>
 
-        {/* Column 2: Master List */}
-        <section className='w-64 shrink-0 border-r border-border bg-card/40 flex flex-col overflow-hidden'>
-          <div className='flex h-8 shrink-0 items-center justify-between border-b border-border/70 px-3 text-[11px] font-medium text-muted-foreground'>
-            <span className='text-xs sub-heading'>Items ({items.length})</span>
-            <span>Sorted by Recent</span>
+        <section className='flex w-80 shrink-0 flex-col overflow-hidden border-r border-border'>
+          <div className='flex shrink-0 items-center justify-between border-b border-border p-3'>
+            <div className='text-xs sub-heading'>Items ({items.length})</div>
           </div>
-
-          <div className='flex-1 divide-y divide-border/40 overflow-y-auto'>
-            {items.map((item) => {
-              const isSelected = selectedTicketId === item.id
-              return (
-                <div
-                  key={item.id}
-                  role='button'
-                  tabIndex={0}
+          <ul className='m-0 flex-1 list-none divide-y divide-border overflow-y-auto p-0'>
+            {items.map((item) => (
+              <li key={item.id}>
+                <Button
                   onClick={() => setSelectedTicketId(item.id)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault()
-                      setSelectedTicketId(item.id)
-                    }
-                  }}
-                  className={`cursor-pointer p-3 transition-colors outline-hidden focus-visible:bg-accent ${
-                    isSelected ? 'border-l-2 border-primary bg-accent' : 'hover:bg-muted/30'
-                  }`}
+                  aria-pressed={selectedTicketId === item.id}
+                  variant={selectedTicketId === item.id ? 'secondary' : 'ghost'}
+                  className='h-auto w-full justify-start whitespace-normal text-left py-3'
                 >
-                  <div className='flex items-center justify-between'>
-                    <span className='font-mono font-bold text-foreground text-xs'>{item.id}</span>
-                    <span className='text-[10px] text-muted-foreground'>{item.time}</span>
+                  <div className='flex w-full min-w-0 flex-col items-stretch space-y-2'>
+                    <div className='flex items-center justify-between gap-2 pb-2 border-b border-border'>
+                      <div className='text-xs sub-heading'>{item.id}</div>
+                      <div className='text-xs text-muted-foreground'>{item.time}</div>
+                    </div>
+                    <div className='flex w-full min-w-0 flex-col items-stretch gap-1'>
+                      <div>{item.title}</div>
+                      <div className='flex items-center justify-between gap-2'>
+                        <div className='text-muted-foreground'>{item.customer}</div>
+                        <Badge
+                          count={item.status}
+                          status={item.statusType}
+                          variant={'variant' in item ? item.variant : undefined}
+                        />
+                      </div>
+                    </div>
                   </div>
-                  <p className='mt-1 line-clamp-1 font-medium text-foreground text-xs'>{item.title}</p>
-                  <div className='mt-2 flex items-center justify-between text-xs'>
-                    <span className='text-muted-foreground'>{item.customer}</span>
-                    <Badge
-                      size='sm'
-                      count={item.status}
-                      status={item.statusType}
-                      variant={'variant' in item ? item.variant : undefined}
-                    />
-                  </div>
-                </div>
-              )
-            })}
-          </div>
+                </Button>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        {/* Column 3: Detail Inspection Pane */}
-        <main className='flex flex-1 flex-col overflow-y-auto bg-background p-4 space-y-3.5'>
-          {/* Detail Toolbar */}
-          <div className='flex items-start justify-between border-b border-border pb-3'>
-            <div>
-              <div className='flex items-center gap-2'>
-                <h3 className='text-sm font-bold text-foreground'>{activeItem.title}</h3>
+        <SidebarInset className='min-h-0 overflow-y-auto'>
+          <PageHeader
+            className='sticky top-0 z-20'
+            title={
+              <span className='flex items-center gap-2'>
+                {activeItem.title}
                 <Badge
-                  size='sm'
+                  className='shrink-0'
                   count={activeItem.priority}
                   status={activeItem.priority === 'Urgent' ? 'error' : 'default'}
                   variant={activeItem.priority === 'Urgent' ? 'default' : 'outline'}
                 />
+              </span>
+            }
+            toolbar={
+              <div className='flex items-center gap-2'>
+                <Button variant='outline'>Approve</Button>
+                <Button variant='ghost' size='icon' aria-label='More options'>
+                  <DotsThreeVerticalIcon />
+                </Button>
               </div>
-              <p className='mt-0.5 text-xs text-muted-foreground'>
-                Account: <span className='font-medium text-foreground'>{activeItem.customer}</span> · Created{' '}
-                {activeItem.time}
-              </p>
-            </div>
+            }
+          >
+            <p className='text-muted-foreground'>
+              Account: <span className='font-medium text-foreground'>{activeItem.customer}</span> · Created{' '}
+              {activeItem.time}
+            </p>
+          </PageHeader>
 
-            <div className='flex items-center gap-1.5'>
-              <Button size='sm' variant='outline' className='h-7 px-2 text-xs'>
-                Approve
-              </Button>
-              <Button size='icon-xs' variant='ghost' aria-label='More options'>
-                <DotsThreeVerticalIcon className='size-4' />
-              </Button>
-            </div>
-          </div>
+          <div className='grid gap-4 p-6'>
+            <Card size='md'>
+              <CardHeader>
+                <CardHeading>
+                  <CardTitle>Invoice Summary</CardTitle>
+                </CardHeading>
+              </CardHeader>
+              <CardContent className='grid grid-cols-2 gap-4'>
+                <div>
+                  <p className='text-muted-foreground'>Billed Amount</p>
+                  <p className='text-xl font-semibold'>{activeItem.amount}</p>
+                </div>
+                <div>
+                  <p className='text-muted-foreground'>Audit Status</p>
+                  <Badge
+                    count={activeItem.status}
+                    status={activeItem.statusType}
+                    variant={'variant' in activeItem ? activeItem.variant : undefined}
+                  />
+                </div>
+                <dl className='col-span-2 m-0 grid gap-3 border-t border-border pt-4'>
+                  <div>
+                    <dt className='text-muted-foreground'>Tax ID</dt>
+                    <dd className='m-0'>US-9482104-X</dd>
+                  </div>
+                  <div>
+                    <dt className='text-muted-foreground'>Payment Terms</dt>
+                    <dd className='m-0'>Net 30 (ACH)</dd>
+                  </div>
+                  <div>
+                    <dt className='text-muted-foreground'>Billing Contact</dt>
+                    <dd className='m-0'>billing@acme.com</dd>
+                  </div>
+                </dl>
+              </CardContent>
+            </Card>
 
-          {/* Account Metadata Card */}
-          <div className='grid grid-cols-2 gap-3 rounded-(--radius) border border-border bg-card p-3'>
-            <div>
-              <div className='text-xs sub-heading text-muted-foreground'>Billed Amount</div>
-              <div className='mt-1 text-base font-bold text-foreground'>{activeItem.amount}</div>
-            </div>
-            <div>
-              <div className='text-xs sub-heading text-muted-foreground'>Audit Status</div>
-              <div className='mt-1'>
-                <Badge
-                  size='sm'
-                  count={activeItem.status}
-                  status={activeItem.statusType}
-                  variant={'variant' in activeItem ? activeItem.variant : undefined}
-                />
-              </div>
-            </div>
-            <div className='col-span-2 space-y-1 border-t border-border/60 pt-2 text-[11px]'>
-              <div>
-                <span className='text-muted-foreground'>Tax ID:</span> US-9482104-X
-              </div>
-              <div>
-                <span className='text-muted-foreground'>Payment Terms:</span> Net 30 (ACH)
-              </div>
-              <div>
-                <span className='text-muted-foreground'>Billing Contact:</span> billing@acme.com
-              </div>
-            </div>
+            <Card size='md'>
+              <CardHeader>
+                <CardHeading>
+                  <CardTitle>Line Items &amp; Billing</CardTitle>
+                  <CardToolbar>
+                    <Button variant='outline'>
+                      <PaperclipIcon />
+                      PDF Receipt
+                    </Button>
+                  </CardToolbar>
+                </CardHeading>
+              </CardHeader>
+              <CardContent className='space-y-3'>
+                <div className='flex justify-between border-b border-border py-3'>
+                  <span>1. Enterprise Cloud Subscription (Annual)</span>
+                  <span className='font-semibold'>$15,000.00</span>
+                </div>
+                <div className='flex justify-between border-b border-border py-3'>
+                  <span>2. Premium Support Tier (24/7 Response)</span>
+                  <span className='font-semibold'>$3,500.00</span>
+                </div>
+                <div className='flex justify-between font-semibold'>
+                  <span>Total Reconciled</span>
+                  <span>{activeItem.amount}</span>
+                </div>
+              </CardContent>
+            </Card>
           </div>
-
-          {/* Itemized Line Items & Billing */}
-          <div className='rounded-(--radius) border border-border bg-card p-3'>
-            <div className='flex items-center justify-between mb-2'>
-              <div className='text-xs sub-heading text-muted-foreground'>Line Items &amp; Billing</div>
-              <Button size='sm' variant='outline' className='h-6 gap-1 px-2 text-[10px]'>
-                <PaperclipIcon className='size-3' />
-                PDF Receipt
-              </Button>
-            </div>
-            <div className='space-y-1.5 text-xs'>
-              <div className='flex justify-between py-1 border-b border-border/40'>
-                <span>1. Enterprise Cloud Subscription (Annual)</span>
-                <span className='font-semibold'>$15,000.00</span>
-              </div>
-              <div className='flex justify-between py-1 border-b border-border/40'>
-                <span>2. Premium Support Tier (24/7 Response)</span>
-                <span className='font-semibold'>$3,500.00</span>
-              </div>
-              <div className='flex justify-between pt-1 font-bold text-foreground'>
-                <span>Total Reconciled</span>
-                <span>{activeItem.amount}</span>
-              </div>
-            </div>
-          </div>
-        </main>
-      </div>
+        </SidebarInset>
+      </SidebarProvider>
     </div>
   )
 }
@@ -266,10 +266,5 @@ export const demo: DemoMeta = {
   description:
     'Three-column master-detail layout enabling rapid triage, search, and deep inspection without page context loss.',
   group: 'UI shell',
-  variants: [
-    {
-      name: 'Default',
-      render: () => <MultiPaneShellMock />
-    }
-  ]
+  variants: [{ name: 'Default', render: () => <MultiPaneShellMock /> }]
 }

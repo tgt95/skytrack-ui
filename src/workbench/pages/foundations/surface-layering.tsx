@@ -67,7 +67,7 @@ function LayerStackSpecimen({ theme }: { theme: 'light' | 'dark' }) {
       <Card size='sm'>
         <CardHeader>
           <CardHeading>
-            <CardTitle as='h3'>L1 Card</CardTitle>
+            <CardTitle size='h3'>L1 Card</CardTitle>
             <CardToolbar>
               <Button size='sm' variant='secondary'>
                 Reset

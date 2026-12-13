@@ -18,10 +18,16 @@ import {
   RadioSpecimen,
   SelectSpecimen,
   SliderSpecimen,
-  SwitchSpecimen
+  SwitchSpecimen,
+  ConfiguredComboboxSpecimen
 } from '@/workbench/pages/sheet/specimens/forms'
 import { SearchSpecimen } from '@/workbench/pages/sheet/specimens/navigation'
-import type { ComponentSpecimens } from '@/workbench/pages/sheet/specimens/registry/types'
+import {
+  type ComponentSpecimens,
+  setting,
+  type SpecimenSettings
+} from '@/workbench/pages/sheet/specimens/registry/types'
+import * as React from 'react'
 
 export const formsSpecimens: Record<string, ComponentSpecimens> = {
   autocomplete: {
@@ -96,7 +102,9 @@ export const formsSpecimens: Record<string, ComponentSpecimens> = {
     }
   },
   'number-field': {
-    size: (value) => <NumberFieldSpecimen size={value} />
+    size: (value) => <NumberFieldSpecimen size={value} />,
+    layout: (value) => <NumberFieldSpecimen layout={value} />,
+    'show steppers': (value) => <NumberFieldSpecimen showSteppers={value === 'shown'} />
   },
   'otp-field': {
     'separator orientation': (value) => <OtpFieldSpecimen orientation={value} />
@@ -129,5 +137,69 @@ export const formsSpecimens: Record<string, ComponentSpecimens> = {
   },
   radio: {
     states: (state) => <RadioSpecimen state={state} />
+  }
+}
+
+export function renderConfiguredFormsSpecimen(specId: string, settings: SpecimenSettings): React.ReactNode | undefined {
+  switch (specId) {
+    case 'autocomplete':
+      return (
+        <AutocompleteSpecimen
+          context={setting(settings, 'input context', 'standalone')}
+          inputSize={setting(settings, 'input size', 'default')}
+          groupSize={setting(settings, 'input group size', 'default')}
+        />
+      )
+    case 'combobox':
+      return (
+        <ConfiguredComboboxSpecimen
+          size={setting(settings, 'size (input group)', 'default')}
+          shape={setting(settings, 'shape', 'input')}
+          standaloneTriggerSize={setting(settings, 'size (standalone trigger)', 'default')}
+        />
+      )
+    case 'input':
+      return (
+        <InputSpecimen
+          adornment={setting(settings, 'adornment', 'none')}
+          size={setting(settings, 'size', 'default') as ControlSize}
+        />
+      )
+    case 'color-picker':
+      return (
+        <ColorPickerSpecimen
+          presentation={setting(settings, 'presentation', 'popover')}
+          selection={setting(settings, 'selection', 'both')}
+          alpha={setting(settings, 'alpha', 'false')}
+          size={setting(settings, 'size', 'default')}
+        />
+      )
+    case 'field':
+      return <FieldSpecimen orientation={setting(settings, 'orientation', 'vertical')} />
+    case 'search':
+      return (
+        <SearchSpecimen
+          appearance={setting(settings, 'appearance', 'default') as 'default' | 'fluid'}
+          size={setting(settings, 'size', 'default') as ControlSize}
+        />
+      )
+    case 'number-field':
+      return (
+        <NumberFieldSpecimen
+          size={setting(settings, 'size', 'default')}
+          layout={setting(settings, 'layout', 'horizontal')}
+          showSteppers={setting(settings, 'show steppers', 'shown') === 'shown'}
+        />
+      )
+    case 'otp-field':
+      return <OtpFieldSpecimen orientation={setting(settings, 'separator orientation', 'horizontal')} />
+    case 'select':
+      return <SelectSpecimen size={setting(settings, 'size (trigger)', 'default')} />
+    case 'slider':
+      return <SliderSpecimen orientation={setting(settings, 'orientation', 'horizontal')} />
+    case 'switch':
+      return <SwitchSpecimen size={setting(settings, 'size', 'default')} />
+    default:
+      return undefined
   }
 }

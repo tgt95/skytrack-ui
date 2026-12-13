@@ -475,6 +475,7 @@
       "CardHeadingProps",
       "CardProps",
       "CardTitleProps",
+      "CardTitleSize",
       "CardToolbarProps",
       "ChartConfig",
       "ChartContainerProps",
@@ -538,6 +539,7 @@
       "InputProps",
       "MenuItemVariantProps",
       "MenuRootHandle",
+      "NumberFieldGroupLayout",
       "PageHeaderProps",
       "PopoverChangeEventDetails",
       "PopoverTriggerProps",
@@ -724,6 +726,7 @@
         "CardHeadingProps",
         "CardProps",
         "CardTitleProps",
+        "CardTitleSize",
         "CardToolbarProps"
       ],
       "prefix": "Card"
@@ -1088,7 +1091,7 @@
         "NumberFieldScrubArea",
         "NumberFieldScrubAreaCursor"
       ],
-      "types": [],
+      "types": ["NumberFieldGroupLayout"],
       "prefix": "NumberField"
     },
     "./otp-field": {

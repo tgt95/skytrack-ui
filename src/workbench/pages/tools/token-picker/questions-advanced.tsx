@@ -264,7 +264,7 @@ export const ADVANCED_QUESTIONS: Record<string, PickerQuestion> = {
               <Card size='sm' className='shadow-xs'>
                 <CardHeader>
                   <CardHeading>
-                    <CardTitle as='h4'>Resting Card</CardTitle>
+                    <CardTitle size='h4'>Resting Card</CardTitle>
                   </CardHeading>
                   <CardDescription>border-border + shadow-xs</CardDescription>
                 </CardHeader>

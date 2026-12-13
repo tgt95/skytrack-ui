@@ -112,7 +112,7 @@ export function PatternsSection() {
       <Card as='div' aria-labelledby='feedback-card-title' className='relative h-full p-6'>
         <CardHeader>
           <CardHeading>
-            <CardTitle id='feedback-card-title' as='h5' className='h5 heading'>
+            <CardTitle size='h5' id='feedback-card-title' className='heading'>
               Designing with rhythm and hierarchy.
             </CardTitle>
           </CardHeading>
@@ -164,7 +164,7 @@ export function PatternsSection() {
       >
         <CardHeader>
           <CardHeading>
-            <CardTitle id='agent-checklist-title' as='h5' className='h5 heading'>
+            <CardTitle size='h5' id='agent-checklist-title' className='heading'>
               Ship faster &amp; safer with SkyTrack UI
             </CardTitle>
           </CardHeading>
@@ -210,7 +210,7 @@ export function PatternsSection() {
       <Card as='div' aria-labelledby='file-upload-title' className='relative h-full p-6 lg:col-span-1 lg:row-span-2'>
         <CardHeader>
           <CardHeading>
-            <CardTitle id='file-upload-title' as='h5' className='h5 heading'>
+            <CardTitle size='h5' id='file-upload-title' className='heading'>
               File Upload
             </CardTitle>
           </CardHeading>
@@ -239,7 +239,7 @@ export function PatternsSection() {
       <Card as='div' aria-labelledby='not-found-title' className='relative h-full p-6'>
         <CardHeader className='text-center'>
           <CardHeading className='h-auto justify-center'>
-            <CardTitle id='not-found-title' as='h5' className='h5'>
+            <CardTitle size='h5' id='not-found-title'>
               404 - Not Found
             </CardTitle>
           </CardHeading>

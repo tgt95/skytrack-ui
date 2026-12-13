@@ -53,16 +53,16 @@ skytrack-ui/
 
 ## What each level does
 
-| Level | Function |
-|---|---|
-| `AGENTS.md` | Canonical package router and required component-first implementation entrypoint. |
-| `skills/README.md` | Routes to the active skill and archive marker. |
-| `skills/skytrack-ui/SKILL.md` | Routes agents to package expertise without prescribing a consumer's full pipeline. |
-| `skills/skytrack-ui/references/README.md` | Selects only the rules and evidence required by the current UI decision. |
-| `skills/skytrack-ui/references/knowledge/` | Routes component candidates to verified API examples and Designer guidance. |
+| Level                                               | Function                                                                                   |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `AGENTS.md`                                         | Canonical package router and required component-first implementation entrypoint.           |
+| `skills/README.md`                                  | Routes to the active skill and archive marker.                                             |
+| `skills/skytrack-ui/SKILL.md`                       | Routes agents to package expertise without prescribing a consumer's full pipeline.         |
+| `skills/skytrack-ui/references/README.md`           | Selects only the rules and evidence required by the current UI decision.                   |
+| `skills/skytrack-ui/references/knowledge/`          | Routes component candidates to verified API examples and Designer guidance.                |
 | `skills/skytrack-ui/references/knowledge/creative/` | Holds creative-direction knowledge, loaded only for marketing, graphics, or art direction. |
-| `skills/skytrack-ui/references/scripts/` | Captures reads only when `DEBUG=true`; checks implementation evidence in both modes. |
-| `skills/archive/skytrack-ui/` | Marks the previous knowledge-only directory layout as archived. |
+| `skills/skytrack-ui/references/scripts/`            | Captures reads only when `DEBUG=true`; checks implementation evidence in both modes.       |
+| `skills/archive/skytrack-ui/`                       | Marks the previous knowledge-only directory layout as archived.                            |
 
 ## Normal component task read path
 

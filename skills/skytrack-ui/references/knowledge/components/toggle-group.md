@@ -74,8 +74,9 @@ The minimal valid composition requires a `ToggleGroup` enclosing two or more `To
 
 Supported variants:
 
-- `variant`: `default` (ghost buttons), `outline` (unified outer border with internal dividers), `segmented` (pill container with card button tiles), and `brand`.
+- `variant`: `default` (ghost buttons), `outline` (unified outer border with internal dividers), `segmented` (filled Tabs-like container with a surfaced selected item), and `brand`.
 - `size`: Inherited by all child toggles (`xs`, `sm`, `default`, `lg`, or `icon` variants).
+- For `segmented`, `xs`, `sm`, `default`, and `lg` follow the filled Tabs group height and item padding scale.
 - Selection modes: single-select (mutually exclusive) or multi-select (`multiple={true}`).
 - `orientation`: `horizontal` (row) or `vertical` (column).
 

@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from '@/lib/utils'
-import { focusRing } from '@/lib/focus-ring'
+import { focusRingInset } from '@/lib/focus-ring'
 
 function Textarea({ className, ...props }: React.ComponentProps<'textarea'>) {
   return (
@@ -11,7 +11,7 @@ function Textarea({ className, ...props }: React.ComponentProps<'textarea'>) {
         'placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground',
         'disabled:cursor-not-allowed disabled:opacity-50',
         'aria-invalid:border-destructive aria-invalid:ring-destructive/20',
-        focusRing,
+        focusRingInset,
         className
       )}
       {...props}

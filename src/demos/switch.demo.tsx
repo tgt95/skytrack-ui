@@ -12,7 +12,7 @@ export const demo: DemoMeta = {
       name: 'Labeling a switch',
       render: () => (
         <FieldRoot className='flex-row items-center gap-2'>
-          <FieldLabel className='flex items-center gap-2 font-normal'>
+          <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
             <Switch defaultChecked>
               <SwitchThumb />
             </Switch>
@@ -56,7 +56,7 @@ export const demo: DemoMeta = {
           }}
         >
           <FieldRoot className='flex-row items-center gap-2'>
-            <FieldLabel className='flex items-center gap-2 font-normal'>
+            <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
               <Switch name='notifications' defaultChecked>
                 <SwitchThumb />
               </Switch>

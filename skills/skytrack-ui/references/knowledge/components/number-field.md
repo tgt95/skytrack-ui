@@ -64,7 +64,7 @@ Use Number Field when users need to enter and fine-tune precise numerical values
 Number Field exports the following parts:
 
 1. `NumberField` (Root provider managing numeric value, min, max, step, and state)
-2. `NumberFieldGroup` (Flex container uniting input and stepper buttons into a continuous control border)
+2. `NumberFieldGroup` (Container uniting input and stepper buttons into a continuous control border; supports horizontal or vertical stepper layout)
 3. `NumberFieldInput` (Text input formatted for tabular numerical display)
 4. `NumberFieldDecrement` (Button decrementing the current value by `step`)
 5. `NumberFieldIncrement` (Button incrementing the current value by `step`)
@@ -79,16 +79,18 @@ The minimal valid composition includes `NumberField`, `NumberFieldGroup`, `Numbe
 Supported variants and options:
 
 - `size`: Available in `xs`, `sm`, `default`, and `lg` on `NumberFieldGroup` and `NumberFieldInput`.
+- `layout`: `horizontal` (default) puts decrement and increment beside the input; `vertical` places increment above decrement in a right-side rail.
+- `showSteppers`: `true` (default) renders both stepper buttons; set to `false` to hide both and let the input fill the group width.
 - `disabled`: Disables input and stepper buttons.
 - `readOnly`: Allows value selection without permitting mutations.
 - `min`, `max`, `step`, and `largeStep`: Boundaries and step increments.
 - Tabular figures: Inputs utilize `tabular-nums` to ensure stable digit alignment during increments.
 
-**Live demo variant:** `Button-aligned sizes`
+**Live demo variant:** `Vertical steppers`
 
 ## Accessibility
 
-Renders with `role='spinbutton'`, exposing `aria-valuenow`, `aria-valuemin`, and `aria-valuemax`. Keyboard interaction allows adjusting values using `ArrowUp` and `ArrowDown` (by `step`), `PageUp` and `PageDown` (by `largeStep`), and `Home`/`End` (to min/max boundaries). Stepper buttons are accessible via mouse, touch, or click.
+Renders with `role='spinbutton'`, exposing `aria-valuenow`, `aria-valuemin`, and `aria-valuemax`. Keyboard interaction allows adjusting values using `ArrowUp` and `ArrowDown` (by `step`), `PageUp` and `PageDown` (by `largeStep`), and `Home`/`End` (to min/max boundaries). Stepper buttons are accessible via mouse, touch, or click. Input focus styling stays on the input; a stepper receives focus styling only when focused itself.
 
 **Live demo variant:** `Disabled`
 
@@ -96,11 +98,13 @@ Renders with `role='spinbutton'`, exposing `aria-valuenow`, `aria-valuemin`, and
 
 Import components from `skytrack-ui/number-field` or `@/components/ui/number-field`. Key root props: `value`, `defaultValue`, `onValueChange`, `min`, `max`, `step`, `largeStep`, `disabled`, and `readOnly`.
 
+Set `showSteppers={false}` on `NumberFieldGroup` to render an input-only field. It hides both increment and decrement controls; the input expands to the group's width.
+
 **Live demo variant:** `Controlled`
 
 ## Evidence and limits
 
-- Package/version checked: `0.1.5`.
+- Package/version checked: `0.1.6`.
 - Export: [`package.json`](../../../../../package.json) — `./number-field`.
 - Source, public declarations, and closest demo: linked above.
-- Limits or unverified behavior: When using `size='xs'`, stepper buttons are typically rendered in an inline horizontal group or adjusted for compact toolbars.
+- Layout reference: [MUI Number Field — Spinner field](https://mui.com/material-ui/react-number-field/).

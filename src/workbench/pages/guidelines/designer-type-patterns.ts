@@ -356,11 +356,11 @@ export const designerTypePatternsByDemoId: Record<string, DesignerTypePattern[]>
   ],
   'number-field': [
     pattern(
-      'Numeric entry density',
-      'Use inline sizing for compact repeated values and align control heights when number fields sit beside other form controls.',
+      'Numeric entry controls',
+      'Allow direct numeric entry and provide step controls when users benefit from changing the value in bounded increments.',
       ['Demo', 'Standard numeric value'],
       ['XS inline', 'Compact inline value'],
-      ['Button-aligned sizes', 'Sizes aligned with adjacent controls']
+      ['Vertical steppers', 'Numeric entry with vertical Increase and Decrease controls']
     )
   ],
   'otp-field': [

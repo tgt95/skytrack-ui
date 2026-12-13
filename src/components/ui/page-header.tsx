@@ -28,7 +28,7 @@ function PageHeader({
     <header
       data-slot='page-header'
       className={cn(
-        'flex min-w-0 flex-col gap-4 bg-card border-border border-b p-4 has-[>[data-slot=page-header-breadcrumbs]]:pt-0 has-[>[data-slot=page-header-body]>[data-slot=page-header-content]>[data-slot=tabs-list][data-variant=line]]:pb-0',
+        'flex min-w-0 flex-col gap-4 bg-card border-border border-b p-6 has-[>[data-slot=page-header-breadcrumbs]]:pt-0 has-[>[data-slot=page-header-body]>[data-slot=page-header-content]>[data-slot=tabs-list][data-variant=line]]:pb-0',
         className
       )}
       {...props}

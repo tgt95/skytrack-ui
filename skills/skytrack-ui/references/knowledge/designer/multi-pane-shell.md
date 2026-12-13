@@ -27,10 +27,10 @@ Use Multi-Pane Shell for operational workflows where agents or specialists triag
 - **Instant selection:** Clicking or keyboard-navigating up/down in the master list immediately refreshes the detail pane without page reloads.
 - **Scroll state retention:** The master list retains its precise scroll position when records are inspected or actioned.
 
-| Do | Don't | Why |
-| --- | --- | --- |
-| Highlight the active master list item with a distinct border and accent background. | Leave the selected row ambiguous in the master list. | Visual anchoring prevents accidental modifications to the wrong record. |
-| Embed quick search and filter controls directly above the master list. | Require navigating away to a separate search page to find records. | Rapid in-place filtering is essential for high-throughput triage workflows. |
+| Do                                                                                  | Don't                                                              | Why                                                                         |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| Highlight the active master list item with a distinct border and accent background. | Leave the selected row ambiguous in the master list.               | Visual anchoring prevents accidental modifications to the wrong record.     |
+| Embed quick search and filter controls directly above the master list.              | Require navigating away to a separate search page to find records. | Rapid in-place filtering is essential for high-throughput triage workflows. |
 
 **Live demo variant:** `Default`
 

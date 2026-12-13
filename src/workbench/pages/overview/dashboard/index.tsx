@@ -41,7 +41,7 @@ export function OverviewDashboard() {
       <Card aria-labelledby='claimable-balance-title'>
         <CardHeader>
           <CardHeading>
-            <CardTitle id='claimable-balance-title' className='text-xs sub-heading'>
+            <CardTitle size='h2' id='claimable-balance-title' className='sub-heading'>
               Claimable Balance
             </CardTitle>
             <CardToolbar aria-label='Claimable balance status'>

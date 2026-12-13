@@ -366,13 +366,17 @@ export const SPEC_OVERRIDES: ComponentSpecOverride[] = [
     id: 'number-field',
     title: 'Number Field',
     group: 'Forms',
-    axes: [{ name: 'size', values: ['default', 'xs', 'sm', 'lg'], default: 'default' }],
+    axes: [
+      { name: 'size', values: ['default', 'xs', 'sm', 'lg'], default: 'default' },
+      { name: 'layout', values: ['horizontal', 'vertical'], default: 'horizontal' },
+      { name: 'show steppers', values: ['shown', 'hidden'], default: 'shown' }
+    ],
     states: ['disabled', 'readonly', 'invalid', 'scrubbing'],
     statePreview: false,
     statePreviewNote:
       'Readonly, invalid and scrubbing states are interactive; the configured preview shows the control.',
     sizes: 'Heights: default 36 · xs 24 · sm 32 · lg 40 px.',
-    note: 'Increment and decrement buttons attach inside the border; scrubbing is built-in.'
+    note: 'Increment and decrement buttons are optional and attach inside the border; scrubbing is built-in.'
   },
   {
     id: 'otp-field',

@@ -83,7 +83,7 @@ function FixedHeaderExample() {
 export const demo: DemoMeta = {
   id: 'card',
   title: 'Card',
-  description: 'Reusable content surface with a consistent title, description, toolbar, and size-based padding.',
+  description: 'Reusable content surface with a title slot, description, toolbar, and size-based padding.',
   group: 'Layout',
   variants: [
     { name: 'Default', render: () => <CardExample size='md' /> },

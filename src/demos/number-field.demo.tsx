@@ -25,8 +25,37 @@ function BasicNumberField() {
         </NumberFieldScrubArea>
         <NumberFieldGroup>
           <NumberFieldDecrement aria-label='Decrease amount' />
-          <NumberFieldInput />
+          <NumberFieldInput inputMode='numeric' />
           <NumberFieldIncrement aria-label='Increase amount' />
+        </NumberFieldGroup>
+      </NumberField>
+    </FieldRoot>
+  )
+}
+
+function VerticalStepperNumberField() {
+  const id = useId()
+  return (
+    <FieldRoot className='w-64'>
+      <NumberField id={id} defaultValue={24} min={10} max={40}>
+        <FieldLabel>Number Field</FieldLabel>
+        <NumberFieldGroup layout='vertical' className='w-full'>
+          <NumberFieldDecrement aria-label='Decrease value' />
+          <NumberFieldInput inputMode='numeric' aria-label='Number Field' />
+          <NumberFieldIncrement aria-label='Increase value' />
+        </NumberFieldGroup>
+      </NumberField>
+    </FieldRoot>
+  )
+}
+
+function NumberFieldWithoutSteppers() {
+  return (
+    <FieldRoot className='w-64'>
+      <NumberField defaultValue={24} min={10} max={40}>
+        <FieldLabel>Number Field</FieldLabel>
+        <NumberFieldGroup showSteppers={false} className='w-full'>
+          <NumberFieldInput aria-label='Number Field' />
         </NumberFieldGroup>
       </NumberField>
     </FieldRoot>
@@ -90,23 +119,6 @@ function XsNumberField() {
   )
 }
 
-function ButtonAlignedNumberFields() {
-  return (
-    <>
-      {(['xs', 'sm', 'default', 'lg'] as const).map((size) => (
-        <div key={size} className='flex items-center gap-2'>
-          <Button size={size}>{size}</Button>
-          <NumberField defaultValue={12} min={0} max={100} className='w-20'>
-            <NumberFieldGroup size={size}>
-              <NumberFieldInput size={size} aria-label={`${size} number field`} />
-            </NumberFieldGroup>
-          </NumberField>
-        </div>
-      ))}
-    </>
-  )
-}
-
 function FormNumberField() {
   const id = useId()
   return (
@@ -136,14 +148,15 @@ function FormNumberField() {
 export const demo: DemoMeta = {
   id: 'number-field',
   title: 'Number Field',
-  description: 'A numeric input with increment and decrement controls.',
+  description: 'A numeric input with optional increment and decrement controls.',
   group: 'Forms',
   variants: [
     { name: 'Demo', render: () => <BasicNumberField /> },
+    { name: 'Vertical steppers', render: () => <VerticalStepperNumberField /> },
+    { name: 'Without steppers', render: () => <NumberFieldWithoutSteppers /> },
     { name: 'Controlled', render: () => <ControlledNumberField /> },
     { name: 'Min, max and step', render: () => <SteppedNumberField /> },
     { name: 'XS inline', render: () => <XsNumberField /> },
-    { name: 'Button-aligned sizes', render: () => <ButtonAlignedNumberFields /> },
     {
       name: 'Disabled',
       render: () => (

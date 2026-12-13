@@ -50,7 +50,7 @@ export const toggleVariantConfig = {
       default: 'bg-transparent hover:bg-accent hover:text-accent-foreground',
       outline: 'border border-input bg-transparent hover:bg-accent hover:text-accent-foreground',
       segmented:
-        'flex-1 justify-center rounded-(--radius) bg-transparent text-muted-foreground hover:bg-accent hover:text-accent-foreground data-pressed:bg-background dark:data-pressed:bg-secondary data-pressed:text-foreground data-pressed:shadow-xs',
+        'flex-1 justify-center rounded-(--radius) bg-transparent text-muted-foreground hover:not-data-pressed:bg-accent hover:not-data-pressed:text-accent-foreground data-pressed:bg-background data-pressed:border data-pressed:border-border dark:data-pressed:bg-secondary data-pressed:text-foreground data-pressed:shadow-xs',
       brand:
         'bg-transparent hover:bg-accent hover:text-accent-foreground data-pressed:bg-primary data-pressed:text-primary-foreground'
     },
@@ -65,5 +65,11 @@ export const toggleVariantConfig = {
       'icon-lg': toggleSizeClasses['icon-lg']
     }
   },
+  compoundVariants: [
+    { variant: 'segmented' as const, size: 'xs' as const, class: 'h-full px-1.5 py-0' },
+    { variant: 'segmented' as const, size: 'sm' as const, class: 'h-full px-2.5 py-1' },
+    { variant: 'segmented' as const, size: 'default' as const, class: 'h-full px-3 py-1.5' },
+    { variant: 'segmented' as const, size: 'lg' as const, class: 'h-full px-4 py-2' }
+  ],
   defaultVariants: { variant: 'default', size: 'default' } as const
 }

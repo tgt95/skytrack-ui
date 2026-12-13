@@ -20,19 +20,19 @@ function BasicGroup() {
       </FieldLabel>
       <CheckboxGroup aria-labelledby={id} defaultValue={['fuji-apple']}>
         <FieldItem>
-          <FieldLabel className='flex items-center gap-2 font-normal'>
+          <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
             <CheckboxRoot name='apple' value='fuji-apple' />
             Fuji
           </FieldLabel>
         </FieldItem>
         <FieldItem>
-          <FieldLabel className='flex items-center gap-2 font-normal'>
+          <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
             <CheckboxRoot name='apple' value='gala-apple' />
             Gala
           </FieldLabel>
         </FieldItem>
         <FieldItem>
-          <FieldLabel className='flex items-center gap-2 font-normal'>
+          <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
             <CheckboxRoot name='apple' value='granny-smith-apple' />
             Granny Smith
           </FieldLabel>
@@ -50,25 +50,25 @@ function ParentGroup() {
     <FieldRoot className='w-full'>
       <CheckboxGroup aria-labelledby={id} value={value} onValueChange={setValue} allValues={fruits}>
         <FieldItem>
-          <FieldLabel id={id} className='flex items-center gap-2 font-normal'>
+          <FieldLabel id={id} className='flex cursor-pointer items-center gap-2 font-normal'>
             <CheckboxRoot parent />
             Apples
           </FieldLabel>
         </FieldItem>
         <FieldItem>
-          <FieldLabel className='flex items-center gap-2 font-normal'>
+          <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
             <CheckboxRoot value='fuji-apple' />
             Fuji
           </FieldLabel>
         </FieldItem>
         <FieldItem>
-          <FieldLabel className='flex items-center gap-2 font-normal'>
+          <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
             <CheckboxRoot value='gala-apple' />
             Gala
           </FieldLabel>
         </FieldItem>
         <FieldItem>
-          <FieldLabel className='flex items-center gap-2 font-normal'>
+          <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
             <CheckboxRoot value='granny-smith-apple' />
             Granny Smith
           </FieldLabel>
@@ -99,7 +99,7 @@ function NestedPermissions() {
         allValues={mainPermissions}
       >
         <FieldItem>
-          <FieldLabel id={id} className='flex items-center gap-2 font-normal'>
+          <FieldLabel id={id} className='flex cursor-pointer items-center gap-2 font-normal'>
             <CheckboxRoot
               parent
               indeterminate={managementValue.length > 0 && managementValue.length !== userManagementPermissions.length}
@@ -108,13 +108,13 @@ function NestedPermissions() {
           </FieldLabel>
         </FieldItem>
         <FieldItem>
-          <FieldLabel className='flex items-center gap-2 font-normal'>
+          <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
             <CheckboxRoot value='view-dashboard' />
             View Dashboard
           </FieldLabel>
         </FieldItem>
         <FieldItem>
-          <FieldLabel className='flex items-center gap-2 font-normal'>
+          <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
             <CheckboxRoot value='access-reports' />
             Access Reports
           </FieldLabel>
@@ -135,31 +135,31 @@ function NestedPermissions() {
           className='ml-4'
         >
           <FieldItem>
-            <FieldLabel id='manage-users-caption' className='flex items-center gap-2 font-normal'>
+            <FieldLabel id='manage-users-caption' className='flex cursor-pointer items-center gap-2 font-normal'>
               <CheckboxRoot parent />
               Manage Users
             </FieldLabel>
           </FieldItem>
           <FieldItem>
-            <FieldLabel className='flex items-center gap-2 font-normal'>
+            <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
               <CheckboxRoot value='create-user' />
               Create User
             </FieldLabel>
           </FieldItem>
           <FieldItem>
-            <FieldLabel className='flex items-center gap-2 font-normal'>
+            <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
               <CheckboxRoot value='edit-user' />
               Edit User
             </FieldLabel>
           </FieldItem>
           <FieldItem>
-            <FieldLabel className='flex items-center gap-2 font-normal'>
+            <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
               <CheckboxRoot value='delete-user' />
               Delete User
             </FieldLabel>
           </FieldItem>
           <FieldItem>
-            <FieldLabel className='flex items-center gap-2 font-normal'>
+            <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
               <CheckboxRoot value='assign-roles' />
               Assign Roles
             </FieldLabel>
@@ -186,19 +186,19 @@ export const demo: DemoMeta = {
           </FieldLabel>
           <CheckboxGroup className='w-full' aria-labelledby='protocols-label' defaultValue={['http']}>
             <FieldItem>
-              <FieldLabel className='flex items-center gap-2 font-normal'>
+              <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
                 <CheckboxRoot value='http' />
                 HTTP
               </FieldLabel>
             </FieldItem>
             <FieldItem>
-              <FieldLabel className='flex items-center gap-2 font-normal'>
+              <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
                 <CheckboxRoot value='https' />
                 HTTPS
               </FieldLabel>
             </FieldItem>
             <FieldItem>
-              <FieldLabel className='flex items-center gap-2 font-normal'>
+              <FieldLabel className='flex cursor-pointer items-center gap-2 font-normal'>
                 <CheckboxRoot value='ssh' />
                 SSH
               </FieldLabel>
@@ -275,19 +275,19 @@ export const demo: DemoMeta = {
             <FieldsetRoot render={<CheckboxGroup />}>
               <FieldsetLegend>Allowed network protocols {`<FieldsetLegend>`}</FieldsetLegend>
               <FieldItem>
-                <FieldLabel className='flex items-center gap-2'>
+                <FieldLabel className='flex cursor-pointer items-center gap-2'>
                   <CheckboxRoot value='http' />
                   {`<FieldItem> 1`}
                 </FieldLabel>
               </FieldItem>
               <FieldItem>
-                <FieldLabel className='flex items-center gap-2'>
+                <FieldLabel className='flex cursor-pointer items-center gap-2'>
                   <CheckboxRoot value='https' />
                   {`<FieldItem> 2`}
                 </FieldLabel>
               </FieldItem>
               <FieldItem>
-                <FieldLabel className='flex items-center gap-2'>
+                <FieldLabel className='flex cursor-pointer items-center gap-2'>
                   <CheckboxRoot value='ssh' />
                   {`<FieldItem> 3`}
                 </FieldLabel>

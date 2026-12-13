@@ -28,10 +28,10 @@ Use Multi-Tabbed Shell for mission-critical operations where users concurrently 
 - **Safe close prompt:** Closing a tab with dirty form state triggers a confirmation dialog before discarding data.
 - **New tab creation:** Clicking the `+` button or opening records from lists creates a new tab seamlessly.
 
-| Do | Don't | Why |
-| --- | --- | --- |
-| Cap the maximum open tabs between 8 and 12, providing an overflow menu or oldest-tab eviction. | Allow unconstrained tab opening that degrades browser memory performance. | Guardrails maintain fluid runtime performance and prevent cognitive overload. |
-| Show concise entity identifiers and customer abbreviations on tab headers (e.g., `Order #9912 (Acme)`). | Truncate long descriptions into unreadable identical prefixes. | Distinct, concise titles enable instantaneous tab identification. |
+| Do                                                                                                      | Don't                                                                     | Why                                                                           |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Cap the maximum open tabs between 8 and 12, providing an overflow menu or oldest-tab eviction.          | Allow unconstrained tab opening that degrades browser memory performance. | Guardrails maintain fluid runtime performance and prevent cognitive overload. |
+| Show concise entity identifiers and customer abbreviations on tab headers (e.g., `Order #9912 (Acme)`). | Truncate long descriptions into unreadable identical prefixes.            | Distinct, concise titles enable instantaneous tab identification.             |
 
 **Live demo variant:** `Default`
 

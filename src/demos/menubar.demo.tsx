@@ -1,4 +1,5 @@
 import { CheckIcon, PencilSimpleIcon, TrashIcon } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
 import { Menubar } from '@/components/ui/menubar'
 import {
   Menu,
@@ -21,15 +22,11 @@ import {
 } from '@/components/ui/menu'
 import type { DemoMeta } from '@/workbench/shared/demo'
 
-/** Trigger styling for a menubar: flat, no border, sits inside the bar. */
-const barTrigger =
-  'h-8 rounded-(--radius) border-0 bg-transparent px-3 font-medium hover:bg-accent hover:text-accent-foreground data-popup-open:bg-accent data-popup-open:text-accent-foreground'
-
 function DefaultMenubar() {
   return (
     <Menubar>
       <Menu>
-        <MenuTrigger className={barTrigger}>File</MenuTrigger>
+        <MenuTrigger render={<Button variant='ghost' />}>File</MenuTrigger>
         <MenuPortal>
           <MenuPositioner side='bottom' align='start' sideOffset={4}>
             <MenuPopup>
@@ -50,7 +47,7 @@ function DefaultMenubar() {
       </Menu>
 
       <Menu>
-        <MenuTrigger className={barTrigger}>Edit</MenuTrigger>
+        <MenuTrigger render={<Button variant='ghost' />}>Edit</MenuTrigger>
         <MenuPortal>
           <MenuPositioner side='bottom' align='start' sideOffset={4}>
             <MenuPopup>
@@ -66,7 +63,7 @@ function DefaultMenubar() {
       </Menu>
 
       <Menu>
-        <MenuTrigger className={barTrigger}>View</MenuTrigger>
+        <MenuTrigger render={<Button variant='ghost' />}>View</MenuTrigger>
         <MenuPortal>
           <MenuPositioner side='bottom' align='start' sideOffset={4}>
             <MenuPopup>
@@ -93,7 +90,7 @@ function DefaultMenubar() {
       </Menu>
 
       <Menu>
-        <MenuTrigger className={barTrigger}>Help</MenuTrigger>
+        <MenuTrigger render={<Button variant='ghost' />}>Help</MenuTrigger>
         <MenuPortal>
           <MenuPositioner side='bottom' align='start' sideOffset={4}>
             <MenuPopup>
@@ -114,7 +111,7 @@ function MenubarWithSubmenu() {
   return (
     <Menubar>
       <Menu>
-        <MenuTrigger className={barTrigger}>File</MenuTrigger>
+        <MenuTrigger render={<Button variant='ghost' />}>File</MenuTrigger>
         <MenuPortal>
           <MenuPositioner side='bottom' align='start' sideOffset={4}>
             <MenuPopup>
@@ -145,7 +142,7 @@ function MenubarWithSubmenu() {
       </Menu>
 
       <Menu>
-        <MenuTrigger className={barTrigger}>Edit</MenuTrigger>
+        <MenuTrigger render={<Button variant='ghost' />}>Edit</MenuTrigger>
         <MenuPortal>
           <MenuPositioner side='bottom' align='start' sideOffset={4}>
             <MenuPopup>
@@ -171,7 +168,7 @@ function VerticalMenubar() {
   return (
     <Menubar orientation='vertical'>
       <Menu>
-        <MenuTrigger className={barTrigger}>Format</MenuTrigger>
+        <MenuTrigger render={<Button variant='ghost' />}>Format</MenuTrigger>
         <MenuPortal>
           <MenuPositioner side='inline-end' align='start' sideOffset={4}>
             <MenuPopup>
@@ -184,7 +181,7 @@ function VerticalMenubar() {
         </MenuPortal>
       </Menu>
       <Menu>
-        <MenuTrigger className={barTrigger}>Arrange</MenuTrigger>
+        <MenuTrigger render={<Button variant='ghost' />}>Arrange</MenuTrigger>
         <MenuPortal>
           <MenuPositioner side='inline-end' align='start' sideOffset={4}>
             <MenuPopup>

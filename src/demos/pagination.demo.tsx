@@ -39,7 +39,7 @@ import {
 } from '@/components/ui/pagination'
 import type { DemoMeta } from '@/workbench/shared/demo'
 
-function InteractivePagination () {
+function InteractivePagination() {
   const [page, setPage] = React.useState(2)
   const totalPages = 8
 
@@ -82,7 +82,7 @@ function InteractivePagination () {
   )
 }
 
-function TablePaginationExample () {
+function TablePaginationExample() {
   return (
     <DataTable
       data={missionRecords}

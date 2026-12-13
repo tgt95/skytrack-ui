@@ -22,13 +22,13 @@
 
 ## Authority and evidence
 
-| Marker | Meaning |
-| --- | --- |
-| `STANDARD` | Accessibility requirement or WAI-ARIA behavior. Do not weaken. |
-| `CARBON` | Adopted behavior from the maintained Carbon reference. |
-| `SKYTRACK POLICY` | Product decision; Owner may change it. |
-| `EXPERIMENTAL` | Source guidance is incomplete. Do not invent API or behavior. |
-| `VERIFY` | Confirm installed component API, type, runtime source, and closest demo before implementation. |
+| Marker            | Meaning                                                                                        |
+| ----------------- | ---------------------------------------------------------------------------------------------- |
+| `STANDARD`        | Accessibility requirement or WAI-ARIA behavior. Do not weaken.                                 |
+| `CARBON`          | Adopted behavior from the maintained Carbon reference.                                         |
+| `SKYTRACK POLICY` | Product decision; Owner may change it.                                                         |
+| `EXPERIMENTAL`    | Source guidance is incomplete. Do not invent API or behavior.                                  |
+| `VERIFY`          | Confirm installed component API, type, runtime source, and closest demo before implementation. |
 
 ## Required decision inputs
 
@@ -86,18 +86,18 @@ flowchart TD
 
 ## Selection matrix
 
-| Rule ID | Need and condition | Presentation | Persistence / action | Provenance |
-| --- | --- | --- | --- | --- |
-| `NOTIF-01` | Field validation fails | Inline field error / helper | Remains until valid; route to Form | Pattern boundary |
-| `NOTIF-02` | User needs brief help with a control | Tooltip or Popover | Tooltip is non-interactive; route separately | WAI-ARIA boundary |
-| `NOTIF-03` | Local task state, warning, or remediation | Inline Alert | Persist until resolved or explicitly dismissed | CARBON |
-| `NOTIF-04` | Initial page guidance, info or warning | Callout | Persistent; no dismiss/action button | CARBON |
-| `NOTIF-05` | Brief non-critical result, no action | Toast | Optional timeout only when safely recoverable | CARBON |
-| `NOTIF-06` | Optional follow-up action, such as Undo | Actionable Alert / Toast | One concise action; never auto-dismiss | CARBON |
-| `NOTIF-07` | Consequential decision blocks safe progress | Alert Dialog | Explicit decision and recovery; modal focus behavior | STANDARD |
-| `NOTIF-08` | Product-wide announcement | Banner | Max one active; scrolls with page; experimental | CARBON / EXPERIMENTAL |
-| `NOTIF-09` | Background events need later review | Notification panel | History, grouping, preferences need product policy | CARBON / EXPERIMENTAL |
-| `NOTIF-10` | User is outside product context | Push / OS notification | Consent, preference, platform and deep-link required | VERIFY |
+| Rule ID    | Need and condition                          | Presentation                | Persistence / action                                 | Provenance            |
+| ---------- | ------------------------------------------- | --------------------------- | ---------------------------------------------------- | --------------------- |
+| `NOTIF-01` | Field validation fails                      | Inline field error / helper | Remains until valid; route to Form                   | Pattern boundary      |
+| `NOTIF-02` | User needs brief help with a control        | Tooltip or Popover          | Tooltip is non-interactive; route separately         | WAI-ARIA boundary     |
+| `NOTIF-03` | Local task state, warning, or remediation   | Inline Alert                | Persist until resolved or explicitly dismissed       | CARBON                |
+| `NOTIF-04` | Initial page guidance, info or warning      | Callout                     | Persistent; no dismiss/action button                 | CARBON                |
+| `NOTIF-05` | Brief non-critical result, no action        | Toast                       | Optional timeout only when safely recoverable        | CARBON                |
+| `NOTIF-06` | Optional follow-up action, such as Undo     | Actionable Alert / Toast    | One concise action; never auto-dismiss               | CARBON                |
+| `NOTIF-07` | Consequential decision blocks safe progress | Alert Dialog                | Explicit decision and recovery; modal focus behavior | STANDARD              |
+| `NOTIF-08` | Product-wide announcement                   | Banner                      | Max one active; scrolls with page; experimental      | CARBON / EXPERIMENTAL |
+| `NOTIF-09` | Background events need later review         | Notification panel          | History, grouping, preferences need product policy   | CARBON / EXPERIMENTAL |
+| `NOTIF-10` | User is outside product context             | Push / OS notification      | Consent, preference, platform and deep-link required | VERIFY                |
 
 ## Notification types
 

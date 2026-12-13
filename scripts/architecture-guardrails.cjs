@@ -10,6 +10,7 @@
  *   5. No parsed import specifier begins with ../.
  *   6. Workbench shell, shared, data, and pages follow their layer rules, including page data/toolkit and test-harness allowances.
  *   7. Only src/main.tsx and src/workbench/testing/** may import routing/**.
+ *   8. Sheet specimen family catalogs and configured renderers stay together under registry/families/**.
  *
  * Run `npm run guardrails:selftest` to check negative fixtures and permitted
  * shell/page directions without depending on the live source tree.
@@ -140,6 +141,14 @@ function analyze({ files, baseline, existingPaths = new Set(files.map((file) => 
 
   for (const file of files) {
     const relative = file.path
+    if (
+      relative.startsWith('src/workbench/pages/sheet/specimens/registry/catalog/') ||
+      relative.startsWith('src/workbench/pages/sheet/specimens/registry/dispatch/')
+    ) {
+      failures.push(
+        `${relative}: keep each Sheet specimen family's catalog and configured renderer together under registry/families/`
+      )
+    }
     if (exclusions.has(relative)) continue
 
     const lines = file.content.split(/\r?\n/).length
@@ -249,6 +258,11 @@ function runSelfTest() {
       expected: /deep import/
     },
     {
+      name: 'split Sheet specimen registry',
+      files: [fixture('src/workbench/pages/sheet/specimens/registry/dispatch/forms.tsx', '')],
+      expected: /keep each Sheet specimen family's catalog and configured renderer together under registry\/families\//
+    },
+    {
       name: 'relative climb inside src',
       files: [fixture('src/workbench/shell/a.tsx', "import { x } from '../pages/sheet'")],
       expected: /relative import must not climb.*\.\.\//
@@ -320,6 +334,10 @@ function runSelfTest() {
     }
   }
   const positiveCases = [
+    {
+      name: 'co-located Sheet specimen family',
+      files: [fixture('src/workbench/pages/sheet/specimens/registry/families/forms.tsx', '')]
+    },
     {
       name: 'allowed page directions',
       files: [
@@ -401,6 +419,6 @@ if (process.argv.includes('--self-test')) {
     console.error(failures.map((failure) => `FAIL  ${failure}`).join('\n'))
     process.exitCode = 1
   } else {
-    console.log('PASS  file-size budgets, import cycles, layer boundaries and deep imports')
+    console.log('PASS  file-size budgets, import cycles, layer boundaries, deep imports and Sheet specimen families')
   }
 }

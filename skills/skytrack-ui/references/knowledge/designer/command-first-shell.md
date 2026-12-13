@@ -28,10 +28,10 @@ Use Command-driven Shell for power-user, developer-focused, and operational SaaS
 - **Fuzzy matching:** Typeahead search matches abbreviations, verbs, and entity titles with instant ranking.
 - **Keyboard-only traversal:** Up/Down Arrow keys navigate matches, `Enter` executes the command, and `Escape` dismisses the palette.
 
-| Do | Don't | Why |
-| --- | --- | --- |
+| Do                                                                                 | Don't                                                               | Why                                                                                |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | Categorize results clearly into groups such as Actions, Navigation, and Analytics. | Display an undifferentiated flat list of hundreds of mixed results. | Clear categories allow users to immediately discern executable actions from links. |
-| Display keyboard shortcuts beside each command item (e.g., `↵`, `⌘B`). | Conceal shortcut cues from power users. | Visible hints accelerate muscle memory and user proficiency over time. |
+| Display keyboard shortcuts beside each command item (e.g., `↵`, `⌘B`).             | Conceal shortcut cues from power users.                             | Visible hints accelerate muscle memory and user proficiency over time.             |
 
 **Live demo variant:** `Default`
 

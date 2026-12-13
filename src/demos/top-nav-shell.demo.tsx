@@ -1,13 +1,7 @@
 import { useState } from 'react'
-import {
-  ChartLineUpIcon,
-  DownloadSimpleIcon,
-  FunnelIcon,
-  BellIcon,
-  CalendarBlankIcon,
-  ArrowUpRightIcon
-} from '@phosphor-icons/react'
+import { DownloadSimpleIcon, FunnelIcon, BellIcon, CalendarBlankIcon, ArrowUpRightIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardHeading, CardTitle, CardToolbar } from '@/components/ui/card'
 import { Search } from '@/components/ui/search'
 import { Badge } from '@/components/ui/badge'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -21,6 +15,8 @@ import {
 } from '@/components/ui/breadcrumb'
 import { Tabs, TabsList, TabsTab } from '@/components/ui/tabs'
 import { DataTable, type DataTableColumnDef } from '@/components/ui/data-table'
+import { PageHeader } from '@/components/ui/page-header'
+import { ShellDemoBrand } from './shell-demo.shared'
 import type { DemoMeta } from '@/workbench/shared/demo'
 
 type Segment = {
@@ -32,25 +28,13 @@ type Segment = {
 }
 
 const segmentColumns: DataTableColumnDef<Segment>[] = [
-  {
-    accessorKey: 'segment',
-    header: 'Segment',
-    cell: ({ row }) => <span className='font-medium text-foreground'>{row.original.segment}</span>
-  },
-  {
-    accessorKey: 'target',
-    header: 'Q4 Target',
-    cell: ({ row }) => <span className='text-muted-foreground'>{row.original.target}</span>
-  },
-  {
-    accessorKey: 'actual',
-    header: 'Actual Revenue',
-    cell: ({ row }) => <span className='font-medium text-foreground'>{row.original.actual}</span>
-  },
+  { accessorKey: 'segment', header: 'Segment', cell: ({ row }) => row.original.segment },
+  { accessorKey: 'target', header: 'Q4 Target', cell: ({ row }) => row.original.target },
+  { accessorKey: 'actual', header: 'Actual Revenue', cell: ({ row }) => row.original.actual },
   {
     accessorKey: 'progress',
     header: 'Attainment',
-    cell: ({ row }) => <Badge size='sm' count={row.original.progress} status={row.original.status} />
+    cell: ({ row }) => <Badge count={row.original.progress} status={row.original.status} />
   }
 ]
 
@@ -72,123 +56,143 @@ export function TopNavShellMock() {
     { segment: 'Startup Pilot', target: '$50,000', actual: '$62,800', progress: '125%', status: 'success' }
   ]
 
+  const breadcrumbs = (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href='#'>Analytics</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href='#'>Finance</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Revenue Report (Q4 2026)</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
+
   return (
-    <div className='flex h-[420px] w-full flex-col overflow-hidden rounded-(--radius) border border-border bg-background text-xs shadow-xs'>
-      {/* 1. Full-Width Top Navigation Bar */}
-      <header className='flex h-12 shrink-0 items-center justify-between border-b border-border bg-card px-4'>
-        <div className='flex items-center gap-6'>
-          <div className='flex items-center gap-2'>
-            <div className='flex size-6 items-center justify-center rounded-(--radius) bg-primary text-primary-foreground'>
-              <ChartLineUpIcon className='size-4' />
-            </div>
-            <span className='font-bold text-foreground'>Metrix BI</span>
-          </div>
-
-          <div className='hidden md:block'>
-            <Tabs value={activeTab} onValueChange={setActiveTab} className='w-auto'>
-              <TabsList variant='line' size='sm' className='border-b-0 gap-1'>
-                {navLinks.map((link) => (
-                  <TabsTab key={link.id} value={link.id} className='text-xs px-2.5 py-1.5'>
-                    {link.label}
-                  </TabsTab>
-                ))}
-              </TabsList>
-            </Tabs>
-          </div>
+    <div
+      data-shell-demo-frame
+      className='flex h-120 w-full flex-col overflow-hidden rounded-(--radius) border border-border bg-canvas text-foreground shadow-xs'
+    >
+      <header className='flex h-14 shrink-0 items-center justify-between border-b border-border bg-card px-3'>
+        <div className='flex items-center gap-3'>
+          <ShellDemoBrand name='Metrix BI' />
+          <Tabs value={activeTab} onValueChange={setActiveTab}>
+            <TabsList variant='pill'>
+              {navLinks.map((link) => (
+                <TabsTab key={link.id} value={link.id}>
+                  {link.label}
+                </TabsTab>
+              ))}
+            </TabsList>
+          </Tabs>
         </div>
-
         <div className='flex items-center gap-2'>
-          <Search size='sm' placeholder='Search reports...' className='h-7 w-36 text-xs sm:w-48' />
-          <Button size='icon-xs' variant='ghost' aria-label='Notifications'>
-            <BellIcon className='size-4' />
+          <div className='w-64'>
+            <Search placeholder='Search reports...' />
+          </div>
+          <Button variant='ghost' size='icon' aria-label='Notifications'>
+            <BellIcon />
           </Button>
-          <Avatar size='xs'>
-            <AvatarFallback className='text-[10px]'>MB</AvatarFallback>
+          <Avatar>
+            <AvatarFallback>MB</AvatarFallback>
           </Avatar>
         </div>
       </header>
 
-      {/* 2. Breadcrumb / Action Bar */}
-      <div className='flex h-10 shrink-0 items-center justify-between border-b border-border/70 bg-muted/20 px-4'>
-        <Breadcrumb>
-          <BreadcrumbList className='text-xs'>
-            <BreadcrumbItem>
-              <BreadcrumbLink href='#'>Analytics</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink href='#'>Finance</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Revenue Report (Q4 2026)</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-
-        <div className='flex items-center gap-2'>
-          <div className='hidden sm:flex items-center gap-1.5 rounded-(--radius) border border-border bg-card px-2 py-1 text-xs text-muted-foreground'>
-            <CalendarBlankIcon className='size-3.5' />
-            <span>Oct 1 – Dec 31, 2026</span>
-          </div>
-          <Button size='sm' variant='outline' className='h-7 gap-1.5 px-2.5 text-xs'>
-            <FunnelIcon className='size-3.5' />
-            Filters
-          </Button>
-          <Button size='sm' className='h-7 gap-1.5 px-2.5 text-xs'>
-            <DownloadSimpleIcon className='size-3.5' />
-            Export CSV
-          </Button>
-        </div>
-      </div>
-
-      {/* 3. Main Content Area (Full Width) */}
-      <main className='flex-1 overflow-y-auto p-4 space-y-3.5 bg-background'>
-        {/* KPI Summary Cards */}
-        <div className='grid grid-cols-1 sm:grid-cols-3 gap-3'>
-          <div className='rounded-(--radius) border border-border bg-card p-3'>
-            <div className='text-xs sub-heading text-muted-foreground'>Total ARR</div>
-            <div className='flex items-baseline justify-between mt-1'>
-              <span className='text-lg font-bold text-foreground'>$1,378,500</span>
-              <span className='flex items-center gap-0.5 text-success font-semibold text-xs'>
-                <ArrowUpRightIcon className='size-3' /> +18.4%
+      <div className='flex min-h-0 flex-1 flex-col overflow-y-auto'>
+        <PageHeader
+          className='sticky top-0 z-20'
+          breadcrumbs={breadcrumbs}
+          title='Revenue Report (Q4 2026)'
+          toolbar={
+            <div className='flex items-center gap-2'>
+              <span className='flex items-center gap-2 text-muted-foreground'>
+                <CalendarBlankIcon />
+                Oct 1 – Dec 31, 2026
               </span>
+              <Button variant='outline'>
+                <FunnelIcon />
+                Filters
+              </Button>
+              <Button>
+                <DownloadSimpleIcon />
+                Export CSV
+              </Button>
             </div>
-          </div>
-          <div className='rounded-(--radius) border border-border bg-card p-3'>
-            <div className='text-xs sub-heading text-muted-foreground'>Net Retention Rate (NDR)</div>
-            <div className='flex items-baseline justify-between mt-1'>
-              <span className='text-lg font-bold text-foreground'>118.2%</span>
-              <Badge size='sm' count='Top Decile' status='success' />
-            </div>
-          </div>
-          <div className='rounded-(--radius) border border-border bg-card p-3'>
-            <div className='text-xs sub-heading text-muted-foreground'>Average Contract Value</div>
-            <div className='flex items-baseline justify-between mt-1'>
-              <span className='text-lg font-bold text-foreground'>$42,800</span>
-              <span className='text-muted-foreground text-xs'>+8% YoY</span>
-            </div>
-          </div>
+          }
+        />
+
+        <div className='grid grid-cols-1 gap-4 p-6 sm:grid-cols-3'>
+          <Card size='md'>
+            <CardHeader>
+              <CardHeading>
+                <CardTitle>Total ARR</CardTitle>
+                <CardToolbar>
+                  <Badge
+                    count={
+                      <>
+                        <ArrowUpRightIcon /> +18.4%
+                      </>
+                    }
+                    status='success'
+                  />
+                </CardToolbar>
+              </CardHeading>
+            </CardHeader>
+            <CardContent>
+              <span className='text-2xl font-semibold'>$1,378,500</span>
+            </CardContent>
+          </Card>
+          <Card size='md'>
+            <CardHeader>
+              <CardHeading>
+                <CardTitle>Net Retention Rate (NDR)</CardTitle>
+              </CardHeading>
+            </CardHeader>
+            <CardContent className='flex items-baseline justify-between'>
+              <span className='text-2xl font-semibold'>118.2%</span>
+              <Badge count='Top Decile' status='success' />
+            </CardContent>
+          </Card>
+          <Card size='md'>
+            <CardHeader>
+              <CardHeading>
+                <CardTitle>Average Contract Value</CardTitle>
+              </CardHeading>
+            </CardHeader>
+            <CardContent className='flex items-baseline justify-between'>
+              <span className='text-2xl font-semibold'>$42,800</span>
+              <span className='text-muted-foreground'>+8% YoY</span>
+            </CardContent>
+          </Card>
         </div>
 
-        {/* Full-width Data Grid */}
-        <div className='rounded-(--radius) border border-border bg-card p-3 overflow-hidden'>
-          <DataTable
-            columns={segmentColumns}
-            data={segmentRows}
-            size='xs'
-            renderSearch={() => (
-              <div className='flex items-center justify-between w-full'>
-                <h4 className='text-xs font-semibold sub-heading'>Customer Segment Performance</h4>
-                <span className='text-[11px] text-muted-foreground'>Updated 10m ago</span>
-              </div>
-            )}
-            renderColumnVisibility={() => null}
-            renderPagination={() => null}
-            className='gap-2.5'
-          />
-        </div>
-      </main>
+        <Card size='md' className='mx-6 mb-6 overflow-hidden'>
+          <CardHeader>
+            <CardHeading>
+              <CardTitle>Customer Segment Performance</CardTitle>
+              <CardToolbar>Updated 10m ago</CardToolbar>
+            </CardHeading>
+          </CardHeader>
+          <CardContent>
+            <DataTable
+              columns={segmentColumns}
+              data={segmentRows}
+              size='lg'
+              renderSearch={() => null}
+              renderColumnVisibility={() => null}
+              renderPagination={() => null}
+              showRowCount={false}
+            />
+          </CardContent>
+        </Card>
+      </div>
     </div>
   )
 }
@@ -199,10 +203,5 @@ export const demo: DemoMeta = {
   description:
     'Full-width horizontal navigation for data-dense analytics dashboards, reporting suites, and wide grids.',
   group: 'UI shell',
-  variants: [
-    {
-      name: 'Default',
-      render: () => <TopNavShellMock />
-    }
-  ]
+  variants: [{ name: 'Default', render: () => <TopNavShellMock /> }]
 }

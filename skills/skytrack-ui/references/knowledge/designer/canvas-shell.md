@@ -28,10 +28,10 @@ Use Canvas-centric Shell for visual workflow automation, ETL pipeline design, da
 - **Node Selection:** Selecting a node applies a highlighted active ring and opens its corresponding configuration parameters in the right-hand inspector.
 - **Visual Connectors:** Directional bezier curves and ports illustrate input/output dependencies between nodes.
 
-| Do | Don't | Why |
-| --- | --- | --- |
-| Provide a subtle dot grid and snap-to-grid capabilities. | Present a completely blank canvas without spatial alignment references. | Coordinate grids enable users to organize and align interconnected logic cleanly. |
-| Surface real-time execution states (Idle, Running, Succeeded, Failed) directly on nodes and footer. | Obscure execution feedback outside the canvas viewport. | Pipeline builders require immediate visual feedback when testing execution flows. |
+| Do                                                                                                  | Don't                                                                   | Why                                                                               |
+| --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Provide a subtle dot grid and snap-to-grid capabilities.                                            | Present a completely blank canvas without spatial alignment references. | Coordinate grids enable users to organize and align interconnected logic cleanly. |
+| Surface real-time execution states (Idle, Running, Succeeded, Failed) directly on nodes and footer. | Obscure execution feedback outside the canvas viewport.                 | Pipeline builders require immediate visual feedback when testing execution flows. |
 
 **Live demo variant:** `Default`
 

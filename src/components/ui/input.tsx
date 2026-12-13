@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { Input as BaseInput } from '@base-ui/react/input'
 import { cn } from '@/lib/utils'
-import { focusRing } from '@/lib/focus-ring'
+import { focusRingInset } from '@/lib/focus-ring'
 import { CONTROL_SIZE_CLASSES, type ControlSize } from '@/lib/control-sizes'
 
 type InputAdornmentProps = React.ComponentProps<'span'> & {
@@ -48,7 +48,7 @@ function Input({ className, size = 'default', startAdornment, endAdornment, ...p
           'file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground',
           'data-disabled:cursor-not-allowed data-disabled:opacity-50',
           'data-invalid:border-destructive data-invalid:ring-destructive/20',
-          focusRing,
+          focusRingInset,
           className
         )}
         {...props}
@@ -68,7 +68,7 @@ function Input({ className, size = 'default', startAdornment, endAdornment, ...p
         // The border, background and focus ring live on the wrapper so the adornment
         // sits inside the box, matching MUI. `focus-within` replaces the input's own
         // `focus-visible` ring, and `has-*` carries validation and disabled states.
-        'focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50',
+        'focus-within:border-ring focus-within:ring-[3px] focus-within:ring-inset focus-within:ring-ring/50',
         'has-[[data-invalid]]:border-destructive has-[[data-invalid]]:ring-destructive/20',
         'has-[[data-disabled]]:cursor-not-allowed has-[[data-disabled]]:opacity-50',
         wrapperClassName

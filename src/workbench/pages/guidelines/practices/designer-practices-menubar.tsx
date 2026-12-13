@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Menu, MenuTrigger, MenuPopup, MenuItem, MenuPortal, MenuPositioner, MenuShortcut } from '@/components/ui/menu'
 import { Menubar } from '@/components/ui/menubar'
@@ -10,7 +11,7 @@ export const designerPracticeRegistry: DesignerPracticeRegistry = {
         recommended: (
           <Menubar>
             <Menu>
-              <MenuTrigger className='h-7 rounded-(--radius) px-2 font-medium hover:bg-accent'>File</MenuTrigger>
+              <MenuTrigger render={<Button variant='ghost' />}>File</MenuTrigger>
               <MenuPortal>
                 <MenuPositioner side='bottom' align='start' sideOffset={4}>
                   <MenuPopup>
@@ -25,7 +26,7 @@ export const designerPracticeRegistry: DesignerPracticeRegistry = {
               </MenuPortal>
             </Menu>
             <Menu>
-              <MenuTrigger className='h-7 rounded-(--radius) px-2 font-medium hover:bg-accent'>View</MenuTrigger>
+              <MenuTrigger render={<Button variant='ghost' />}>View</MenuTrigger>
               <MenuPortal>
                 <MenuPositioner side='bottom' align='start' sideOffset={4}>
                   <MenuPopup>
@@ -41,7 +42,7 @@ export const designerPracticeRegistry: DesignerPracticeRegistry = {
         discouraged: (
           <Menubar className='flex items-center gap-2'>
             <Menu>
-              <MenuTrigger className='h-7 rounded-(--radius) px-2 font-medium hover:bg-accent'>File</MenuTrigger>
+              <MenuTrigger render={<Button variant='ghost' />}>File</MenuTrigger>
               <MenuPortal>
                 <MenuPositioner side='bottom' align='start' sideOffset={4}>
                   <MenuPopup>

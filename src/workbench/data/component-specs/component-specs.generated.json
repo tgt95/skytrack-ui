@@ -844,17 +844,17 @@
         },
         {
           "name": "CardTitle",
-          "description": null,
+          "description": "Title slot. Defaults to a div; `as` selects a semantic element. Supply visual styles via className.",
           "passThrough": true,
           "inherited": "ComponentProps (Base UI pass-through, not expanded)",
           "axisCandidates": [],
           "props": [
             {
               "name": "as",
-              "type": "'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'",
+              "type": "CardTitleElement",
               "default": null,
               "required": false,
-              "description": "Choose the heading level that matches the page outline."
+              "description": null
             }
           ]
         },
@@ -2029,6 +2029,13 @@
               "default": "true",
               "required": false,
               "description": "Render the current row range beneath the table. Defaults to true."
+            },
+            {
+              "name": "showSelectedCountInFooter",
+              "type": "boolean",
+              "default": "true",
+              "required": false,
+              "description": "Include the selected-row count in the footer. Defaults to true."
             }
           ]
         }
@@ -3442,6 +3449,12 @@
               "values": ["xs", "sm", "default", "lg"],
               "default": null,
               "origin": "props"
+            },
+            {
+              "name": "layout",
+              "values": ["horizontal", "vertical"],
+              "default": "horizontal",
+              "origin": "props"
             }
           ],
           "props": [
@@ -3449,6 +3462,20 @@
               "name": "size",
               "type": "ControlSize",
               "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "layout",
+              "type": "NumberFieldGroupLayout",
+              "default": "horizontal",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "showSteppers",
+              "type": "boolean",
+              "default": "true",
               "required": false,
               "description": null
             }

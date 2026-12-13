@@ -154,7 +154,7 @@ export function ControlsSection() {
       <Card as='div' aria-labelledby='environment-variables-title' className='relative h-full p-6'>
         <CardHeader>
           <CardHeading>
-            <CardTitle id='environment-variables-title' as='h5' className='h5 heading'>
+            <CardTitle size='h5' id='environment-variables-title' className='heading'>
               Environment Variables
             </CardTitle>
           </CardHeading>
@@ -236,7 +236,7 @@ export function ControlsSection() {
       <Card as='div' aria-labelledby='contributors-title' className='relative h-full p-6'>
         <CardHeader>
           <CardHeading>
-            <CardTitle id='contributors-title' as='h5' className='h5 heading'>
+            <CardTitle size='h5' id='contributors-title' className='heading'>
               Contributors
             </CardTitle>
             <CardToolbar aria-label='Contributor count'>

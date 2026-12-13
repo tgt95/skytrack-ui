@@ -264,11 +264,19 @@ export function InputSpecimen({ adornment = 'none', size = 'default' }: { adornm
 
 /* ------------------------------------------------------------ Number field */
 
-export function NumberFieldSpecimen({ size = 'default' }: { size?: string }) {
+export function NumberFieldSpecimen({
+  size = 'default',
+  layout = 'horizontal',
+  showSteppers = true
+}: {
+  size?: string
+  layout?: string
+  showSteppers?: boolean
+}) {
   const controlSize = size as ControlSize
   return (
     <NumberField defaultValue={100}>
-      <NumberFieldGroup size={controlSize}>
+      <NumberFieldGroup size={controlSize} layout={layout as 'horizontal' | 'vertical'} showSteppers={showSteppers}>
         <NumberFieldDecrement aria-label='Decrease' />
         <NumberFieldInput size={controlSize} aria-label='Amount' />
         <NumberFieldIncrement aria-label='Increase' />

@@ -59,6 +59,7 @@ export function App() {
   useLayoutEffect(resetDocumentScroll, [
     navigation.view,
     navigation.componentId,
+    navigation.compositionsPage,
     activeShowcasePanel,
     navigation.sheetPanel
   ])
@@ -99,6 +100,7 @@ export function App() {
         <AppRouteContent
           view={navigation.view}
           componentId={navigation.componentId}
+          compositionsPage={navigation.compositionsPage}
           toolsPanel={navigation.toolsPanel}
           foundationPage={navigation.foundationPage}
           foundationTokensTab={navigation.foundationTokensTab}
@@ -107,6 +109,7 @@ export function App() {
           dark={dark}
           filtered={filtered}
           onNavigateToComponent={navigation.navigateToComponent}
+          onNavigateToCompositions={navigation.navigateToCompositions}
           onNavigateToView={navigation.navigateToView}
           onNavigateToTool={navigation.openTool}
           onNavigateToFoundationPage={navigation.navigateToFoundationPage}

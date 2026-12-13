@@ -108,6 +108,11 @@ export function installBrowserStubs() {
   if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {}
   // jsdom has no Web Animations API; Base UI measures finite animations after mount.
   if (!Element.prototype.getAnimations) Element.prototype.getAnimations = () => []
+  // ShinyText uses `animate()` for its sweep; keep its mount/cleanup path available
+  // in jsdom without replacing a real browser implementation.
+  if (!Element.prototype.animate) {
+    Element.prototype.animate = (() => ({ cancel() {} }) as Animation) as typeof Element.prototype.animate
+  }
 }
 
 export { SPECS }

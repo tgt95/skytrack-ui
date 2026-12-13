@@ -11,23 +11,6 @@ import { SheetHeader, SheetFilterControls } from '@/workbench/pages/sheet/panels
  * Values are copied from the component definitions so the sheet stays current.
  */
 
-function SheetSection({ title, description }: { title: string; description: string }) {
-  return (
-    <>
-      <div className='w-full h-px bg-border' />
-      <div className='pb-8'>
-        <div className='relative flex items-baseline gap-2'>
-          <div className='h2'>{title}</div>
-          {/* <span className='absolute left-0 top-1/2 -translate-x-[calc(100%+1rem)] translate-y-[-50%] text-xl font-extralight tabular-nums text-muted-foreground/50'>
-          {index}
-        </span> */}
-        </div>
-        <div className='mt-2 text-base text-muted-foreground'>{description}</div>
-      </div>
-    </>
-  )
-}
-
 /* -------------------------------------------------------------- Components */
 
 export function Sheet({ className, onBackToTools }: { className?: string; onBackToTools?: () => void }) {
@@ -73,11 +56,6 @@ export function Sheet({ className, onBackToTools }: { className?: string; onBack
       <GridFrame>
         <div className='mx-auto w-full max-w-7xl divide-y divide-border/60 px-8'>
           <section className='flex flex-col gap-6 py-14'>
-            {/* <SheetSection
-              title='Component levels'
-              description='Each component lists its library-defined design axes (variant, size, orientation, structure, placement, adornment and activation) plus selected states. Base UI pass-through props are not exhaustively listed. Values are copied from component definitions; shaded values are defaults.'
-            /> */}
-
             <SheetFilterControls
               query={query}
               onQueryChange={setQuery}

@@ -15,7 +15,7 @@ Split Button joins one dominant action with a menu of related actions. The actio
 
 It joins the two halves with shared rounding and a 1 px overlap, so the pair reads as one control while still showing two targets. Variants without a border of their own (`default`, `destructive`, `secondary`, `ghost`) also draw a 20% `currentColor` divider; `outline` relies on its own `border-input` edge. `variant` and `size` are derived from `buttonVariants`, so every Button variant and control height is available here automatically. The menu trigger is a square Button at the same height as the action, so font size, padding, gap, icon sizing, and focus ring all come from the same shared configuration.
 
-Use it when the dominant action is obvious and the menu holds variants of that action, such as **Save** with *Save as draft* and *Save and close*. For actions of equal weight, use separate Buttons or `skytrack-ui/toolbar` instead; a split button implies a hierarchy that does not exist then.
+Use it when the dominant action is obvious and the menu holds variants of that action, such as **Save** with _Save as draft_ and _Save and close_. For actions of equal weight, use separate Buttons or `skytrack-ui/toolbar` instead; a split button implies a hierarchy that does not exist then.
 
 **Live demo variant:** `Default`
 
@@ -106,15 +106,15 @@ Interactive states belong to the inner Buttons: hover, `focus-visible`, `disable
 Import named parts from `skytrack-ui/split-button` (or `@/components/ui/split-button` locally):
 `SplitButton`, `SplitButtonAction`, `SplitButtonTrigger`.
 
-| Prop          | Target                | Type                                                         | Default     |
-| ------------- | --------------------- | ------------------------------------------------------------ | ----------- |
-| `variant`     | `SplitButton`         | `'default' \| 'destructive' \| 'outline' \| 'secondary' \| 'ghost' \| 'link'` | `'default'` |
-| `size`        | `SplitButton`         | `'xs' \| 'sm' \| 'default' \| 'lg'`                           | `'default'` |
-| `disabled`    | `SplitButton`         | `boolean`                                                     | `false`     |
-| `disabled`    | `SplitButtonAction`   | `boolean`                                                     | inherited   |
-| `aria-label`  | `SplitButtonTrigger`  | `string` (required)                                           | —           |
-| `children`    | `SplitButtonTrigger`  | `React.ReactNode`                                             | caret icon  |
-| `className`   | All parts             | `string`                                                      | `undefined` |
+| Prop         | Target               | Type                                                                          | Default     |
+| ------------ | -------------------- | ----------------------------------------------------------------------------- | ----------- |
+| `variant`    | `SplitButton`        | `'default' \| 'destructive' \| 'outline' \| 'secondary' \| 'ghost' \| 'link'` | `'default'` |
+| `size`       | `SplitButton`        | `'xs' \| 'sm' \| 'default' \| 'lg'`                                           | `'default'` |
+| `disabled`   | `SplitButton`        | `boolean`                                                                     | `false`     |
+| `disabled`   | `SplitButtonAction`  | `boolean`                                                                     | inherited   |
+| `aria-label` | `SplitButtonTrigger` | `string` (required)                                                           | —           |
+| `children`   | `SplitButtonTrigger` | `React.ReactNode`                                                             | caret icon  |
+| `className`  | All parts            | `string`                                                                      | `undefined` |
 
 `SplitButton` accepts standard `div` props; both parts accept `Button` props except `variant` and `size`, which come from the root so the halves cannot drift. Parts used outside `SplitButton` fall back to `variant='default'`, `size='default'`, and `disabled=false`.
 

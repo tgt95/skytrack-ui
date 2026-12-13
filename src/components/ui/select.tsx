@@ -3,7 +3,7 @@ import { Select as BaseSelect } from '@base-ui/react/select'
 import { CaretDownIcon, CaretUpIcon, CheckIcon } from '@phosphor-icons/react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
-import { focusRing } from '@/lib/focus-ring'
+import { focusRing, focusRingInset } from '@/lib/focus-ring'
 import { CONTROL_SIZE_CLASSES } from '@/lib/control-sizes'
 import { Empty, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 
@@ -36,7 +36,7 @@ export const selectTriggerVariants = cva(
     'data-pressed:bg-accent data-pressed:text-accent-foreground',
     'data-disabled:cursor-not-allowed data-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50',
     'data-invalid:border-destructive data-invalid:ring-destructive/20',
-    focusRing
+    focusRingInset
   ),
   {
     variants: {
