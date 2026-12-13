@@ -31,6 +31,14 @@ Cut the current section for a release with `npm run changelog:cut -- <version>`.
 - `ToggleGroup` segmented items gain a pressed border and size-aware padding.
 - Page headers use roomier `p-6` padding.
 
+### Fixed
+
+- Support direct GitHub Pages routes <!-- commit:66db464 -->
+
+### Docs
+
+- Record foundations and token changes <!-- commit:40c9f37 -->
+
 ## [0.1.6] - 2026-12-07
 
 <!-- release-base:995d4b9 -->
