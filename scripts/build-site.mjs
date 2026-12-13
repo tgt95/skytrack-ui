@@ -42,6 +42,10 @@ step(`showcase build -> site/ (base ${base})`, () => {
   })
 })
 
+step('write GitHub Pages SPA fallback', () => {
+  fs.copyFileSync(path.join(outDir, 'index.html'), path.join(outDir, '404.html'))
+})
+
 step('storybook build -> site/storybook/', () => {
   execFileSync(bin('storybook'), ['build', '--quiet', '--output-dir', path.join(outDir, 'storybook')], {
     cwd: root,
