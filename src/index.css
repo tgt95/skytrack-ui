@@ -9,7 +9,8 @@
 @import '@fontsource/ibm-plex-mono/500.css';
 @import '@fontsource/ibm-plex-mono/600.css';
 @import '@fontsource/ibm-plex-mono/700.css';
-@import 'tailwindcss' source('.');
+@import 'tailwindcss' source(none);
+@source './';
 
 /* Keep the variable heading font in the packaged stylesheet. Import its WOFF2
    assets directly because the generated Fontsource variable CSS trips Tailwind's parser. */
