@@ -41,6 +41,8 @@ Cut the current section for a release with `npm run changelog:cut -- <version>`.
 - Deploy published Pages branch on dispatch <!-- commit:7cb6b3c -->
 - Improve foundations token examples <!-- commit:6175a7d -->
 - Include skytrack-ui skill changes in changelog <!-- commit:cd5d84a -->
+- Limit Tailwind source scanning to src <!-- commit:d2c3848 -->
+- Explicitly scan UI source for Tailwind <!-- commit:e68b022 -->
 
 ### Docs
 
