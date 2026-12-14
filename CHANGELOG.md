@@ -43,6 +43,7 @@ Cut the current section for a release with `npm run changelog:cut -- <version>`.
 - Include skytrack-ui skill changes in changelog <!-- commit:cd5d84a -->
 - Limit Tailwind source scanning to src <!-- commit:d2c3848 -->
 - Explicitly scan UI source for Tailwind <!-- commit:e68b022 -->
+- Accept generated changelog before deploy <!-- commit:f97a707 -->
 
 ### Docs
 
@@ -53,6 +54,7 @@ Cut the current section for a release with `npm run changelog:cut -- <version>`.
 - Record automated Pages deploy <!-- commit:caa86fa -->
 - Record foundations token update <!-- commit:935095a -->
 - Record skill changelog policy <!-- commit:ff03daf -->
+- Record Tailwind build fixes <!-- commit:e7151ef -->
 
 ## [0.1.6] - 2026-12-07
 
