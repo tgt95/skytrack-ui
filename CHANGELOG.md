@@ -22,6 +22,7 @@ Cut the current section for a release with `npm run changelog:cut -- <version>`.
 - Restructure workbench and add text components <!-- commit:2dd1e22 -->
 - Add `InlineLoading` for inline progress with status-aware labels.
 - Reorganize foundations and token surfaces <!-- commit:4c0e132 -->
+- Refine foundation color guidance and contrast tools <!-- commit:a6b5177 -->
 
 ### Changed
 
@@ -49,6 +50,7 @@ Cut the current section for a release with `npm run changelog:cut -- <version>`.
 - Record Pages deployment workflow <!-- commit:95b0432 -->
 - Record automated Pages deploy <!-- commit:caa86fa -->
 - Record foundations token update <!-- commit:935095a -->
+- Record skill changelog policy <!-- commit:ff03daf -->
 
 ## [0.1.6] - 2026-12-07
 
