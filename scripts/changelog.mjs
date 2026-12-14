@@ -18,8 +18,9 @@
  *   fix                  -> Fixed
  *   perf | refactor      -> Changed
  *   docs                 -> Docs
+ *   any commit touching skills/skytrack-ui/** -> included, regardless of commit type
  *   a11y scope/subject   -> Accessibility
- *   test/chore/ci/build/style and conventional-less subjects are skipped.
+ *   test/chore/ci/build/style and conventional-less subjects are skipped unless they touch the skill.
  */
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
@@ -133,6 +134,12 @@ function classify(commit) {
   const scope = match ? (match[2] ?? '') : ''
   const text = match ? match[4] : commit.subject
   const accessibility = /a11y|accessib/i.test(`${scope} ${commit.subject}`)
+  const updatesSkill = commit.files.some((file) => file.startsWith('skills/skytrack-ui/'))
+
+  if (updatesSkill) {
+    const group = accessibility ? 'Accessibility' : TYPE_GROUPS[type] ?? 'Docs'
+    return { group, text: `Update skytrack-ui skill: ${text}` }
+  }
 
   if (accessibility) return { group: 'Accessibility', text }
   if (TYPE_GROUPS[type]) return { group: TYPE_GROUPS[type], text }
