@@ -48,6 +48,15 @@ git(
 )
 git(['push', '--force', remote, `HEAD:refs/heads/${branch}`], publishDir)
 
+const repository = remote.replace(/\.git$/, '').match(/github\.com[:/]([^/]+\/[^/]+)$/)?.[1]
+if (!repository) throw new Error(`Cannot determine GitHub repository from origin: ${remote}`)
+
+process.stdout.write(`\n[deploy:pages] trigger GitHub Pages workflow for ${repository}\n`)
+execFileSync('gh', ['workflow', 'run', 'pages-deploy.yml', '--repo', repository, '--ref', 'main'], {
+  cwd: root,
+  stdio: 'inherit'
+})
+
 fs.rmSync(publishDir, { recursive: true, force: true })
 
 process.stdout.write(`\n[deploy:pages] done\n`)

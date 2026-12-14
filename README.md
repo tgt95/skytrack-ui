@@ -29,13 +29,14 @@ component's library-defined design axes and selected states, grouped per compone
 
 ```bash
 npm run build:site     # writes site/ (git-ignored): showcase at the root, Storybook in storybook/
-npm run deploy:pages   # update Unreleased changelog, build:site, then force-push site/ to origin/gh-pages
+npm run deploy:pages   # update changelog, build:site, push gh-pages, then dispatch the Pages workflow
 ```
 
 The site is mounted at `/skytrack-ui/`, so `BASE_PATH` sets the asset prefix (Storybook already
 emits relative URLs, so it works from `/storybook/`). GitHub Pages must use the **GitHub Actions**
 source. The `pages-deploy.yml` workflow publishes the `gh-pages` artifact and allows up to 30 minutes
-for Pages to sync its static assets.
+for Pages to sync its static assets. The deploy command requires `gh` authenticated as an account
+with permission to dispatch workflows and deploy Pages.
 
 **Visual QA is component-specific.** Source checks do not establish rendered behavior for every
 component. Treat appearance and interaction as unverified unless the exact component state was
