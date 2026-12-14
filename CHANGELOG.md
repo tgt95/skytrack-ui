@@ -36,12 +36,15 @@ Cut the current section for a release with `npm run changelog:cut -- <version>`.
 - Support direct GitHub Pages routes <!-- commit:66db464 -->
 - Publish changelog route entrypoint <!-- commit:4c4271f -->
 - Deploy Pages with an extended sync timeout <!-- commit:1c47d00 -->
+- Trigger Pages workflow after publishing <!-- commit:aeca348 -->
+- Deploy published Pages branch on dispatch <!-- commit:7cb6b3c -->
 
 ### Docs
 
 - Record foundations and token changes <!-- commit:40c9f37 -->
 - Record Pages route fix <!-- commit:17ff4e0 -->
 - Record changelog route release <!-- commit:3775439 -->
+- Record Pages deployment workflow <!-- commit:95b0432 -->
 
 ## [0.1.6] - 2026-12-07
 
