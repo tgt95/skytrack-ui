@@ -227,7 +227,7 @@ export function FlightCrewTokenExample() {
       }}
       aria-label='Flight crew profile token anatomy'
     >
-      <svg className='pointer-events-none absolute inset-0 z-10 hidden size-full 2xl:block' aria-hidden='true'>
+      <svg className='pointer-events-none absolute inset-0 z-10 hidden size-full xl:block' aria-hidden='true'>
         {CREW_CALLOUTS.map((spec) => {
           const item = measured[spec.id]
           if (!item) return null
@@ -252,7 +252,7 @@ export function FlightCrewTokenExample() {
         })}
       </svg>
 
-      <div className='hidden 2xl:block'>
+      <div className='hidden xl:block'>
         {CREW_CALLOUTS.map((spec) => {
           const item = measured[spec.id]
           return (
@@ -278,7 +278,7 @@ export function FlightCrewTokenExample() {
         </div>
       </div>
 
-      <div className='mt-4 grid gap-3 border-t border-border pt-4 sm:grid-cols-2 2xl:hidden'>
+      <div className='mt-4 grid gap-3 border-t border-border pt-4 sm:grid-cols-2 xl:hidden'>
         {CREW_CALLOUTS.map((spec) => (
           <CrewCalloutLabel key={spec.id} spec={spec} />
         ))}

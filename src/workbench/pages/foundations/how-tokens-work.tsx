@@ -414,9 +414,11 @@ export function HowTokensWork({
               2. How to read a token name
             </h3>
             <p className='font-sans text-base leading-6 text-muted-foreground'>
-              Token names describe each layer and its paired content: a base role (<code>--primary</code>) sets the
-              container fill, its <code>-foreground</code> pair colors the leading icon and label on top, and{' '}
-              <code>--ring</code> defines the outer focus outline.
+              On this flight crew card, token names describe the role each value plays: <code>--card</code> sets the
+              main surface, <code>--foreground</code> colors primary text, and <code>--muted-foreground</code> colors
+              supporting text. <code>--card-nested</code> marks the QR panel, <code>--primary</code> and{' '}
+              <code>--primary-foreground</code> pair the badge background with its text, while <code>--border</code>{' '}
+              draws the dividers and edges.
             </p>
           </header>
           <FlightCrewTokenExample />
