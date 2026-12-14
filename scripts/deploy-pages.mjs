@@ -14,7 +14,7 @@ if (branch !== 'main') throw new Error(`Deploy from main; current branch is ${br
 const changes = git(['status', '--porcelain'])
 const nonChangelogChanges = changes
   .split('\n')
-  .filter((line) => line && line.slice(3) !== 'CHANGELOG.md')
+  .filter((line) => line && line !== 'CHANGELOG.md' && !line.endsWith(' CHANGELOG.md'))
 if (nonChangelogChanges.length > 0) {
   throw new Error('Commit and push source changes before deploying Pages.')
 }
