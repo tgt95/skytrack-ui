@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-DkW27tQK.js";var t,n;function r(){return(r=e((()=>{t=`outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:border-ring`,n=`outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50 focus-visible:border-ring`})))()}export{n,r,t};
