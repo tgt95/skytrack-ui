@@ -1,0 +1,44 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [gh-pages]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out published site
+        uses: actions/checkout@v4
+        with:
+          path: published-site
+          persist-credentials: false
+
+      - name: Remove Git metadata
+        run: rm -rf published-site/.git
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: published-site
+          include-hidden-files: true
+
+      - name: Deploy site
+        id: deployment
+        uses: actions/deploy-pages@v5
+        with:
+          timeout: 1800000

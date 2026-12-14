@@ -33,11 +33,9 @@ npm run deploy:pages   # update Unreleased changelog, build:site, then force-pus
 ```
 
 The site is mounted at `/skytrack-ui/`, so `BASE_PATH` sets the asset prefix (Storybook already
-emits relative URLs, so it works from `/storybook/`). Pages serves `gh-pages` with the legacy branch
-source; no Actions minutes are used. To move deployment into CI instead, add
-`.github/workflows/deploy-pages.yml` that runs `npm ci && npm run build:site` and deploys the `site`
-artifact with `actions/deploy-pages`, then set the Pages source to "GitHub Actions". That push needs
-a token with the `workflow` scope.
+emits relative URLs, so it works from `/storybook/`). GitHub Pages must use the **GitHub Actions**
+source. The `pages-deploy.yml` workflow publishes the `gh-pages` artifact and allows up to 30 minutes
+for Pages to sync its static assets.
 
 **Visual QA is component-specific.** Source checks do not establish rendered behavior for every
 component. Treat appearance and interaction as unverified unless the exact component state was
