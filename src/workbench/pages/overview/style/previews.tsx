@@ -134,7 +134,7 @@ export function PreviewStyle1 () {
 
 export function PreviewStyle3 () {
   return (
-    <Card as='div' aria-labelledby='design-principles-title' className='relative h-full p-6 lg:col-span-2 p-0! gap-0!'>
+    <Card as='div' aria-labelledby='design-principles-title' className='relative h-full lg:col-span-2 p-0 gap-0'>
       <CardHeader className='p-6'>
         <p className='text-xs sub-heading'>Mission studio</p>
         <CardHeading>
@@ -142,7 +142,7 @@ export function PreviewStyle3 () {
             Plan with clarity
           </CardTitle>
           <CardToolbar aria-label='Design principle'>
-            <Badge status='processing' count='DESIGN PRINCIPLE' />
+            <Badge status='processing' count='Design Principle' />
           </CardToolbar>
         </CardHeading>
       </CardHeader>

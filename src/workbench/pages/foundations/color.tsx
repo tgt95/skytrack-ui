@@ -8,8 +8,12 @@ import { cn } from '@/lib/utils'
 import { GridFrame } from '@/workbench/shell/grid-frame'
 import { PageHeader } from '@/workbench/shell/page-header'
 import { ScreenshotCarousel, SurfaceLayerPreview, type SurfaceView } from './color-specimens'
-import { SurfaceLayering } from './surface-layering'
-import { DesignerColorAnatomy, DesignerColorGuidelinesTab, DesignerStatesAndContrast } from './color-sections'
+import {
+  DesignerColorAnatomy,
+  DesignerColorGuidelinesTab,
+  DesignerStatesAndContrast,
+  TokenSwatchTile
+} from './color-sections'
 
 type ColorTab = 'overview' | 'guidelines'
 
@@ -162,10 +166,10 @@ export function ColorPage({ onOpenTokensPage }: { onOpenTokensPage: () => void }
                           </div>
                         </div>
 
-                        <div className='space-y-3 pt-4'>
+                        {/* <div className='space-y-3 pt-4'>
                           <div className='text-xs sub-heading'>Interactive UI specimen</div>
                           <SurfaceLayering />
-                        </div>
+                        </div> */}
                       </section>
 
                       <section
@@ -173,45 +177,64 @@ export function ColorPage({ onOpenTokensPage }: { onOpenTokensPage: () => void }
                         aria-labelledby='color-roles-heading'
                       >
                         <header className='max-w-3xl space-y-2'>
-                          <h2 id='color-roles-heading' className='h3'>
+                          <div id='color-roles-heading' className='h3'>
                             Color roles
-                          </h2>
+                          </div>
                           <p className='text-base leading-6 text-muted-foreground'>
                             Use primary for main actions and semantic roles for status or saved states. Pair every
                             status hue with an icon or explicit label.
                           </p>
                         </header>
-                        <div className='grid gap-3 sm:grid-cols-2 lg:grid-cols-3'>
+                        <div className='grid gap-2 sm:grid-cols-2 lg:grid-cols-6'>
                           {ROLE_SWATCHES.map((token) => (
-                            <div key={token.name} className='space-y-3 border border-border bg-card p-4'>
-                              <div className='grid grid-cols-2 gap-2'>
-                                <div
-                                  className={cn(
-                                    'flex h-12 items-center justify-center border border-border text-xs font-medium',
-                                    token.className
-                                  )}
-                                >
-                                  Solid
-                                </div>
-                                {token.subtleClassName ? (
+                            <div
+                              key={token.name}
+                              className='relative border border-border bg-card p-2 [--swatch-cut-corner:12px] [clip-path:polygon(0_0,100%_0,100%_calc(100%-var(--swatch-cut-corner)),calc(100%-var(--swatch-cut-corner))_100%,0_100%)]'
+                            >
+                              <div className='flex flex-col gap-8'>
+                                <div className='grid grid-cols-2'>
                                   <div
                                     className={cn(
-                                      'flex h-12 items-center justify-center border border-border text-xs font-medium',
-                                      token.subtleClassName
+                                      'flex h-12 items-center justify-center border border-border text-xs sub-heading',
+                                      token.className
                                     )}
                                   >
-                                    Subtle
+                                    Solid
                                   </div>
-                                ) : (
-                                  <div className='flex h-12 items-center justify-center border border-dashed border-border text-xs text-muted-foreground'>
-                                    Action only
-                                  </div>
-                                )}
+                                  {token.subtleClassName ? (
+                                    <div
+                                      className={cn(
+                                        'flex h-12 items-center justify-center border border-border text-xs sub-heading',
+                                        token.subtleClassName
+                                      )}
+                                    >
+                                      Subtle
+                                    </div>
+                                  ) : (
+                                    <div className='showcase-grid-pattern flex h-12 items-center justify-center border border-dashed border-border text-xs sub-heading'>
+                                      N/A
+                                    </div>
+                                  )}
+                                </div>
+                                <div className='space-y-1'>
+                                  <div className='text-sm font-medium'>{token.label}</div>
+                                  <div className='font-mono text-xs text-muted-foreground'>--{token.name}</div>
+                                </div>
                               </div>
-                              <div>
-                                <p className='font-medium'>{token.label}</p>
-                                <code className='text-xs text-muted-foreground'>--{token.name}</code>
-                              </div>
+                              <svg
+                                aria-hidden='true'
+                                className='pointer-events-none absolute right-0 bottom-0 h-(--swatch-cut-corner) w-(--swatch-cut-corner)'
+                                focusable='false'
+                                viewBox='0 0 8 8'
+                              >
+                                <path
+                                  d='M0.5 7.5 7.5 0.5'
+                                  fill='none'
+                                  stroke='var(--border)'
+                                  strokeWidth='1'
+                                  vectorEffect='non-scaling-stroke'
+                                />
+                              </svg>
                             </div>
                           ))}
                         </div>
@@ -232,34 +255,20 @@ export function ColorPage({ onOpenTokensPage }: { onOpenTokensPage: () => void }
                             more series. Never use chart colors to communicate warning or error states.
                           </p>
                         </header>
-                        <div className='space-y-4'>
-                          <div className='space-y-2'>
+                        <div className='space-y-6'>
+                          <div className='space-y-3'>
                             <div className='text-xs sub-heading'>Default 5-series palette</div>
-                            <div className='grid grid-cols-2 gap-3 sm:grid-cols-5'>
+                            <div className='grid grid-cols-2 gap-2 sm:grid-cols-5'>
                               {DEFAULT_CHART_TOKENS.map((token) => (
-                                <div key={token} className='flex items-center gap-3 border border-border bg-card p-3'>
-                                  <span
-                                    className='size-6 shrink-0 border border-border'
-                                    style={{ backgroundColor: `var(--${token})` }}
-                                    aria-hidden='true'
-                                  />
-                                  <code className='text-xs text-muted-foreground'>--{token}</code>
-                                </div>
+                                <TokenSwatchTile key={token} token={`--${token}`} />
                               ))}
                             </div>
                           </div>
-                          <div className='space-y-2'>
+                          <div className='space-y-3'>
                             <div className='text-xs sub-heading'>Extended series (6–10)</div>
-                            <div className='grid grid-cols-2 gap-3 sm:grid-cols-5'>
+                            <div className='grid grid-cols-2 gap-2 sm:grid-cols-5'>
                               {EXTENDED_CHART_TOKENS.map((token) => (
-                                <div key={token} className='flex items-center gap-3 border border-border bg-card p-3'>
-                                  <span
-                                    className='size-6 shrink-0 border border-border'
-                                    style={{ backgroundColor: `var(--${token})` }}
-                                    aria-hidden='true'
-                                  />
-                                  <code className='text-xs text-muted-foreground'>--{token}</code>
-                                </div>
+                                <TokenSwatchTile key={token} token={`--${token}`} />
                               ))}
                             </div>
                           </div>

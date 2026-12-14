@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 export const alertVariants = cva('relative flex w-full items-start gap-3 rounded-(--radius) border p-4 text-sm', {
   variants: {
     variant: {
-      default: 'border-border-strong bg-card-nested text-foreground [&>svg]:text-foreground',
+      default: 'border-border-strong/40 bg-muted/30 text-foreground [&>svg]:text-muted-foreground',
       info: 'border-info/30 bg-info-subtle text-foreground [&>svg]:text-info',
       success: 'border-success/30 bg-success-subtle text-foreground [&>svg]:text-success',
       warning: 'border-warning/30 bg-warning-subtle text-foreground [&>svg]:text-warning',

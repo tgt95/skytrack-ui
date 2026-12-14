@@ -74,6 +74,18 @@ export function AppCommandPalette({
                 Token guide
               </CommandItem>
             )}
+            {'contrast checker wcag a11y accessibility neutral'.includes(query.trim().toLowerCase()) && (
+              <CommandItem
+                value='Contrast checker'
+                onSelect={() => {
+                  onOpenChange(false)
+                  onClearComponentFilter()
+                  onNavigateToTool('contrast-checker')
+                }}
+              >
+                Contrast checker
+              </CommandItem>
+            )}
           </CommandGroup>
         )}
         {GROUP_ORDER.map((group) => {

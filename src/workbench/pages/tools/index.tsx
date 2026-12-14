@@ -1,9 +1,22 @@
-import { ArrowRightIcon, BookOpenIcon, EyedropperIcon, FilesIcon, TableIcon } from '@phosphor-icons/react'
+import {
+  ArrowRightIcon,
+  BookOpenIcon,
+  EyeglassesIcon,
+  EyedropperIcon,
+  FilesIcon,
+  TableIcon
+} from '@phosphor-icons/react'
 import type { ToolsPanel } from '@/workbench/shell/registry'
 import { PageHeader } from '@/workbench/shell/page-header'
 import { GridFrame } from '@/workbench/shell/grid-frame'
 
 const TOOLS = [
+  {
+    panel: 'contrast-checker',
+    title: 'Contrast checker',
+    description: 'Check WCAG 2.1 AA/AAA ratios across SkyTrack tokens, Neutral steps, and custom colors.',
+    Icon: EyeglassesIcon
+  },
   {
     panel: 'token-picker',
     title: 'Token picker',
@@ -16,6 +29,7 @@ const TOOLS = [
     description: 'Component specs, states, and design tokens.',
     Icon: FilesIcon
   },
+
   {
     panel: 'token-guide',
     title: 'Token guide',
@@ -24,19 +38,19 @@ const TOOLS = [
   },
   {
     panel: 'composer',
-    title: 'Composition builder',
+    title: 'Composition builder (Experiment)',
     description: 'Compose DataTable recipes, preview variants, and export JSX references.',
     Icon: TableIcon
   }
 ] as const
 
-export function ToolsPage({ onOpenTool }: { onOpenTool: (panel: ToolsPanel) => void }) {
+export function ToolsPage ({ onOpenTool }: { onOpenTool: (panel: ToolsPanel) => void }) {
   return (
     <>
       <PageHeader title='Tools' description='Utilities for exploring the design system.' />
       <GridFrame>
         <section className='mx-auto w-full max-w-7xl px-6 py-10 sm:px-8' aria-label='Tools'>
-          <div className='grid items-stretch gap-0.5 sm:grid-cols-2 xl:grid-cols-3'>
+          <div className='grid items-stretch gap-0.5 sm:grid-cols-2'>
             {TOOLS.map(({ panel, title, description, Icon }) => (
               <button
                 key={panel}

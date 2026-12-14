@@ -5,19 +5,19 @@ import { cn } from '@/lib/utils'
 
 const INTRODUCTION_SCREENSHOTS = [
   {
-    src: '/images/ui-demos/skytrack-ai-models-dark.png',
+    src: `${import.meta.env.BASE_URL}images/ui-demos/skytrack-ai-models-dark.png`,
     alt: 'AI models page in dark theme'
   },
   {
-    src: '/images/ui-demos/skytrack-ai-models-light.png',
+    src: `${import.meta.env.BASE_URL}images/ui-demos/skytrack-ai-models-light.png`,
     alt: 'AI models page in light theme'
   },
   {
-    src: '/images/ui-demos/skytrack-mission-insights-dark.png',
+    src: `${import.meta.env.BASE_URL}images/ui-demos/skytrack-mission-insights-dark.png`,
     alt: 'Mission Insights page in dark theme'
   },
   {
-    src: '/images/ui-demos/skytrack-mission-insights-light.png',
+    src: `${import.meta.env.BASE_URL}images/ui-demos/skytrack-mission-insights-light.png`,
     alt: 'Mission Insights page in light theme'
   }
 ] as const

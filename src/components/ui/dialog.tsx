@@ -31,7 +31,7 @@ function DialogBackdrop({ className, ...props }: React.ComponentProps<typeof Bas
     <BaseDialog.Backdrop
       data-slot='dialog-backdrop'
       className={cn(
-        'fixed inset-0 z-50 min-h-dvh bg-black/70 transition-opacity duration-150',
+        'fixed inset-0 z-50 min-h-dvh bg-black/70 backdrop-blur-xs transition-opacity duration-150',
         'supports-[-webkit-touch-callout:none]:absolute',
         'data-starting-style:opacity-0 data-ending-style:opacity-0 data-closed:pointer-events-none',
         className
@@ -90,7 +90,7 @@ function DialogFooter({ className, ...props }: React.ComponentProps<'div'>) {
 }
 
 function DialogTitle({ className, ...props }: React.ComponentProps<typeof BaseDialog.Title>) {
-  return <BaseDialog.Title data-slot='dialog-title' className={cn('h5', className)} {...props} />
+  return <BaseDialog.Title data-slot='dialog-title' className={cn('h4', className)} {...props} />
 }
 
 function DialogDescription({ className, ...props }: React.ComponentProps<typeof BaseDialog.Description>) {

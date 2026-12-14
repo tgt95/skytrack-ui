@@ -81,7 +81,7 @@ export const SHOWCASE_PANELS = [
 export type ShowcasePanel = (typeof SHOWCASE_PANELS)[number][0]
 
 export type SheetPanel = 'reference'
-export type ToolsPanel = 'sheet' | 'token-picker' | 'token-guide' | 'composer'
+export type ToolsPanel = 'sheet' | 'token-picker' | 'token-guide' | 'composer' | 'contrast-checker'
 
 const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '')
 
@@ -96,7 +96,7 @@ export function pathForView(view: View, _panel?: ShowcasePanel | SheetPanel, com
     home: '/',
     components: componentId ? `/components/${encodeURIComponent(componentId)}` : '/components',
     sheet: '/components/sheet/reference',
-    showcase: '/components/showcase',
+    showcase: '/showcase',
     foundations: '/foundations',
     pattern: '/patterns',
     changelog: '/changelogs',
@@ -119,7 +119,9 @@ export function pathForTools(panel?: ToolsPanel): string {
           ? '/tools/token-guide'
           : panel === 'composer'
             ? '/tools/composer'
-            : '/tools'
+            : panel === 'contrast-checker'
+              ? '/tools/contrast-checker'
+              : '/tools'
   return `${BASE_PATH}${route}`
 }
 
@@ -183,6 +185,7 @@ export function readViewFromUrl(): View {
     pathname === '/tools/sheet' ||
     pathname === '/tools/token-picker' ||
     pathname === '/tools/composer' ||
+    pathname === '/tools/contrast-checker' ||
     pathname === '/tools/token-guide'
   ) {
     return 'tools'
@@ -197,6 +200,7 @@ export function readToolsPanelFromUrl(): ToolsPanel | null {
   if (pathname === '/tools/sheet') return 'sheet'
   if (pathname === '/tools/token-guide') return 'token-guide'
   if (pathname === '/tools/composer') return 'composer'
+  if (pathname === '/tools/contrast-checker') return 'contrast-checker'
   if (
     pathname === '/tools/token-picker' ||
     pathname === '/components/sheet/picker' ||
@@ -233,9 +237,9 @@ export function hasLegacyView(): boolean {
   const path = currentRoutePath()
   return (
     ['view', 'component', 'panel', 'isTokenPickerOpen'].some((key) => params.has(key)) ||
-    path === '/components/showcase/overview' ||
-    path === '/components/showcase/dashboard' ||
-    /^\/(?:sheet|showcase)(?:\/|$)/.test(path) ||
+    /^\/components\/showcase(?:\/|$)/.test(path) ||
+    /^\/showcase\/(?:overview|dashboard)$/.test(path) ||
+    /^\/sheet(?:\/|$)/.test(path) ||
     path === '/components/sheet/picker' ||
     path === '/tools/design-tokens' ||
     path === '/tools/token-browser'

@@ -18,6 +18,7 @@ import { ChangelogPage } from '@/workbench/pages/changelog'
 import { ToolsPage } from '@/workbench/pages/tools'
 import { TokenGuide } from '@/workbench/pages/tools/token-guide'
 import { ComposerPage } from '@/workbench/pages/composer'
+import { ContrastChecker } from '@/workbench/pages/tools/contrast-checker'
 import { FoundationsPage } from '@/workbench/pages/foundations'
 import { HomePage } from '@/workbench/pages/home'
 import {
@@ -193,23 +194,6 @@ export function AppRouteContent({
       {view === 'components' && (
         <div className='flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto'>
           <PageHeader
-            top={
-              componentId ? (
-                <PageBreadcrumbs
-                  items={[
-                    { label: 'Components', href: '/components', onClick: () => onNavigateToComponent(null) },
-                    { label: demosMap[componentId].title }
-                  ]}
-                />
-              ) : compositionsPage ? (
-                <PageBreadcrumbs
-                  items={[
-                    { label: 'Components', href: '/components', onClick: () => onNavigateToComponent(null) },
-                    { label: 'Page compositions' }
-                  ]}
-                />
-              ) : undefined
-            }
             title={
               componentId ? demosMap[componentId].title : compositionsPage ? 'Page compositions' : 'All components'
             }
@@ -253,6 +237,8 @@ export function AppRouteContent({
             <TokenGuide onBack={onBackToTools} />
           ) : toolsPanel === 'composer' ? (
             <ComposerPage onBackToTools={onBackToTools} />
+          ) : toolsPanel === 'contrast-checker' ? (
+            <ContrastChecker onBackToTools={onBackToTools} />
           ) : (
             <ToolsPage onOpenTool={onNavigateToTool} />
           )}

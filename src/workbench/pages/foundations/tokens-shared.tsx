@@ -352,7 +352,7 @@ export const LIGHT_PREVIEW_STYLE = {
   '--destructive': 'var(--color-red-700)',
   '--destructive-subtle': 'color-mix(in oklch, var(--color-red-700) 7%, var(--color-white))',
   '--border': 'var(--color-neutral-200)',
-  '--border-strong': 'var(--color-neutral-500)',
+  '--border-strong': 'color-mix(in oklch, var(--color-neutral-500) 40%, var(--color-neutral-400))',
   '--input': 'var(--color-neutral-200)',
   '--ring': 'var(--color-neutral-400)'
 } as CSSProperties
