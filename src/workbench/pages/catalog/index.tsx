@@ -14,14 +14,17 @@ export function ComponentsCatalog({ filtered, onSelectComponent }: ComponentsCat
     <>
       <div
         id='components-catalog'
-        className='mx-auto max-w-7xl divide-y divide-border not-first:border-y border-border'
+        className='mx-auto max-w-7xl divide-y divide-border not-first:border-y border-border bg-canvas'
       >
         {GROUP_ORDER.map((group) => {
           const items = filtered.filter((demo) => demo.group === group)
           return items.length ? (
-            <section key={group} className='space-y-4 px-6 py-10 sm:px-8 sm:py-14'>
+            <section
+              key={group}
+              className='space-y-4 px-6 pt-10 pb-10 sm:px-8 sm:pt-14 sm:pb-14'
+            >
               <h2 className='h3'>{group}</h2>
-              <div className='grid gap-5 sm:grid-cols-2 xl:grid-cols-3'>
+              <div className='grid gap-px sm:grid-cols-2 xl:grid-cols-3 bg-border border border-border'>
                 {items.map((demo) => (
                   <div
                     key={demo.id}
@@ -34,10 +37,10 @@ export function ComponentsCatalog({ filtered, onSelectComponent }: ComponentsCat
                         onSelectComponent(demo.id)
                       }
                     }}
-                    className='cursor-pointer overflow-hidden rounded-(--radius) border border-border bg-card text-left hover:-translate-y-0.5 hover:shadow-xs hover:border-border-strong focus-visible:outline-2 focus-visible:outline-primary transition-all'
+                    className='cursor-pointer overflow-hidden bg-card text-left hover:bg-accent hover:shadow-xs hover:border-border-strong focus-visible:outline-2 focus-visible:outline-primary transition-all'
                   >
                     <div
-                      className={`showcase-thumbnail thumbnail-${demo.id} flex h-64 items-center justify-center overflow-hidden bg-card-nested p-6`}
+                      className={`showcase-thumbnail thumbnail-${demo.id} flex h-64 items-center justify-center overflow-hidden p-6`}
                     >
                       <div
                         className={`pointer-events-none flex w-full items-center justify-center ${
@@ -47,9 +50,10 @@ export function ComponentsCatalog({ filtered, onSelectComponent }: ComponentsCat
                         <ThumbnailPreview demo={demo} />
                       </div>
                     </div>
-                    <div className='flex items-center justify-between gap-3 border-t border-border px-4 py-3'>
-                      <div className='font-medium'>{demo.title}</div>
+                    <div className='flex items-center justify-between gap-3 px-4 py-3'>
+                      <div className='font-medium min-w-0 w-full truncate'>{demo.title}</div>
                       <Badge
+                        className='shrink-0'
                         count={
                           guidelinesBySlug[demo.id] || designerGuidelinesBySlug[demo.id]
                             ? 'Guidelines'

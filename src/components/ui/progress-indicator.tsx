@@ -13,6 +13,7 @@ export type ProgressIndicatorStep = {
 }
 
 export type ProgressIndicatorAlignment = 'start' | 'center'
+export type ProgressIndicatorVariant = 'default' | 'inline'
 
 export type ProgressStepIndicatorProps = React.ComponentProps<'ol'> & {
   steps: ProgressIndicatorStep[]
@@ -20,6 +21,10 @@ export type ProgressStepIndicatorProps = React.ComponentProps<'ol'> & {
   orientation?: ProgressIndicatorOrientation
   /** Align each horizontal step marker and its text to the start or center of its column. */
   alignment?: ProgressIndicatorAlignment
+  /** Visual density and layout: `default` stacked markers or `inline` compact stage bar. */
+  variant?: ProgressIndicatorVariant
+  /** Optional callback to make steps clickable (used by `inline` stage bars). */
+  onStepChange?: (index: number) => void
 }
 
 function getStepStatus(step: ProgressIndicatorStep, index: number, currentStep: number): ProgressStepStatus {
@@ -34,16 +39,119 @@ const markerClasses: Record<ProgressStepStatus, string> = {
   disabled: 'border-border bg-card-nested text-muted-foreground'
 }
 
+const inlineMarkerClasses: Record<ProgressStepStatus, string> = {
+  complete: 'border-primary bg-primary text-primary-foreground',
+  current: 'border-transparent bg-primary text-primary-foreground',
+  upcoming: 'border-border bg-muted text-muted-foreground',
+  error: 'border-destructive bg-background text-destructive',
+  disabled: 'border-border bg-card-nested text-muted-foreground opacity-60'
+}
+
 function ProgressStepIndicator({
   steps,
   currentStep = 0,
   orientation = 'horizontal',
   alignment = 'start',
+  variant = 'default',
+  onStepChange,
   className,
   'aria-label': ariaLabel = 'Progress',
   ...props
 }: ProgressStepIndicatorProps) {
   const safeCurrentStep = Math.min(Math.max(currentStep, 0), Math.max(steps.length - 1, 0))
+
+  if (variant === 'inline') {
+    return (
+      <ol
+        aria-label={ariaLabel}
+        data-slot='progress-indicator'
+        data-variant='inline'
+        data-orientation='horizontal'
+        className={cn('inline-flex items-center gap-3', className)}
+        {...props}
+      >
+        {steps.map((step, index) => {
+          const status = getStepStatus(step, index, safeCurrentStep)
+          const isCurrent = status === 'current'
+          const isComplete = status === 'complete'
+          const isError = status === 'error'
+          const isDisabled = status === 'disabled'
+          const isLast = index === steps.length - 1
+          const MarkerIcon = isComplete ? CheckIcon : isError ? ExclamationMarkIcon : null
+          const stepContent = (
+            <>
+              <span
+                aria-hidden='true'
+                className={cn(
+                  'inline-flex size-4.5 shrink-0 items-center justify-center rounded-full border text-[0.6875rem] font-bold leading-none',
+                  inlineMarkerClasses[status]
+                )}
+              >
+                {MarkerIcon ? <MarkerIcon className='size-3' weight='bold' /> : index + 1}
+              </span>
+              <span
+                className={cn(
+                  'text-sm font-semibold whitespace-nowrap',
+                  isCurrent
+                    ? 'text-primary'
+                    : isError
+                      ? 'text-destructive'
+                      : isComplete
+                        ? 'text-foreground'
+                        : 'text-muted-foreground'
+                )}
+              >
+                <span className='sr-only'>
+                  {isComplete
+                    ? 'Completed: '
+                    : isCurrent
+                      ? 'Current: '
+                      : isError
+                        ? 'Error: '
+                        : isDisabled
+                          ? 'Unavailable: '
+                          : 'Not started: '}
+                </span>
+                {step.label}
+              </span>
+              {isCurrent && (
+                <span
+                  aria-hidden='true'
+                  className='absolute right-0 bottom-0 left-0 h-0.5 rounded-(--radius) bg-primary'
+                />
+              )}
+            </>
+          )
+
+          return (
+            <li
+              key={`${step.label}-${index}`}
+              data-status={status}
+              aria-current={isCurrent ? 'step' : undefined}
+              aria-disabled={isDisabled || undefined}
+              className='flex items-center gap-3'
+            >
+              {onStepChange ? (
+                <button
+                  type='button'
+                  disabled={isDisabled}
+                  onClick={() => onStepChange(index)}
+                  className='relative inline-flex cursor-pointer items-center gap-2 py-2.5 px-1 transition-colors hover:text-foreground disabled:cursor-not-allowed disabled:opacity-55'
+                >
+                  {stepContent}
+                </button>
+              ) : (
+                <span className='relative inline-flex items-center gap-2 py-2.5 px-1'>{stepContent}</span>
+              )}
+              {!isLast && (
+                <span aria-hidden='true' className={cn('h-px w-6 shrink-0 bg-border', isComplete && 'bg-primary')} />
+              )}
+            </li>
+          )
+        })}
+      </ol>
+    )
+  }
 
   return (
     <ol

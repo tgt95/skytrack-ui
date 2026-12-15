@@ -1,12 +1,47 @@
-import { ProgressStepIndicator } from '@/components/ui/progress-indicator'
+import { useState } from 'react'
+import {
+  ProgressStepIndicator,
+  type ProgressIndicatorStep,
+  type ProgressIndicatorVariant
+} from '@/components/ui/progress-indicator'
 import type { DemoMeta } from '@/workbench/shared/demo'
 
-const setupSteps = [
+const setupSteps: ProgressIndicatorStep[] = [
   // { label: 'Workspace', description: 'Choose a team workspace.' },
   { label: 'Flight plan', description: 'Add sample route details.' },
   { label: 'Review', description: 'Check the saved configuration.' },
   { label: 'Finish', description: 'Complete setup.' }
 ]
+
+const inlineStageSteps: ProgressIndicatorStep[] = [{ label: 'Design' }, { label: 'Simulation' }]
+
+const inlineStateSteps: ProgressIndicatorStep[] = [
+  { label: 'Setup', status: 'complete' },
+  { label: 'Design', status: 'current' },
+  { label: 'Simulation', status: 'upcoming' },
+  { label: 'Validation', status: 'error' },
+  { label: 'Publish', status: 'disabled' }
+]
+
+function InlineStageDemo({ variant = 'inline' }: { variant?: ProgressIndicatorVariant }) {
+  const [step, setStep] = useState(0)
+  return (
+    <div className='flex w-full flex-col gap-3'>
+      <div className='flex w-full items-center border-b border-border bg-card px-4'>
+        <ProgressStepIndicator
+          aria-label='Mission stage'
+          variant={variant}
+          steps={inlineStageSteps}
+          currentStep={step}
+          onStepChange={setStep}
+        />
+      </div>
+      <div className='flex w-full items-center overflow-x-auto border-b border-border bg-card px-4'>
+        <ProgressStepIndicator aria-label='Inline step states' variant={variant} steps={inlineStateSteps} />
+      </div>
+    </div>
+  )
+}
 
 export const demo: DemoMeta = {
   id: 'progress-indicator',
@@ -38,6 +73,10 @@ export const demo: DemoMeta = {
           ]}
         />
       )
+    },
+    {
+      name: 'INLINE STAGE BAR',
+      render: () => <InlineStageDemo />
     }
   ]
 }

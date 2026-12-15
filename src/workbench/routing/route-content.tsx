@@ -207,8 +207,12 @@ export function AppRouteContent({
                   : 'Browse by category or search for a component to view its examples and guidance.'
             }
           />
-          <GridFrame>
-            <main className={`min-w-0 flex-1 pb-24 ${compositionsPage ? 'bg-background' : ''}`}>
+          <GridFrame showRulers showGrid={false}>
+            <main
+              className={`min-w-0 flex-1 ${componentId || compositionsPage ? 'pb-24' : ''} ${
+                compositionsPage ? 'bg-background' : ''
+              }`}
+            >
               {compositionsPage ? (
                 <PageCompositions />
               ) : (

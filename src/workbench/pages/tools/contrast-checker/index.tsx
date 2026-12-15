@@ -157,7 +157,7 @@ export function ContrastChecker({ onBackToTools }: { onBackToTools: () => void }
               </Button>
               <ToggleGroup
                 variant='segmented'
-                size='sm'
+                size='icon-sm'
                 multiple={false}
                 aria-label='Token theme mode'
                 value={[themeMode]}

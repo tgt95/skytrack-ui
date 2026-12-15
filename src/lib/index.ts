@@ -456,6 +456,7 @@ import {
   ProgressIndicatorAlignment,
   ProgressIndicatorOrientation,
   ProgressIndicatorStep,
+  ProgressIndicatorVariant,
   ProgressStepIndicatorProps,
   ProgressStepStatus
 } from '@/components/ui/progress-indicator'
@@ -1158,6 +1159,7 @@ export type {
   ProgressIndicatorAlignment,
   ProgressIndicatorOrientation,
   ProgressIndicatorStep,
+  ProgressIndicatorVariant,
   ProgressStepIndicatorProps,
   ProgressStepStatus,
   ResizableHandleProps,

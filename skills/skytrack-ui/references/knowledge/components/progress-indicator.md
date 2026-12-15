@@ -47,15 +47,17 @@ import { ProgressStepIndicator } from 'skytrack-ui/progress-indicator'
 
 ## Types and states
 
-- `orientation`: `horizontal` or `vertical`.
+- `orientation`: `horizontal` or `vertical` (used when `variant='default'`).
+- `variant`: `'default'` (stacked markers + descriptions) or `'inline'` (compact stage bar with numbered badges, active bottom underline, and `h-px w-6` connectors).
 - `currentStep`: zero-based current position; earlier steps default to `complete`, the current one to `current`, and later ones to `upcoming`.
 - Per-step `status`: optionally set `complete`, `current`, `upcoming`, `error`, or `disabled` to represent validation and availability states.
-- `optional`: adds an “Optional” label beside the step title.
-- `description`: concise helper information for a step.
+- `optional`: adds an “Optional” label beside the step title (`variant='default'`).
+- `description`: concise helper information for a step (`variant='default'`).
+- `onStepChange`: optional callback `(index: number) => void` making `variant='inline'` steps interactive buttons (disabled steps stay non-clickable).
 
-Steps remain informational by default. Do not use the status treatment to imply that a user can jump between steps.
+Steps remain informational when `onStepChange` is omitted. Do not use status treatment alone to imply navigation without passing `onStepChange`.
 
-**Live demo variant:** `VERTICAL WITH ERROR`
+**Live demo variants:** `VERTICAL WITH ERROR`, `INLINE STAGE BAR`
 
 ## Accessibility
 
@@ -63,9 +65,9 @@ The component renders an ordered list. The current item exposes `aria-current='s
 
 ## API
 
-`ProgressStepIndicator` accepts standard ordered-list props plus `steps`, `currentStep`, and `orientation`. `ProgressIndicatorStep` contains `label`, optional `description`, `optional`, and optional `status`. The root barrel and component subpath both expose it as `ProgressStepIndicator` to avoid colliding with the progress bar's nested `ProgressIndicator` part.
+`ProgressStepIndicator` accepts standard ordered-list props plus `steps`, `currentStep`, `orientation`, `alignment`, `variant` (`ProgressIndicatorVariant`: `'default' | 'inline'`), and `onStepChange`. `ProgressIndicatorStep` contains `label`, optional `description`, `optional`, and optional `status`. The root barrel and component subpath both expose it as `ProgressStepIndicator` to avoid colliding with the progress bar's nested `ProgressIndicator` part.
 
 ## Evidence and limits
 
-- Source, types, demo, and export subpath are in this workspace package at version `0.1.5`.
-- Carbon's interactive step navigation is not implemented here. The current component is for progress orientation; the owning form or flow handles navigation.
+- Source, types, demo, and export subpath are in this workspace package (`src/components/ui/progress-indicator.tsx`, `src/demos/progress-indicator.demo.tsx`, `src/lib/index.ts`).
+- Interactive step clicking is supported via `onStepChange` on `variant='inline'`; `variant='default'` remains informational unless the owning form/flow manages navigation externally.

@@ -829,11 +829,12 @@ export const SPEC_OVERRIDES: ComponentSpecOverride[] = [
     title: 'Progress Indicator',
     group: 'Data Display',
     axes: [
+      { name: 'variant', values: ['default', 'inline'], default: 'default' },
       { name: 'orientation', from: 'orientation' },
       { name: 'alignment', values: ['start', 'center'], default: 'start' }
     ],
     code: (settings) =>
-      `const steps = [\n  { label: 'Flight plan', description: 'Add route details.' },\n  { label: 'Review', description: 'Check the saved configuration.' },\n  { label: 'Finish', description: 'Complete setup.' }\n]\n\n<ProgressStepIndicator\n  steps={steps}\n  currentStep={1}\n  orientation='${settings.orientation ?? 'horizontal'}'\n  alignment='${settings.alignment ?? 'start'}'\n  aria-label='Setup progress'\n/>`,
+      `const steps = [\n  { label: 'Flight plan', description: 'Add route details.' },\n  { label: 'Review', description: 'Check the saved configuration.' },\n  { label: 'Finish', description: 'Complete setup.' }\n]\n\n<ProgressStepIndicator\n  steps={steps}\n  currentStep={1}\n  variant='${settings.variant ?? 'default'}'\n  orientation='${settings.orientation ?? 'horizontal'}'\n  alignment='${settings.alignment ?? 'start'}'\n  aria-label='Setup progress'\n/>`,
     states: ['complete', 'current', 'upcoming', 'error', 'disabled'],
     note: 'Step-by-step progress tracking with numbered or checked step badges and connector lines.'
   },

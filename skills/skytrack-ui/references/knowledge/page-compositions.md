@@ -15,6 +15,19 @@ Use these examples when a screen needs reusable groupings of SkyTrack UI compone
 | Repeated cards     | Place same-kind sibling cards on one shared page canvas.                                  | [`RepeatedCardsPreview`](../../../../src/workbench/pages/compositions/index.tsx)  |
 | Mixed page modules | Place distinct primary modules together while keeping top-level surface depth consistent. | [`MixedModulesPreview`](../../../../src/workbench/pages/compositions/index.tsx)   |
 | Nested surfaces    | Express a meaningful nested group and deeper layer with the semantic surface tokens.      | [`NestedSurfacesPreview`](../../../../src/workbench/pages/compositions/index.tsx) |
+| Workbench Shell    | Domain-agnostic 5-region shell (`TopNav`, `LeftRail`, `Viewport`, `RightPane`, `StatusBar`) reusable across contexts. | [`workbench-shell.demo.tsx`](../../../../src/demos/workbench-shell.demo.tsx) (`/components/workbench-shell`) |
+
+## Workbench Shell slot contract
+
+```text
+<WorkbenchShell>
+  [topNav: breadcrumbs + topActions]
+  [rail: railNav + ?railTools + railFooter]
+  [viewport: ?viewportHeader + viewportCanvas + ?topLeft + ?topRight + ?bottomLeft + ?bottomRight]
+  [rightPane: collapsible + resizable (default 400px, min 320px) + ScrollArea]
+  [statusBar: statusLeft + ?statusCenter + ?statusRight]
+</WorkbenchShell>
+```
 
 ## Governing rules
 

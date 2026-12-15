@@ -398,7 +398,8 @@ export const designerTypePatternsByDemoId: Record<string, DesignerTypePattern[]>
       'Step sequence',
       'Use a horizontal step sequence when labels fit; switch to a vertical list when descriptions or validation states need room.',
       ['HORIZONTAL', 'Compact horizontal workflow'],
-      ['VERTICAL WITH ERROR', 'Vertical workflow with validation state']
+      ['VERTICAL WITH ERROR', 'Vertical workflow with validation state'],
+      ['INLINE STAGE BAR', 'Inline stage bar for workspace headers']
     )
   ],
   pagination: [

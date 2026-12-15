@@ -195,7 +195,7 @@ export function ColorPage({ onOpenTokensPage }: { onOpenTokensPage: () => void }
                                 <div className='grid grid-cols-2'>
                                   <div
                                     className={cn(
-                                      'flex h-12 items-center justify-center border border-border text-xs sub-heading',
+                                      'flex h-12 items-center justify-center border border-border first:border-r-0 text-xs sub-heading',
                                       token.className
                                     )}
                                   >

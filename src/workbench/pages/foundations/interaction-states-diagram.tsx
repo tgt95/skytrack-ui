@@ -169,10 +169,10 @@ export function InteractionStatesDiagram() {
       <div className='absolute top-3 right-3 z-20'>
         <ToggleGroup
           variant='segmented'
-          size='sm'
+          size='icon'
           multiple={false}
           aria-label='Preview interaction states theme'
-          className='bg-card shadow-xs'
+          className='shadow-xs'
           value={[previewMode]}
           onValueChange={(values) => {
             const next = values[0] as 'light' | 'dark' | undefined
