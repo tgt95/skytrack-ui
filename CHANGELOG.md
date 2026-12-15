@@ -23,6 +23,7 @@ Cut the current section for a release with `npm run changelog:cut -- <version>`.
 - Add `InlineLoading` for inline progress with status-aware labels.
 - Reorganize foundations and token surfaces <!-- commit:4c0e132 -->
 - Refine foundation color guidance and contrast tools <!-- commit:a6b5177 -->
+- Update skytrack-ui skill: add progress indicator and workbench shell <!-- commit:6a44909 -->
 
 ### Changed
 
@@ -55,6 +56,7 @@ Cut the current section for a release with `npm run changelog:cut -- <version>`.
 - Record foundations token update <!-- commit:935095a -->
 - Record skill changelog policy <!-- commit:ff03daf -->
 - Record Tailwind build fixes <!-- commit:e7151ef -->
+- Update changelog for Pages deploy <!-- commit:d4f475b -->
 
 ## [0.1.6] - 2026-12-07
 
