@@ -225,6 +225,42 @@ export const TOKEN_NOTES: TokenNote[] = [
     use: 'Archived component palette from archived/styles/brand.css; inactive in the current UI.',
     group: 'SkyTrack'
   },
+  {
+    token: '--spacing-xs',
+    role: '4px base spatial unit.',
+    use: 'Intended for tight gaps, icon padding, and hairline-adjacent offsets.',
+    group: 'SkyTrack'
+  },
+  {
+    token: '--spacing-sm',
+    role: '8px step of the spacing scale.',
+    use: 'Intended for compact gaps between related controls, text, and list items.',
+    group: 'SkyTrack'
+  },
+  {
+    token: '--spacing-md',
+    role: '12px step of the spacing scale.',
+    use: 'Intended for default component padding and stacked content gaps.',
+    group: 'SkyTrack'
+  },
+  {
+    token: '--spacing-lg',
+    role: '16px step of the spacing scale.',
+    use: 'Intended for card and section padding plus standard stack rhythm.',
+    group: 'SkyTrack'
+  },
+  {
+    token: '--spacing-xl',
+    role: '24px step of the spacing scale.',
+    use: 'Intended for generous padding and gaps between grouped blocks.',
+    group: 'SkyTrack'
+  },
+  {
+    token: '--spacing-2xl',
+    role: '32px step of the spacing scale.',
+    use: 'Intended for large section spacing and page-level layout rhythm.',
+    group: 'SkyTrack'
+  },
 
   {
     token: '--brand-* / --brand-alt-*',

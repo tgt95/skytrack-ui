@@ -1,6 +1,7 @@
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardHeading, CardTitle, CardToolbar } from '@/components/ui/card'
-import { CSSProperties } from 'react'
+import { CheckCircleIcon, InfoIcon, OctagonIcon, WarningIcon } from '@phosphor-icons/react'
+import { CSSProperties, type ReactNode } from 'react'
 import { ColorPairingDiagram } from './color-pairing-diagram'
 import { InteractionStatesDiagram } from './interaction-states-diagram'
 
@@ -53,6 +54,54 @@ const DESIGNER_MISTAKES = [
     why: 'Use transparent SVG/PNG assets or provide separate Light and Dark illustration variants.'
   }
 ] as const
+
+type TelemetryStatusLevel = {
+  level: string
+  token: string
+  shape: string
+  examples: string
+  icon: ReactNode
+  note?: string
+}
+
+const TELEMETRY_STATUS_LEVELS: readonly TelemetryStatusLevel[] = [
+  {
+    level: 'Success',
+    token: '--success',
+    shape: 'Circle + check',
+    examples: 'RTK Fixed, GPS 3D Lock, battery > 60%',
+    icon: <CheckCircleIcon className='size-5' />
+  },
+  {
+    level: 'Info',
+    token: '--info',
+    shape: 'Circle + "i"',
+    examples: 'Autonomous flight mode, loading waypoints',
+    icon: <InfoIcon className='size-5' />
+  },
+  {
+    level: 'Warning',
+    token: '--warning',
+    shape: 'Triangle',
+    examples: 'Strong wind, battery < 30%',
+    icon: <WarningIcon className='size-5' />
+  },
+  {
+    level: 'Error / Alert',
+    token: '--destructive',
+    shape: 'Filled circle',
+    examples: 'RTK float, geofence breach, battery < 15%',
+    icon: <span className='block size-5 rounded-full bg-current' />
+  },
+  {
+    level: 'Fatal / Emergency',
+    token: '--destructive',
+    shape: 'Octagon',
+    examples: 'Motor overheat, failsafe, lost C2 link',
+    icon: <OctagonIcon className='size-5' weight='fill' />,
+    note: 'Intentionally reuses --destructive: a distinct red hue is not part of the current token set, so the octagon shape carries the escalation.'
+  }
+]
 
 export function TokenSwatchTile({ token }: { token: string }) {
   return (
@@ -197,6 +246,54 @@ export function DesignerStatesAndContrast() {
         </div>
       </section>
     </>
+  )
+}
+
+export function DesignerTelemetryStatusMatrix() {
+  return (
+    <section
+      className='w-full space-y-6 border-b border-border/60 px-6 py-10 sm:px-8 sm:py-14'
+      aria-labelledby='color-telemetry-heading'
+    >
+      <header className='max-w-3xl space-y-2'>
+        <h2 id='color-telemetry-heading' className='h3'>
+          Telemetry &amp; status indicators
+        </h2>
+        <p className='text-base leading-6 text-muted-foreground'>
+          Flight and telemetry states follow a five-level severity matrix. Shape carries the escalation step, while
+          color maps to the existing semantic status tokens.
+        </p>
+      </header>
+
+      <p className='max-w-3xl border border-border bg-card-nested px-4 py-3 text-xs leading-5 text-muted-foreground'>
+        Always pair status color with an icon, shape, or concise label for color-blind users and bright screens.
+      </p>
+
+      <div className='grid gap-3 md:grid-cols-2 xl:grid-cols-5'>
+        {TELEMETRY_STATUS_LEVELS.map((item) => (
+          <div key={item.level} className='flex flex-col gap-3 border border-border bg-card p-4'>
+            <div className='flex items-center gap-2.5'>
+              <span className='flex shrink-0 items-center justify-center' style={{ color: `var(${item.token})` }}>
+                {item.icon}
+              </span>
+              <div className='min-w-0 space-y-0.5'>
+                <div className='text-sm font-medium'>{item.level}</div>
+                <div className='text-xs text-muted-foreground'>{item.shape}</div>
+              </div>
+            </div>
+            <TokenSwatchTile token={item.token} />
+            <div className='space-y-1.5'>
+              <p className='text-xs text-muted-foreground'>{item.examples}</p>
+              {item.note && (
+                <p className='text-xs leading-5 text-muted-foreground'>
+                  <strong className='font-medium text-foreground'>Note:</strong> {item.note}
+                </p>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
   )
 }
 

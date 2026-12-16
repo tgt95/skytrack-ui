@@ -61,6 +61,13 @@ export const TOKEN_GROUPS = [
     ]
   },
   {
+    id: 'spacing',
+    title: 'Spacing',
+    description:
+      'A 4px-base spacing scale (4–32px) for gaps, padding, and layout rhythm. Reference tokens only — components currently use Tailwind spacing utilities directly.',
+    tokens: ['--spacing-xs', '--spacing-sm', '--spacing-md', '--spacing-lg', '--spacing-xl', '--spacing-2xl']
+  },
+  {
     id: 'text',
     title: 'Text',
     description: 'Foreground pairs. Use the pair that matches the surface behind the text.',
@@ -195,7 +202,12 @@ function CopyValue({ value }: { value: string }) {
   )
 }
 
+function isColorValue(value: string): boolean {
+  return /#|rgb|hsl|okl|color-mix|var\(--color|transparent|currentcolor|white|black/i.test(value)
+}
+
 function ColorSwatch({ value, surface }: { value: string; surface: 'light' | 'dark' }) {
+  if (!isColorValue(value)) return null
   return (
     <span
       aria-hidden='true'
@@ -322,15 +334,20 @@ export function TypeScaleTable() {
 
 export function RadiusScale() {
   return (
-    <button
-      type='button'
-      className='flex w-fit flex-col items-center gap-2 text-sm text-muted-foreground hover:text-foreground'
-      onClick={() => void navigator.clipboard.writeText('2px')}
-      aria-label='Copy 2px radius token value'
-    >
-      <span className='size-14 border border-foreground/30 bg-muted' style={{ borderRadius: '2px' }} />
-      <code>2px</code>
-    </button>
+    <div className='flex w-fit flex-col items-center gap-2'>
+      <button
+        type='button'
+        className='flex w-fit flex-col items-center gap-2 text-sm text-muted-foreground hover:text-foreground'
+        onClick={() => void navigator.clipboard.writeText('2px')}
+        aria-label='Copy 2px radius token value'
+      >
+        <span className='size-14 border border-foreground/30 bg-muted' style={{ borderRadius: '2px' }} />
+        <code>2px</code>
+      </button>
+      <p className='max-w-40 text-center text-xs text-muted-foreground'>
+        Every <code>--radius-2xs</code> … <code>--radius-3xl</code> step resolves to 2px.
+      </p>
+    </div>
   )
 }
 

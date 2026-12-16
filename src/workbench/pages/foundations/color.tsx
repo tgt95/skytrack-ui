@@ -12,6 +12,7 @@ import {
   DesignerColorAnatomy,
   DesignerColorGuidelinesTab,
   DesignerStatesAndContrast,
+  DesignerTelemetryStatusMatrix,
   TokenSwatchTile
 } from './color-sections'
 
@@ -241,6 +242,8 @@ export function ColorPage({ onOpenTokensPage }: { onOpenTokensPage: () => void }
                       </section>
 
                       <DesignerStatesAndContrast />
+
+                      <DesignerTelemetryStatusMatrix />
 
                       <section
                         className='w-full space-y-5 border-b border-border/60 px-6 py-10 sm:px-8 sm:py-14'

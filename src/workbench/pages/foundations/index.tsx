@@ -11,10 +11,12 @@ import {
 import type { FoundationPage, FoundationTokensTab } from '@/workbench/shell/registry'
 import { ColorPage } from './color'
 import { TokensPage } from './tokens'
+import { TypographyPage } from './typography'
 
 const FOUNDATION_PAGES: { id: FoundationPage; label: string }[] = [
   { id: 'tokens', label: 'Tokens' },
-  { id: 'color', label: 'Color' }
+  { id: 'color', label: 'Color' },
+  { id: 'typography', label: 'Typography' }
 ]
 
 export function FoundationsPage({
@@ -78,6 +80,7 @@ export function FoundationsPage({
             }}
           />
         )}
+        {activePage === 'typography' && <TypographyPage />}
       </main>
     </div>
   )

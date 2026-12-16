@@ -27,7 +27,7 @@ So sánh đa chiều giữa hệ thống Enterprise toàn cầu (Carbon) và th�
 | :--- | :--- | :--- | :--- |
 | **1. Định vị & Miền sử dụng** | Enterprise Platform đa ngành: Cloud consoles, AI platforms, ERP, IT Ops, Marketing. | Chuyên dụng (Domain-specific): Điều khiển UAV, lập kế hoạch bay 3D, phân tích dữ liệu trắc địa, Mission Studio. | Carbon bao quát rộng nhưng cồng kềnh; SkyTrack UI tập trung sâu vào tác vụ vận hành thực địa. |
 | **2. Nền tảng Kỹ thuật** | Monorepo đa framework (React, Web Components, Angular, Vue, Svelte). SCSS modules, CSS custom properties. | React 19 + [Base UI](https://base-ui.com) (Headless primitives) + Tailwind CSS v4. Pure TypeScript. | SkyTrack UI kiến trúc hiện đại, nhẹ, build nhanh và linh hoạt hơn nhiều so với SCSS monorepo của Carbon. |
-| **3. Phân tầng Màu sắc (Theming)** | 4 Themes: `White`, `Gray 10` (Light) và `Gray 90`, `Gray 100` (Dark). Tokens phân tầng ngữ cảnh 3 lớp (`$layer-01/02/03`). | 1 Dark Theme chủ đạo (hỗ trợ Light sơ khai). CSS variables (`--background`, `--card`, `--sidebar`, `--primary`). | Carbon vượt trội về cơ chế lồng lớp Dark Mode. SkyTrack UI chưa có layer token chuẩn cho các panel lồng nhau. |
+| **3. Phân tầng Màu sắc (Theming)** | 4 Themes: `White`, `Gray 10` (Light) và `Gray 90`, `Gray 100` (Dark). Tokens phân tầng ngữ cảnh 3 lớp (`$layer-01/02/03`). | 1 Dark Theme chủ đạo (hỗ trợ Light sơ khai). CSS variables (`--background`, `--card`, `--sidebar`, `--primary`). | Carbon đặt tên phân tầng theo `$layer-01/02/03`; SkyTrack UI đã có phân tầng surface bằng semantic tokens kiểu Shadcn: `--canvas` (L0), `--card` (L1), `--card-nested` (L2), `--popover` (overlay nổi) — khác cách đặt tên nhưng đã phủ đủ độ sâu cho panel lồng nhau. |
 | **4. Bố cục & Lưới (Grid)** | 2x Grid chuẩn 16 cột, mini-unit 4px/8px, margin và gutter cố định/linh hoạt theo breakpoint. | CSS Grid / Flexbox tùy biến theo Viewport không gian (Cesium 3D canvas) + Floating HUD + Docking panels. | Grid 16 cột của Carbon không phù hợp layout bản đồ 3D; SkyTrack cần bố cục theo vùng chức năng không gian. |
 | **5. Kiểu chữ (Typography)** | IBM Plex (Sans, Mono, Serif). Phân tách: *Productive* (app dữ liệu dày) & *Expressive* (landing, web đọc). | IBM Plex Sans & IBM Plex Mono. Kế thừa Swiss Modernism, nhấn mạnh độ chính xác, tương phản cao. | Cùng chung nền tảng IBM Plex, nhưng Carbon chuẩn hoá quy tắc line-height và tracking chặt chẽ hơn. |
 | **6. Hệ sinh thái Component** | 44+ core components, thư viện biểu đồ đồ sộ (`@carbon/charts`), bộ UI Shell phức hợp. | 51 public components (bao gồm cả các điều khiển đặc thù: PageHeader, Attachment, Dropzone, DatePicker...). | Số lượng tương đương; Carbon mạnh về data grid/table, SkyTrack mạnh về điều khiển form và dialog hiện đại. |
@@ -56,18 +56,21 @@ Carbon giải quyết triệt để bằng **Mô hình Token Ngữ cảnh 3 Lớ
 
 ### 2. Áp dụng cho SkyTrack UI
 Mission Studio có cấu trúc lồng lớp điển hình:
-1. **Lớp 0 (Base Canvas)**: Màn hình 3D bản đồ vệ tinh / Cesium Viewport (`--canvas-bg`).
-2. **Lớp 1 (Docked Shell)**: Sidebar trái, Inspector panel phải, Header (`--layer-01` / `--sidebar`).
-3. **Lớp 2 (Surface Cards)**: Thẻ danh sách drone, Flight plan summary cards (`--layer-02` / `--card`).
-4. **Lớp 3 (Floating HUD & Overlays)**: Popup waypoint, dialog xác nhận bay khẩn cấp, mini-inspectors (`--layer-03` / `--popover`).
+1. **Lớp 0 (Base Canvas)**: Màn hình 3D bản đồ vệ tinh / Cesium Viewport (`--canvas`).
+2. **Lớp 1 (Docked Shell)**: Sidebar trái, Inspector panel phải, Header (`--card`).
+3. **Lớp 2 (Surface Cards)**: Thẻ danh sách drone, Flight plan summary cards (`--card-nested`).
+4. **Lớp 3 (Floating HUD & Overlays)**: Popup waypoint, dialog xác nhận bay khẩn cấp, mini-inspectors (`--card` nhóm sâu hơn / `--popover` cho overlay nổi).
 
-> [!TIP] **Khuyến nghị cho SkyTrack UI**
-> Bổ sung bộ 3 biến ngữ cảnh vào [`styles.css`](file:///Users/tuan.tg/Documents/Tuan'sVault/obsidian-resources/03_Work/Projects/SkyTrack/designs/components/skytrack-ui/src/styles.css):
+> [!TIP] **Trạng thái cho SkyTrack UI — ✅ ĐÃ TRIỂN KHAI**
+> Phân tầng ngữ cảnh đã hiện thực hoá trong [`index.css`](file:///Users/tuan.tg/Documents/Tuan'sVault/obsidian-resources/03_Work/Projects/SkyTrack/designs/components/skytrack-ui/src/index.css) bằng semantic tokens thay cho tên Carbon:
 > ```css
-> --layer-01: var(--color-gray-950); /* #12151c - Docking Panels */
-> --layer-02: var(--color-gray-900); /* #1a1f2c - Cards, Inspectors */
-> --layer-03: var(--color-gray-850); /* #242b3d - Nested inputs, Popovers */
+> --canvas:       /* L0 - Mặt bàn / trang nền */
+> --card:         /* L1 - Panel, Card chính */
+> --card-nested:  /* L2 - Card lồng trong Card */
+> --popover:      /* Overlay nổi - Popover, Menu, Dialog */
+> /* Kèm: --border, --border-strong, --input */
 > ```
+> Chi tiết: [`docs/token-usage-guide.md`](file:///Users/tuan.tg/Documents/Tuan'sVault/obsidian-resources/03_Work/Projects/SkyTrack/designs/components/skytrack-ui/docs/token-usage-guide.md) mục **"Surface layering (L0 -> L3)"**.
 
 ---
 
@@ -159,7 +162,7 @@ SkyTrack UI sử dụng IBM Plex Sans và IBM Plex Mono, hoàn toàn tương th�
 
 ```mermaid
 flowchart TD
-    P1["Giai đoạn 1: Foundations & Theming<br/>- Contextual Layer Tokens (--layer-01/02/03)<br/>- Productive Typography Scale<br/>- Telemetry Shape-Status Matrix"]
+    P1["Giai đoạn 1: Foundations & Theming<br/>- Contextual Layer Tokens (✅ Đã có: --canvas/--card/--card-nested/--popover)<br/>- Productive Typography Scale<br/>- Telemetry Shape-Status Matrix"]
     P2["Giai đoạn 2: Advanced Data & Telemetry<br/>- Chuẩn hóa Data Table pagination & facet filters<br/>- Nhúng Palette màu Chart độc lập bản đồ<br/>- Bổ sung Keyboard shortcuts cho Data Table"]
     P3["Giai đoạn 3: AI & Mission Studio Integration<br/>- Component AiLabel & AiSkeleton<br/>- Luồng duyệt quyết định HITL cho Mission Insights<br/>- Hoàn thiện tài liệu Do/Don't dạng Visual Cards"]
 
@@ -167,7 +170,7 @@ flowchart TD
 ```
 
 1. **Giai đoạn 1 (Quick Wins - Nền tảng)**:
-   - Cập nhật [`styles.css`](file:///Users/tuan.tg/Documents/Tuan'sVault/obsidian-resources/03_Work/Projects/SkyTrack/designs/components/skytrack-ui/src/styles.css): Bổ sung `--layer-01`, `--layer-02`, `--layer-03`.
+   - **✅ ĐÃ HOÀN THÀNH** — Phân tầng surface đã hiện thực hoá theo kiểu semantic (Shadcn) trong [`index.css`](file:///Users/tuan.tg/Documents/Tuan'sVault/obsidian-resources/03_Work/Projects/SkyTrack/designs/components/skytrack-ui/src/index.css): `--canvas` (L0), `--card` (L1), `--card-nested` (L2), `--popover` (overlay nổi), kèm `--border`, `--border-strong`, `--input`. Chi tiết xem [`docs/token-usage-guide.md`](file:///Users/tuan.tg/Documents/Tuan'sVault/obsidian-resources/03_Work/Projects/SkyTrack/designs/components/skytrack-ui/docs/token-usage-guide.md) mục **"Surface layering (L0 -> L3)"** — không còn phải bổ sung `--layer-01/02/03` nữa.
    - Cập nhật component Badge / Status Icon: Kết hợp hình khối (Circle, Triangle, Octagon) cùng mã màu.
 2. **Giai đoạn 2 (Dữ liệu & Bảng)**:
    - Tối ưu hóa component `data-table.tsx`: Đưa mật độ dòng về chuẩn `body-compact-01`, cố định thanh phân trang ở đáy.
@@ -186,7 +189,7 @@ Mặc dù `skytrack-ui` đã có sẵn 51 primitives component, hệ thống hi�
 
 | Khoảng trống tại `skytrack-ui` | Giải pháp vay mượn từ Carbon Elements | Chi tiết triển khai kỹ thuật |
 | :--- | :--- | :--- |
-| **Contextual Layer Tokens** | Vay mượn từ [Color Tokens](file:///Users/tuan.tg/Documents/Tuan'sVault/obsidian-resources/03_Work/Projects/SkyTrack/designs/components/skytrack-ui/docs/carbon-ds-reference/elements/color/tokens.md). | Định nghĩa `--layer-01/02/03`, `--field-01/02`, `--border-subtle/strong` trong CSS variables. Xử lý triệt để độ sâu cho các card/panel lồng nhau trong Dark Mode. |
+| **Contextual Layer Tokens** ✅ | Vay mượn từ [Color Tokens](file:///Users/tuan.tg/Documents/Tuan'sVault/obsidian-resources/03_Work/Projects/SkyTrack/designs/components/skytrack-ui/docs/carbon-ds-reference/elements/color/tokens.md), nhưng đã hiện thực hoá bằng tên semantic riêng. | **✅ ĐÃ TRIỂN KHAI** trong `src/index.css`: `--canvas` (L0), `--card` (L1), `--card-nested` (L2), `--popover` (overlay nổi) cùng `--border`, `--border-strong`, `--input` — xử lý triệt để độ sâu cho các card/panel lồng nhau trong Dark Mode. Chi tiết xem `docs/token-usage-guide.md` mục **"Surface layering (L0 -> L3)"**. Không còn đề xuất `--layer-01/02/03` hay `--field-01/02`. |
 | **Fixed Spatial Spacing** | Vay mượn [Spacing Scale](file:///Users/tuan.tg/Documents/Tuan'sVault/obsidian-resources/03_Work/Projects/SkyTrack/designs/components/skytrack-ui/docs/carbon-ds-reference/elements/spacing/overview.md). | Chuẩn hóa thang đo 8-point / mini-unit 4px (2px, 4px, 8px, 12px, 16px, 24px, 32px, 48px). Triệt tiêu việc dùng class Tailwind tự do không kiểm soát. |
 | **Productive Motion Curves** | Vay mượn [Motion Guidelines](file:///Users/tuan.tg/Documents/Tuan'sVault/obsidian-resources/03_Work/Projects/SkyTrack/designs/components/skytrack-ui/docs/carbon-ds-reference/elements/motion/overview.md). | Đặt thời lượng 150ms–200ms với easing curve `cubic-bezier(0.2, 0, 0.38, 0.9)`. Tránh hiệu ứng chuyển động chậm chạp làm trễ thao tác giám sát bay. |
 | **Z-Index Token Hierarchy** | Bê nguyên quy tắc phân tầng z-index 5 cấp. | Chia tách: Canvas Map (z-0) -> Docked Panels (z-10) -> Sticky Header (z-20) -> Floating HUD / Popovers (z-30) -> Modal / Dialogs (z-40) -> Toasts (z-50). |

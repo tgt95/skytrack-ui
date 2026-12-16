@@ -58,7 +58,7 @@ export const HOME_VIEWS = [VIEWS[1], VIEWS[2], VIEWS[4], VIEWS[5], VIEWS[6], VIE
 
 export type View = (typeof VIEWS)[number][0]
 export type Audience = 'designer' | 'developer'
-export type FoundationPage = 'tokens' | 'color'
+export type FoundationPage = 'tokens' | 'color' | 'typography'
 export type FoundationTokensTab = 'overview' | 'all-tokens'
 
 export function pathForFoundationPage(page: FoundationPage): string {
@@ -144,7 +144,9 @@ export function readCompositionsPageFromUrl(): boolean {
 
 export function readFoundationPageFromUrl(): FoundationPage {
   const path = currentRoutePath()
-  return path === '/foundations/color' ? 'color' : 'tokens'
+  if (path === '/foundations/color') return 'color'
+  if (path === '/foundations/typography') return 'typography'
+  return 'tokens'
 }
 
 export function readFoundationTokensTabFromUrl(): FoundationTokensTab {
