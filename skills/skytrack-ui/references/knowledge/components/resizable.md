@@ -2,7 +2,7 @@
 
 > Accessible panel groups let people adjust how much space related work areas receive.
 
-- Package version: `0.1.5`
+- Package version: `0.1.7`
 - Public export: `skytrack-ui/resizable`
 - Implementation: [`src/components/ui/resizable.tsx`](../../../../../src/components/ui/resizable.tsx)
 - Public type declaration: `ResizableHandleProps` in the linked source; package declarations are emitted by `npm run build:lib`.
@@ -70,6 +70,7 @@ Panels and handles must be direct children of the group in alternating order. A 
 - `defaultSize`, `minSize`, and `maxSize` accept pixel numbers or CSS unit strings. Use explicit units such as `'40%'` or `'320px'`.
 - `collapsible` and `collapsedSize` enable a panel to collapse within its configured constraints.
 - `disabled` prevents resizing. `withHandle` changes only the visible grip, not separator behavior.
+- The separator keeps its 1px layout line and uses a transparent 12px pointer target, appears above adjacent panels, and colors the line with the primary token on hover.
 
 The wrappers preserve the underlying `react-resizable-panels` props. Use its `onLayoutChanged` for a settled layout; `onLayoutChange` fires during resizing.
 
@@ -93,7 +94,7 @@ Provide a concrete group size with `style`; class-based height does not override
 
 ## Evidence and limits
 
-- Package/version checked: `0.1.5`.
+- Package/version checked: `0.1.7`.
 - Export: [`package.json`](../../../../../package.json) — `./resizable`.
 - Source, dependency types, and demo: [`resizable.tsx`](../../../../../src/components/ui/resizable.tsx), `react-resizable-panels@4.18.1`, and [`resizable.demo.tsx`](../../../../../src/demos/resizable.demo.tsx). Package declaration output is not verified because no library build was run.
 - Limits: this wrapper provides panel sizing, separator styling, and the optional visible grip. It does not choose responsive breakpoints or fallback navigation for consumers.
