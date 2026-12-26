@@ -2,7 +2,7 @@
 
 > A high-quality, unstyled React popover component that displays an accessible popup anchored to a button.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/popover`
 - Implementation: [`src/components/ui/popover.tsx`](../../../../../src/components/ui/popover.tsx)
 - Public type declaration: [`dist-lib/components/ui/popover.d.ts`](../../../../../dist-lib/components/ui/popover.d.ts)

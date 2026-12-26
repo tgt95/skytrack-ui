@@ -2,7 +2,7 @@
 
 > A component for toggling between related panels on the same page.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.9`
 - Public export: `skytrack-ui/tabs`
 - Implementation: [`src/components/ui/tabs.tsx`](../../../../../src/components/ui/tabs.tsx)
 - Public type declaration: [`dist-lib/components/ui/tabs.d.ts`](../../../../../dist-lib/components/ui/tabs.d.ts) (matches source version `0.1.5`)
@@ -78,7 +78,7 @@ Alias exports `TabsTrigger` (alias for `TabsTab`) and `TabsContent` (alias for `
 Supported variants:
 
 - `variant` on `TabsList`: `line` (border-bottom active line indicator), `filled` (segmented pill container), and `pill`.
-- `size`: `xs` (24px height), `sm` (32px), `default` (36px), and `lg` (40px).
+- `size`: `xs` (24px height), `sm` (32px), `default` (40px), and `lg` (48px).
 - `orientation`: `horizontal` (default) or `vertical`.
 - `width`: `hug` (default) or `full` (flex-1 evenly distributed tabs).
 - States: active tab, inactive tab, hover, focused, and `disabled`.
@@ -93,13 +93,13 @@ Follows the WAI-ARIA Tabs design pattern. The tablist has `role='tablist'`, tabs
 
 ## API & examples
 
-Import `Tabs`, `TabsList`, `TabsTab`, `TabsPanel`, and `TabsIndicator` from `skytrack-ui/tabs` or `@/components/ui/tabs`. Key root props: `value`, `defaultValue`, `onValueChange`, and `orientation`.
+Import `Tabs`, `TabsList`, `TabsTab`, `TabsPanel`, and `TabsIndicator` from `skytrack-ui/tabs` or `@/components/ui/tabs`. Root props include `value`, `defaultValue`, `onValueChange`, and `orientation`. `TabsList` also accepts `variant`, `width`, `size`, `indicatorSide`, `showIndicator`, and `indicatorClassName`.
 
 **Live demo variant:** `Animated panels`
 
 ## Evidence and limits
 
-- Package/version checked: `0.1.5`.
+- Package/version checked: `0.1.9`.
 - Export: [`package.json`](../../../../../package.json) — `./tabs`.
 - Source, public declarations, and closest demo: linked above.
 - Limits or unverified behavior: When using `TabsList variant='line'`, the active indicator automatically tracks position; avoid mixing fixed manual padding on individual tab children that could misalign the indicator bounding box.

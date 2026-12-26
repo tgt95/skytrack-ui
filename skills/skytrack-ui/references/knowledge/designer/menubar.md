@@ -2,7 +2,7 @@
 
 > A row of top-level menus for related application commands.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/menubar`
 - Implementation: [`src/components/ui/menubar.tsx`](../../../../../src/components/ui/menubar.tsx)
 - Public type declaration: [`dist-lib/components/ui/menubar.d.ts`](../../../../../dist-lib/components/ui/menubar.d.ts)

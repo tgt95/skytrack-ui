@@ -2,7 +2,7 @@
 
 > A focused overlay for a short task, decision, or related details.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/dialog`
 - Implementation: [`src/components/ui/dialog.tsx`](../../../../../src/components/ui/dialog.tsx)
 - Public type declaration: [`dist-lib/components/ui/dialog.d.ts`](../../../../../dist-lib/components/ui/dialog.d.ts)

@@ -2,7 +2,7 @@
 
 > A compact group of related choices or view controls.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/toggle-group`
 - Implementation: [`src/components/ui/toggle-group.tsx`](../../../../../src/components/ui/toggle-group.tsx)
 - Public type declaration: [`dist-lib/components/ui/toggle-group.d.ts`](../../../../../dist-lib/components/ui/toggle-group.d.ts)

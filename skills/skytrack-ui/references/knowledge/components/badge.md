@@ -2,7 +2,7 @@
 
 > A small count, dot or status indicator. Anchor it to a child, or render it standalone as a plain status pill.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.9`
 - Public export: `skytrack-ui/badge`
 - Implementation: [`src/components/ui/badge.tsx`](../../../../../src/components/ui/badge.tsx)
 - Public type declaration: [`dist-lib/components/ui/badge.d.ts`](../../../../../dist-lib/components/ui/badge.d.ts)
@@ -47,7 +47,7 @@ Do not use Badge as an interactive button or clickable filter chip; for clickabl
 **Anchored mode:**
 
 ```text
-<Badge variant='default|secondary|outline|destructive' count={5}>
+<Badge status='error' count={5}>
   <TargetElement /> (e.g. <Button /> or <Avatar />)
 </Badge>
 ```
@@ -55,9 +55,7 @@ Do not use Badge as an interactive button or clickable filter chip; for clickabl
 **Standalone pill:**
 
 ```text
-<Badge variant='default|secondary|outline|destructive'>
-  Label
-</Badge>
+<Badge status='success' variant='subtle' count='Ready' />
 ```
 
 Render in one of two modes:
@@ -117,16 +115,31 @@ Import `Badge` and `badgeVariants` from `skytrack-ui/badge` (or `@/components/ui
 | `count`         | `ReactNode`                                                                                  | `undefined` | Numeric or text value to display              |
 | `maxCount`      | `number`                                                                                     | `99`        | Maximum number before displaying `+` overflow |
 | `dot`           | `boolean`                                                                                    | `false`     | Render as a small dot instead of count        |
-| `status`        | `'default' \| 'success' \| 'processing' \| 'secondary' \| 'error' \| 'warning' \| 'outline'` | `'default'` | Semantic coloration                           |
+| `status`        | `'default' \| 'success' \| 'warning' \| 'error' \| 'info' \| 'processing'`                | `'default'` | Semantic coloration                           |
+| `variant`       | `'default' \| 'outline' \| 'subtle'`                                                        | `undefined` | Solid, bordered, or tinted treatment           |
 | `size`          | `'default' \| 'sm'`                                                                          | `'default'` | Height and text size scale                    |
+| `children`      | `ReactNode`                                                                                  | `undefined` | Anchored target, or standalone label with `variant` |
 | `showZero`      | `boolean`                                                                                    | `false`     | Display badge when count is zero              |
 | `animationPing` | `boolean`                                                                                    | `false`     | Ping animation for live updates               |
 
 **Live demo variant:** `Sizes`
 
+## Demo variants
+
+| Variant | What it shows |
+| --- | --- |
+| `Basic` | Anchored error count |
+| `Overflow` | Count capped with `maxCount` |
+| `Dot` | Anchored status dot |
+| `ShowZero` | Zero count shown and hidden |
+| `Status` | Status colors and outline treatment |
+| `Standalone` | Inline count and dot badges |
+| `Subtle` | Tinted status pills |
+| `Sizes` | Compact and default sizes |
+
 ## Evidence and limits
 
-- Package/version checked: `0.1.5`.
+- Package/version checked: `0.1.9`.
 - Export: [`package.json`](../../../../../package.json) — `./badge`.
 - Source, public declarations, and closest demo: linked above.
 - Limits or unverified behavior: When `children` are passed, `className` applies to the internal pill span, not the anchor wrapper.

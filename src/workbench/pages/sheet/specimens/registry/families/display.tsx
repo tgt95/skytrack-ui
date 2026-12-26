@@ -1,5 +1,21 @@
 import type { ControlSize } from '@/lib/control-sizes'
+import {
+  Statistic,
+  StatisticLabel,
+  StatisticValue,
+  type StatisticSize,
+  type StatisticOrientation
+} from '@/components/ui/statistic'
 import type { DataTableSize } from '@/components/ui/data-table'
+import {
+  DataList,
+  DataListItem,
+  DataListLabel,
+  DataListValue,
+  type DataListAlign,
+  type DataListOrientation,
+  type DataListSize
+} from '@/components/ui/data-list'
 import { DatePicker } from '@/components/ui/date-picker'
 import type { ProgressStepStatus } from '@/components/ui/progress-indicator'
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
@@ -30,6 +46,18 @@ import {
 import * as React from 'react'
 
 export const displaySpecimens: Record<string, ComponentSpecimens> = {
+  statistic: {
+    size: (value) => <StatisticSpecimen size={value as StatisticSize} />,
+    orientation: (value) => <StatisticSpecimen orientation={value as StatisticOrientation} />,
+    states: (state) => <StatisticSpecimen state={state} />
+  },
+  'data-list': {
+    size: (value) => <DataListSpecimen size={value as DataListSize} />,
+    orientation: (value) => <DataListSpecimen orientation={value as DataListOrientation} />,
+    align: (value) => <DataListSpecimen align={value as DataListAlign} />,
+    'label width': (value) => <DataListSpecimen labelWidth={value === 'fixed'} />,
+    states: () => <DataListSpecimen />
+  },
   skeleton: {
     states: (state) => (
       <div className='flex w-56 flex-col gap-2'>
@@ -153,11 +181,76 @@ export const displaySpecimens: Record<string, ComponentSpecimens> = {
   }
 }
 
+function StatisticSpecimen({
+  size = 'default',
+  orientation = 'vertical',
+  state
+}: {
+  size?: StatisticSize
+  orientation?: StatisticOrientation
+  state?: string
+}) {
+  return (
+    <Statistic size={size} orientation={orientation} className='max-w-full'>
+      <StatisticLabel>Active users</StatisticLabel>
+      <StatisticValue
+        value={state === 'missing' ? null : state === 'zero' ? 0 : 112893}
+        loading={state === 'loading'}
+      />
+    </Statistic>
+  )
+}
+
+function DataListSpecimen({
+  size = 'default',
+  orientation = 'horizontal',
+  align = 'start',
+  labelWidth = false
+}: {
+  size?: DataListSize
+  orientation?: DataListOrientation
+  align?: DataListAlign
+  labelWidth?: boolean
+}) {
+  return (
+    <DataList size={size} orientation={orientation} labelWidth={labelWidth ? '5rem' : undefined} className='w-64'>
+      <DataListItem align={align}>
+        <DataListLabel leading={<span aria-hidden='true'>↳</span>} trailing={<span>:</span>}>
+          Name
+        </DataListLabel>
+        <DataListValue
+          leading={<span aria-hidden='true'>•</span>}
+          trailing={<span>record</span>}
+          description='Primary record name'
+        >
+          North Ridge
+        </DataListValue>
+      </DataListItem>
+      <DataListItem align={align}>
+        <DataListLabel>ID</DataListLabel>
+        <DataListValue>SK-8R4</DataListValue>
+      </DataListItem>
+      <DataListItem align={align}>
+        <DataListLabel>Status</DataListLabel>
+        <DataListValue>Review</DataListValue>
+      </DataListItem>
+    </DataList>
+  )
+}
+
 export function renderConfiguredDisplaySpecimen(
   specId: string,
   settings: SpecimenSettings
 ): React.ReactNode | undefined {
   switch (specId) {
+    case 'statistic':
+      return (
+        <StatisticSpecimen
+          size={setting(settings, 'size', 'default') as StatisticSize}
+          orientation={setting(settings, 'orientation', 'vertical') as StatisticOrientation}
+          state={setting(settings, 'state', 'value')}
+        />
+      )
     case 'calendar':
       return <CalendarSpecimen />
     case 'date-picker':
@@ -187,6 +280,15 @@ export function renderConfiguredDisplaySpecimen(
         <DataTableSpecimen
           size={setting(settings, 'size', 'md') as DataTableSize}
           selection={setting(settings, 'selection', 'none')}
+        />
+      )
+    case 'data-list':
+      return (
+        <DataListSpecimen
+          size={setting(settings, 'size', 'default') as DataListSize}
+          orientation={setting(settings, 'orientation', 'horizontal') as DataListOrientation}
+          align={setting(settings, 'align', 'start') as DataListAlign}
+          labelWidth={setting(settings, 'label width', 'auto') === 'fixed'}
         />
       )
     case 'progress-indicator':

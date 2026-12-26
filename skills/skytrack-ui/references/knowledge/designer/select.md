@@ -2,7 +2,7 @@
 
 > A field for choosing one or more values from a predefined list.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/select`
 - Implementation: [`src/components/ui/select.tsx`](../../../../../src/components/ui/select.tsx)
 - Public type declaration: [`dist-lib/components/ui/select.d.ts`](../../../../../dist-lib/components/ui/select.d.ts)

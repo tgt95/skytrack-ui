@@ -2,7 +2,7 @@
 
 > A high-quality, unstyled React toggle group component that provides shared state to a series of toggle buttons.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/toggle-group`
 - Implementation: [`src/components/ui/toggle-group.tsx`](../../../../../src/components/ui/toggle-group.tsx)
 - Public type declaration: [`dist-lib/components/ui/toggle-group.d.ts`](../../../../../dist-lib/components/ui/toggle-group.d.ts) (matches source version `0.1.5`)
@@ -75,7 +75,7 @@ The minimal valid composition requires a `ToggleGroup` enclosing two or more `To
 Supported variants:
 
 - `variant`: `default` (ghost buttons), `outline` (unified outer border with internal dividers), `segmented` (filled Tabs-like container with a surfaced selected item), and `brand`.
-- `size`: Inherited by all child toggles (`xs`, `sm`, `default`, `lg`, or `icon` variants).
+- `size`: Inherited by all child toggles (`xs`, `sm`, `default`, `lg`, `icon`, `icon-xs`, `icon-sm`, or `icon-lg`). Standard heights are 24px, 32px, 40px, and 48px.
 - For `segmented`, `xs`, `sm`, `default`, and `lg` follow the filled Tabs group height and item padding scale.
 - Selection modes: single-select (mutually exclusive) or multi-select (`multiple={true}`).
 - `orientation`: `horizontal` (row) or `vertical` (column).

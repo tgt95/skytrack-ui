@@ -2,7 +2,7 @@
 
 > A confirmation dialog for decisions with serious or difficult-to-reverse consequences.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/alert-dialog`
 - Implementation: [`src/components/ui/alert-dialog.tsx`](../../../../../src/components/ui/alert-dialog.tsx)
 - Public type declaration: [`dist-lib/components/ui/alert-dialog.d.ts`](../../../../../dist-lib/components/ui/alert-dialog.d.ts)

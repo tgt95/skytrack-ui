@@ -2,7 +2,7 @@
 
 > A date selection control composed from Popover and Calendar.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/date-picker`
 - Implementation: [`src/components/ui/date-picker.tsx`](../../../../../src/components/ui/date-picker.tsx)
 - Public type declaration: generated declaration `dist-lib/components/ui/date-picker.d.ts` is absent in this checkout; source type declarations are exported in [`src/components/ui/date-picker.tsx`](../../../../../src/components/ui/date-picker.tsx).

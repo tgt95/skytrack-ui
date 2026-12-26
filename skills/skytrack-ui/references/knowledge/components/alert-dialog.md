@@ -2,7 +2,7 @@
 
 > A high-quality, unstyled React alert dialog component that requires a user response to proceed.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/alert-dialog`
 - Implementation: [`src/components/ui/alert-dialog.tsx`](../../../../../src/components/ui/alert-dialog.tsx)
 - Public type declaration: [`dist-lib/components/ui/alert-dialog.d.ts`](../../../../../dist-lib/components/ui/alert-dialog.d.ts)

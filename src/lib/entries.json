@@ -182,6 +182,10 @@
       "ContextMenuSubmenuTrigger",
       "ContextMenuTrigger",
       "contextMenuItemVariants",
+      "DataList",
+      "DataListItem",
+      "DataListLabel",
+      "DataListValue",
       "DataTable",
       "DatePicker",
       "DateRangePicker",
@@ -405,6 +409,10 @@
       "SplitButton",
       "SplitButtonAction",
       "SplitButtonTrigger",
+      "Statistic",
+      "StatisticCountdown",
+      "StatisticLabel",
+      "StatisticValue",
       "Switch",
       "SwitchThumb",
       "switchThumbVariants",
@@ -504,6 +512,13 @@
       "ColorSwatchProps",
       "ComboboxRootProps",
       "ContextMenuItemVariantProps",
+      "DataListAlign",
+      "DataListItemProps",
+      "DataListLabelProps",
+      "DataListOrientation",
+      "DataListProps",
+      "DataListSize",
+      "DataListValueProps",
       "DataTableColumnDef",
       "DataTableExpandedRowProps",
       "DataTableProps",
@@ -567,6 +582,12 @@
       "SplitButtonSize",
       "SplitButtonTriggerProps",
       "SplitButtonVariant",
+      "StatisticCountdownProps",
+      "StatisticLabelProps",
+      "StatisticOrientation",
+      "StatisticProps",
+      "StatisticSize",
+      "StatisticValueProps",
       "TabsIndicatorVariantProps",
       "TabsListVariantProps",
       "TabsTabVariantProps",
@@ -899,6 +920,19 @@
       ],
       "types": ["ContextMenuItemVariantProps"],
       "prefix": "ContextMenu"
+    },
+    "./data-list": {
+      "values": ["DataList", "DataListItem", "DataListLabel", "DataListValue"],
+      "types": [
+        "DataListAlign",
+        "DataListItemProps",
+        "DataListLabelProps",
+        "DataListOrientation",
+        "DataListProps",
+        "DataListSize",
+        "DataListValueProps"
+      ],
+      "prefix": "DataList"
     },
     "./data-table": {
       "values": ["DataTable"],
@@ -1301,6 +1335,18 @@
         "SplitButtonVariant"
       ],
       "prefix": "SplitButton"
+    },
+    "./statistic": {
+      "values": ["Statistic", "StatisticCountdown", "StatisticLabel", "StatisticValue"],
+      "types": [
+        "StatisticCountdownProps",
+        "StatisticLabelProps",
+        "StatisticOrientation",
+        "StatisticProps",
+        "StatisticSize",
+        "StatisticValueProps"
+      ],
+      "prefix": "Statistic"
     },
     "./switch": {
       "values": ["Switch", "SwitchThumb", "switchThumbVariants", "switchVariants"],

@@ -112,7 +112,7 @@ function PopoverClose({ className, ...props }: React.ComponentProps<typeof BaseP
     <BasePopover.Close
       data-slot='popover-close'
       className={cn(
-        'absolute top-2 right-2 inline-flex size-6 cursor-pointer items-center justify-center rounded-(--radius) text-muted-foreground transition-colors',
+        'inline-flex size-6 cursor-pointer items-center justify-center rounded-(--radius) text-muted-foreground transition-colors',
         'hover:bg-accent hover:text-accent-foreground',
         'disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50',
         focusRing,

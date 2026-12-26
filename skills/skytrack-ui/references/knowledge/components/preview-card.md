@@ -2,7 +2,7 @@
 
 > A high-quality, unstyled React preview card component for a link that shows a destination preview without interrupting keyboard or screen reader navigation.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/preview-card`
 - Implementation: [`src/components/ui/preview-card.tsx`](../../../../../src/components/ui/preview-card.tsx)
 - Public type declaration: [`dist-lib/components/ui/preview-card.d.ts`](../../../../../dist-lib/components/ui/preview-card.d.ts)

@@ -2,7 +2,7 @@
 
 > A high-quality, unstyled React progress bar component that displays the status of a task that takes a long time.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/progress`
 - Implementation: [`src/components/ui/progress.tsx`](../../../../../src/components/ui/progress.tsx)
 - Public type declaration: [`dist-lib/components/ui/progress.d.ts`](../../../../../dist-lib/components/ui/progress.d.ts)

@@ -2,7 +2,7 @@
 
 > A way to change a value in place while keeping it within its surrounding context.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/inline-edit`
 - Implementation: [`src/components/ui/inline-edit.tsx`](../../../../../src/components/ui/inline-edit.tsx)
 - Public type declaration: [`dist-lib/components/ui/inline-edit.d.ts`](../../../../../dist-lib/components/ui/inline-edit.d.ts)

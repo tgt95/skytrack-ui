@@ -2,7 +2,7 @@
 
 > A persistent area for primary navigation or contextual details.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/sidebar`
 - Implementation: [`src/components/ui/sidebar.tsx`](../../../../../src/components/ui/sidebar.tsx)
 - Public type declaration: Target `./dist-lib/components/ui/sidebar.d.ts` declared in [`package.json`](../../../../../package.json) is absent; exported types verified in [`src/components/ui/sidebar.tsx`](../../../../../src/components/ui/sidebar.tsx).

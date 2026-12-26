@@ -2,7 +2,7 @@
 
 > A path that shows where a page sits in a hierarchy and supports moving to a parent level.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/breadcrumb`
 - Implementation: [`src/components/ui/breadcrumb.tsx`](../../../../../src/components/ui/breadcrumb.tsx)
 - Public type declaration: [`dist-lib/components/ui/breadcrumb.d.ts`](../../../../../dist-lib/components/ui/breadcrumb.d.ts)

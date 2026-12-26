@@ -2,7 +2,7 @@
 
 > A single-line field for entering or searching text.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/input`
 - Implementation: [`src/components/ui/input.tsx`](../../../../../src/components/ui/input.tsx)
 - Public type declaration: [`dist-lib/components/ui/input.d.ts`](../../../../../dist-lib/components/ui/input.d.ts)

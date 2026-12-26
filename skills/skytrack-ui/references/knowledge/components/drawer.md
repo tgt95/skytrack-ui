@@ -2,7 +2,7 @@
 
 > A high-quality, unstyled React drawer component with swipe-to-dismiss gestures.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/drawer`
 - Implementation: [`src/components/ui/drawer.tsx`](../../../../../src/components/ui/drawer.tsx)
 - Public type declaration: [`dist-lib/components/ui/drawer.d.ts`](../../../../../dist-lib/components/ui/drawer.d.ts)

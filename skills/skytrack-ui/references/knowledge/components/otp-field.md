@@ -2,7 +2,7 @@
 
 > A one-time-passcode input split into individual character slots.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/otp-field`
 - Implementation: [`src/components/ui/otp-field.tsx`](../../../../../src/components/ui/otp-field.tsx)
 - Public type declaration: [`dist-lib/components/ui/otp-field.d.ts`](../../../../../dist-lib/components/ui/otp-field.d.ts) (matches source version `0.1.5`)

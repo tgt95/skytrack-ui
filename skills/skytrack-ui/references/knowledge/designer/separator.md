@@ -2,7 +2,7 @@
 
 > A visual divider that distinguishes related content groups.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/separator`
 - Implementation: [`src/components/ui/separator.tsx`](../../../../../src/components/ui/separator.tsx)
 - Public type declaration: [`dist-lib/components/ui/separator.d.ts`](../../../../../dist-lib/components/ui/separator.d.ts)

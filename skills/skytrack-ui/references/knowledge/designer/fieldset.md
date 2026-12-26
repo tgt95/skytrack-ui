@@ -2,7 +2,7 @@
 
 > A group of related form choices under one clear heading.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/fieldset`
 - Implementation: [`src/components/ui/fieldset.tsx`](../../../../../src/components/ui/fieldset.tsx)
 - Public type declaration: [`dist-lib/components/ui/fieldset.d.ts`](../../../../../dist-lib/components/ui/fieldset.d.ts)

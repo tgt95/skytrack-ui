@@ -2,7 +2,7 @@
 
 > A button that can be rendered as another tag or focusable when disabled.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/button`
 - Implementation: [`src/components/ui/button.tsx`](../../../../../src/components/ui/button.tsx)
 - Public type declaration: [`dist-lib/components/ui/button.d.ts`](../../../../../dist-lib/components/ui/button.d.ts)
@@ -74,10 +74,10 @@ The `variant` prop controls appearance via `buttonVariants`:
 
 The `size` prop governs scale via shared `CONTROL_SIZE_CLASSES`:
 
-- `default`: Standard 36px control height (`h-9 px-4 py-2`).
+- `default`: Standard 40px control height (`h-10`).
 - `xs` / `sm`: Compact heights (24px and 32px) for high-density tables and toolbars.
-- `lg`: Prominent 40px height for primary landing actions.
-- `icon`, `icon-xs`, `icon-sm`, `icon-lg`: Square aspect-ratio variants for icon-only controls.
+- `lg`: Prominent 48px height (`h-12`) for primary landing actions.
+- `icon`, `icon-xs`, `icon-sm`, `icon-lg`: Square icon controls at 40px, 24px, 32px, and 48px.
 
 **Live demo variant:** `Disabled`
 

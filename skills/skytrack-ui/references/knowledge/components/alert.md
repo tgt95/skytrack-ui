@@ -2,7 +2,7 @@
 
 > A callout for important information, feedback, and actions.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/alert`
 - Implementation: [`src/components/ui/alert.tsx`](../../../../../src/components/ui/alert.tsx)
 - Public type declaration: [`dist-lib/components/ui/alert.d.ts`](../../../../../dist-lib/components/ui/alert.d.ts)

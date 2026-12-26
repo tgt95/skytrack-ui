@@ -1,5 +1,11 @@
 # Shiny Text
 
+- Last checked against package version: `0.1.9`
+- Public export: `skytrack-ui/shiny-text`
+- Implementation: [`src/components/ui/shiny-text.tsx`](../../../../../src/components/ui/shiny-text.tsx)
+- Showcase demo id: `shiny-text`
+- Closest demo: [`src/demos/shiny-text.demo.tsx`](../../../../../src/demos/shiny-text.demo.tsx)
+
 ## Purpose
 
 `ShinyText` adds a moving light sheen to short display text. Use it sparingly for a focal phrase or decorative label; keep instructions, data values, and long body copy static and readable.
@@ -31,3 +37,11 @@ It renders an inline `<span>` and forwards standard span attributes. Reduced-mot
 ## Source
 
 Behavior reference: [React Bits Shiny Text](https://www.reactbits.dev/text-animations/shiny-text). This implementation uses Tailwind utilities for its gradient styling and the Web Animations API for the sweep.
+
+## Demo variants
+
+| Variant | What it shows |
+| --- | --- |
+| `Loop` | Repeating sheen |
+| `On hover` | Sheen triggered by pointer hover |
+| `On view` | Sheen triggered when visible |

@@ -2,7 +2,7 @@
 
 > An easily stylable checkbox component.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/checkbox`
 - Implementation: [`src/components/ui/checkbox.tsx`](../../../../../src/components/ui/checkbox.tsx)
 - Public type declaration: [`dist-lib/components/ui/checkbox.d.ts`](../../../../../dist-lib/components/ui/checkbox.d.ts) (matches source version `0.1.5`)

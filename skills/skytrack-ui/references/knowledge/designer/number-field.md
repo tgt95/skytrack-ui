@@ -2,7 +2,7 @@
 
 > A field for entering a number and adjusting it in controlled increments.
 
-- Package version: `0.1.6`
+- Last checked against package version: `0.1.6`
 - Public export: `skytrack-ui/number-field`
 - Implementation: [`src/components/ui/number-field.tsx`](../../../../../src/components/ui/number-field.tsx)
 - Public type declaration: [`dist-lib/components/ui/number-field.d.ts`](../../../../../dist-lib/components/ui/number-field.d.ts)

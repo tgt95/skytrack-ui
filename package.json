@@ -132,6 +132,16 @@
       "import": "./dist-lib/context-menu.js",
       "default": "./dist-lib/context-menu.js"
     },
+    "./statistic": {
+      "types": "./dist-lib/components/ui/statistic.d.ts",
+      "import": "./dist-lib/statistic.js",
+      "default": "./dist-lib/statistic.js"
+    },
+    "./data-list": {
+      "types": "./dist-lib/components/ui/data-list.d.ts",
+      "import": "./dist-lib/data-list.js",
+      "default": "./dist-lib/data-list.js"
+    },
     "./data-table": {
       "types": "./dist-lib/components/ui/data-table.d.ts",
       "import": "./dist-lib/data-table.js",

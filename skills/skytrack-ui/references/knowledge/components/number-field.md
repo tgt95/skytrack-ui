@@ -2,7 +2,7 @@
 
 > A numeric input with increment and decrement controls.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/number-field`
 - Implementation: [`src/components/ui/number-field.tsx`](../../../../../src/components/ui/number-field.tsx)
 - Public type declaration: [`dist-lib/components/ui/number-field.d.ts`](../../../../../dist-lib/components/ui/number-field.d.ts) (matches source version `0.1.5`)
@@ -78,7 +78,7 @@ The minimal valid composition includes `NumberField`, `NumberFieldGroup`, `Numbe
 
 Supported variants and options:
 
-- `size`: Available in `xs`, `sm`, `default`, and `lg` on `NumberFieldGroup` and `NumberFieldInput`.
+- `size`: Available in `xs`, `sm`, `default`, and `lg` on `NumberField`, `NumberFieldGroup`, `NumberFieldInput`, `NumberFieldDecrement`, and `NumberFieldIncrement`. The root size supplies the default to its child parts.
 - `layout`: `horizontal` (default) puts decrement and increment beside the input; `vertical` places increment above decrement in a right-side rail.
 - `showSteppers`: `true` (default) renders both stepper buttons; set to `false` to hide both and let the input fill the group width.
 - `disabled`: Disables input and stepper buttons.
@@ -96,7 +96,7 @@ Renders with `role='spinbutton'`, exposing `aria-valuenow`, `aria-valuemin`, and
 
 ## API & examples
 
-Import components from `skytrack-ui/number-field` or `@/components/ui/number-field`. Key root props: `value`, `defaultValue`, `onValueChange`, `min`, `max`, `step`, `largeStep`, `disabled`, and `readOnly`.
+Import components from `skytrack-ui/number-field` or `@/components/ui/number-field`. Key root props: `value`, `defaultValue`, `onValueChange`, `min`, `max`, `step`, `largeStep`, `size`, `disabled`, and `readOnly`.
 
 Set `showSteppers={false}` on `NumberFieldGroup` to render an input-only field. It hides both increment and decrement controls; the input expands to the group's width.
 

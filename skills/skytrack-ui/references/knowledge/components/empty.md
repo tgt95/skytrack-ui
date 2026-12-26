@@ -2,7 +2,7 @@
 
 > A placeholder for a region with no records, results, or content, with optional media and actions.
 
-- Package version: `0.1.6`
+- Last checked against package version: `0.1.6`
 - Public export: `skytrack-ui/empty`
 - Implementation: [`src/components/ui/empty.tsx`](../../../../../src/components/ui/empty.tsx)
 - Public type declaration: [`dist-lib/components/ui/empty.d.ts`](../../../../../dist-lib/components/ui/empty.d.ts)

@@ -1,7 +1,7 @@
 # Designer component guidance
 
 **Audience:** Product and UX designers creating digital products.
-**Coverage:** 61 component guides.
+**Coverage:** 76 designer guides.
 
 Use these guides to choose a component, place it in a clear information hierarchy, and design its states and content. The showcase opens on **Designer**; select **Developer** for implementation details.
 
@@ -48,6 +48,8 @@ When conducting page and layout reviews, verify that screens reflow cleanly down
 | Combobox           | [combobox.md](combobox.md)                     |
 | Command            | [command.md](command.md)                       |
 | Context Menu       | [context-menu.md](context-menu.md)             |
+| Data List          | [data-list.md](data-list.md)                   |
+| Statistic          | [statistic.md](statistic.md)                   |
 | Data Table         | [data-table.md](data-table.md)                 |
 | Date Picker        | [date-picker.md](date-picker.md)               |
 | Dialog             | [dialog.md](dialog.md)                         |

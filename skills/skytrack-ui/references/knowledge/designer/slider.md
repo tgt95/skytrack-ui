@@ -2,7 +2,7 @@
 
 > A control for adjusting an approximate value across a continuous range.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/slider`
 - Implementation: [`src/components/ui/slider.tsx`](../../../../../src/components/ui/slider.tsx)
 - Public type declaration: [`dist-lib/components/ui/slider.d.ts`](../../../../../dist-lib/components/ui/slider.d.ts)

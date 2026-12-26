@@ -2,7 +2,7 @@
 
 > A filterable select: an input with a list of predefined, selectable items.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/combobox`
 - Implementation: [`src/components/ui/combobox.tsx`](../../../../../src/components/ui/combobox.tsx)
 - Public type declaration: [`dist-lib/components/ui/combobox.d.ts`](../../../../../dist-lib/components/ui/combobox.d.ts) (matches source version `0.1.5`)
@@ -123,7 +123,7 @@ The smallest valid composition includes `Combobox`, `ComboboxInput`, `ComboboxPo
 
 Supported variants and configurations:
 
-- `size`: `xs` (24px), `sm` (32px), `default` (36px), and `lg` (40px) via `comboboxInputGroupVariants`.
+- `size`: `xs` (24px), `sm` (32px), `default` (40px), and `lg` (48px) on `ComboboxInputGroup` and `ComboboxTrigger`.
 - `shape`: `input` (standard single-line control) or `chips` (wrapping multi-select layout).
 - Selection modes: single-select or multi-select (`multiple={true}`).
 - States: open, closed, highlighted, disabled, and invalid.

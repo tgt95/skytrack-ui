@@ -79,7 +79,7 @@ and tracking unless a documented variant is specifically required. A visible con
 be human-readable; never expose a raw value such as `all` as the visible selection.
 Treat column visibility as an optional IA decision. Include show/hide columns only when the
 object's attributes, roles, and tasks show that people need to customize visible columns; the
-DataTable demo is a reference, not a checklist. In package version `0.1.5`, `renderColumnVisibility`
+DataTable demo is a reference, not a checklist. In the current source API, `renderColumnVisibility`
 replaces the built-in Columns control; return `null` to omit it, or omit the render prop to keep the
 default. Verify the installed version. Do not hide the internal control with consumer CSS or invent
 an API. If a supported slot cannot satisfy the IA, record the capability mismatch and use a different

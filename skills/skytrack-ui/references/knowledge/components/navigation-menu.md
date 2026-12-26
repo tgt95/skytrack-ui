@@ -2,7 +2,7 @@
 
 > A high-quality, unstyled React navigation menu component that displays a collection of links and menus for website navigation.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/navigation-menu`
 - Implementation: [`src/components/ui/navigation-menu.tsx`](../../../../../src/components/ui/navigation-menu.tsx)
 - Public type declaration: [`dist-lib/components/ui/navigation-menu.d.ts`](../../../../../dist-lib/components/ui/navigation-menu.d.ts)

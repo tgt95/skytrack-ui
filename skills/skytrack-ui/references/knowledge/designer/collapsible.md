@@ -2,7 +2,7 @@
 
 > A single expandable section for secondary information or settings.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/collapsible`
 - Implementation: [`src/components/ui/collapsible.tsx`](../../../../../src/components/ui/collapsible.tsx)
 - Public type declaration: [`dist-lib/components/ui/collapsible.d.ts`](../../../../../dist-lib/components/ui/collapsible.d.ts)

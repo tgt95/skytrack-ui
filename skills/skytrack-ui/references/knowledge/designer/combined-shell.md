@@ -2,7 +2,7 @@
 
 > Hybrid top-and-left shell separating macro strategic suite switcher from module-level tactical navigation.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Showcase demo id: `combined-shell`
 - Closest demo: [`src/demos/combined-shell.demo.tsx`](../../../../../src/demos/combined-shell.demo.tsx)
 - Pattern source: [`docs/enterprise_ui_shell_patterns.md`](../../../../../docs/enterprise_ui_shell_patterns.md)

@@ -2,7 +2,7 @@
 
 > Three-column master-detail layout enabling rapid triage, search, and deep inspection without page context loss.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Showcase demo id: `multi-pane-shell`
 - Closest demo: [`src/demos/multi-pane-shell.demo.tsx`](../../../../src/demos/multi-pane-shell.demo.tsx)
 - Pattern source: [`docs/enterprise_ui_shell_patterns.md`](../../../../docs/enterprise_ui_shell_patterns.md)

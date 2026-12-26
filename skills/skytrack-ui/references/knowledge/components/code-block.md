@@ -2,7 +2,7 @@
 
 > Present code, terminal output, or a diff in a readable, copyable block.
 
-- Package version: `0.1.6`
+- Last checked against package version: `0.1.6`
 - Public export: `skytrack-ui/code-block`
 - Implementation: [`src/components/ui/code-block.tsx`](../../../../../src/components/ui/code-block.tsx)
 - Public type declaration: generated target is `dist-lib/components/ui/code-block.d.ts`; it is not present until the library build runs. Source types are in the implementation above.

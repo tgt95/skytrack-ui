@@ -2,7 +2,7 @@
 
 > In-app tabbed workspace supporting intensive multitasking across multiple documents without state loss.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Showcase demo id: `multi-tab-shell`
 - Closest demo: [`src/demos/multi-tab-shell.demo.tsx`](../../../../src/demos/multi-tab-shell.demo.tsx)
 - Pattern source: [`docs/enterprise_ui_shell_patterns.md`](../../../../docs/enterprise_ui_shell_patterns.md)

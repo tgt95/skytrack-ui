@@ -2,7 +2,7 @@
 
 > A compact date field with a calendar for choosing a date.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/date-picker`
 - Implementation: [`src/components/ui/date-picker.tsx`](../../../../../src/components/ui/date-picker.tsx)
 - Public type declaration: Target `./dist-lib/components/ui/date-picker.d.ts` declared in [`package.json`](../../../../../package.json) is absent from this checkout; exported types verified in [`src/components/ui/date-picker.tsx`](../../../../../src/components/ui/date-picker.tsx).

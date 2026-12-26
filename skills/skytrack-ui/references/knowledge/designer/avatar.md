@@ -2,7 +2,7 @@
 
 > A visual cue for a person, with an image or short text fallback.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/avatar`
 - Implementation: [`src/components/ui/avatar.tsx`](../../../../../src/components/ui/avatar.tsx)
 - Public type declaration: [`dist-lib/components/ui/avatar.d.ts`](../../../../../dist-lib/components/ui/avatar.d.ts)

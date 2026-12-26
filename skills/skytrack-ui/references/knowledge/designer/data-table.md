@@ -2,7 +2,7 @@
 
 > A structured view for scanning, comparing, sorting, filtering, and acting on records.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/data-table`
 - Implementation: [`src/components/ui/data-table.tsx`](../../../../../src/components/ui/data-table.tsx)
 - Public type declaration: Target `./dist-lib/components/ui/data-table.d.ts` declared in [`package.json`](../../../../../package.json) is absent from this checkout; exported types verified in [`src/components/ui/data-table.tsx`](../../../../../src/components/ui/data-table.tsx).
@@ -45,8 +45,9 @@ Data tables typically occupy the primary content area within an analytical works
 Column visibility is optional. Add show/hide columns only when the objects, roles, and tasks show
 that people benefit from choosing which attributes remain visible. Treat the interactive demo as a
 reference for available behavior, not a required feature list for every product table.
-In package version `0.1.5`, `renderColumnVisibility` replaces the built-in control; return `null` to
-omit it. Omit the render prop to keep the default Columns menu.
+In the current source API, `renderColumnVisibility` replaces the built-in control; return `null` to
+omit it. Omit the render prop to keep the default Columns menu. Verify the installed package version
+before relying on this behavior.
 
 - **Cell alignment:** Left-align textual columns; right-align numerical values, timestamps, and currency for rapid vertical comparison. Center status badges and action menus.
 - **Sortable headers:** Keep the sort indicator after the header label for left-, center-, and right-aligned columns. Align the full label-and-indicator group with its column.

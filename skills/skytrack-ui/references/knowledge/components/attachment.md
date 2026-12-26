@@ -2,7 +2,7 @@
 
 > Show a file or image with metadata, upload state, and actions.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/attachment`
 - Implementation: [`src/components/ui/attachment.tsx`](../../../../../src/components/ui/attachment.tsx)
 - Public type declaration: [`dist-lib/components/ui/attachment.d.ts`](../../../../../dist-lib/components/ui/attachment.d.ts) (matches source version `0.1.5`)

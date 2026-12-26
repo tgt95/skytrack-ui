@@ -2,7 +2,7 @@
 
 > A set of related fields for entering, reviewing, and submitting information.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/form`
 - Implementation: [`src/components/ui/form.tsx`](../../../../../src/components/ui/form.tsx)
 - Public type declaration: [`dist-lib/components/ui/form.d.ts`](../../../../../dist-lib/components/ui/form.d.ts)

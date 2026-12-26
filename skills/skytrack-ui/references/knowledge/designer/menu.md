@@ -2,7 +2,7 @@
 
 > A list of related actions or choices opened from a trigger.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/menu`
 - Implementation: [`src/components/ui/menu.tsx`](../../../../../src/components/ui/menu.tsx)
 - Public type declaration: [`dist-lib/components/ui/menu.d.ts`](../../../../../dist-lib/components/ui/menu.d.ts)

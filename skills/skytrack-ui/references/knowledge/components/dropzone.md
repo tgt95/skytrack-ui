@@ -2,7 +2,7 @@
 
 > Choose files with the button or drag them into the drop area.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/dropzone`
 - Implementation: [`src/components/ui/dropzone.tsx`](../../../../../src/components/ui/dropzone.tsx)
 - Public type declaration: [`dist-lib/components/ui/dropzone.d.ts`](../../../../../dist-lib/components/ui/dropzone.d.ts) (matches source version `0.1.5`)

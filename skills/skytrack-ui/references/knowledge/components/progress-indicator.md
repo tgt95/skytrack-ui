@@ -2,7 +2,7 @@
 
 > A non-interactive-by-default ordered list of completed, current, and upcoming steps in a linear task.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public subpath: `skytrack-ui/progress-indicator`
 - Implementation and source types: [`src/components/ui/progress-indicator.tsx`](../../../../../src/components/ui/progress-indicator.tsx)
 - Showcase demo: [`src/demos/progress-indicator.demo.tsx`](../../../../../src/demos/progress-indicator.demo.tsx)

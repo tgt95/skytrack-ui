@@ -2,7 +2,7 @@
 
 > A group of related choices where people may select more than one option.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/checkbox-group`
 - Implementation: [`src/components/ui/checkbox-group.tsx`](../../../../../src/components/ui/checkbox-group.tsx)
 - Public type declaration: [`dist-lib/components/ui/checkbox-group.d.ts`](../../../../../dist-lib/components/ui/checkbox-group.d.ts)

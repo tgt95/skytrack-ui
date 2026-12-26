@@ -2,7 +2,7 @@
 
 > A separator element accessible to screen readers.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.9`
 - Public export: `skytrack-ui/separator`
 - Implementation: [`src/components/ui/separator.tsx`](../../../../../src/components/ui/separator.tsx)
 - Public type declaration: [`dist-lib/components/ui/separator.d.ts`](../../../../../dist-lib/components/ui/separator.d.ts)
@@ -62,7 +62,15 @@ The `orientation` prop governs the divider axis:
 - `horizontal` (default): Full-width 1px dividing line (`h-px w-full`).
 - `vertical`: 1px wide full-height line (`h-full w-px`). Frequently composed within flex rows to separate button groups or breadcrumbs.
 
+The optional `variant='section'` adds a thicker horizontal divider with a subtle shadow. Set
+`shadowPosition='top'` or `'bottom'` to choose the shadow edge. The section treatment applies only
+to horizontal separators; vertical separators keep the standard 1px line.
+
 **Live demo variant:** `Vertical`
+
+**Live demo variant:** `Section · top shadow`
+
+**Live demo variant:** `Section · bottom shadow`
 
 ## Accessibility
 
@@ -79,8 +87,10 @@ Import `Separator` from `skytrack-ui/separator` (or `@/components/ui/separator` 
 
 | Prop          | Type                         | Default        | Description              |
 | ------------- | ---------------------------- | -------------- | ------------------------ |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Axis of the divider line |
-| `className`   | `string`                     | `undefined`    | Utility class overrides  |
+| `orientation`   | `'horizontal' \| 'vertical'` | `'horizontal'` | Axis of the divider line |
+| `variant`       | `'default' \| 'section'`     | `'default'`    | Standard line or section divider |
+| `shadowPosition`| `'top' \| 'bottom'`          | `'top'`        | Shadow edge for the section divider |
+| `className`     | `string`                     | `undefined`    | Utility class overrides  |
 
 Tokens: Uses `--border` token for contrast against background surfaces.
 
@@ -88,7 +98,7 @@ Tokens: Uses `--border` token for contrast against background surfaces.
 
 ## Evidence and limits
 
-- Package/version checked: `0.1.5`.
+- Package/version checked: `0.1.9`.
 - Export: [`package.json`](../../../../../package.json) — `./separator`.
 - Source, public declarations, and closest demo: linked above.
 - Limits or unverified behavior: When using `orientation='vertical'` within flex layouts, ensure the parent container specifies a concrete height or `items-stretch` so the vertical separator occupies full height.

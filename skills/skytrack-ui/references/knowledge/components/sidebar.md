@@ -2,7 +2,7 @@
 
 > A composable, themeable navigation panel with offcanvas, icon and fixed desktop modes.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/sidebar`
 - Implementation: [`src/components/ui/sidebar.tsx`](../../../../../src/components/ui/sidebar.tsx)
 - Public type declaration: generated declaration `dist-lib/components/ui/sidebar.d.ts` is absent in this checkout; source type declarations are exported in [`src/components/ui/sidebar.tsx`](../../../../../src/components/ui/sidebar.tsx).

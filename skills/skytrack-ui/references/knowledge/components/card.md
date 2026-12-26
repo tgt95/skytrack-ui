@@ -28,7 +28,7 @@ Use Card to group a distinct content module, state, or independent action. Keep 
 
 `CardHeading` is a fixed 40px row with the title on the left and optional toolbar on the right. `CardDescription` sits below that row and clamps visually to one line. Use the full text in the DOM; do not rely on truncation to convey required information. `CardToolbar` keeps controls on one row and scrolls horizontally when needed. In an `lg` Card, descriptions use `text-base` and toolbar buttons render 40px high; `sm` and `md` descriptions use `text-sm`.
 
-`Card` spaces its direct children with `gap-4` by default. Treat those children as peer groups. When several details belong together, wrap them in one child container and use a smaller internal gap; keep the larger Card gap between the header and that group. See [Proximity and spacing hierarchy](../UI_RULES.md#proximity-and-spacing-hierarchy).
+`Card` spaces its direct children with `gap-4` by default. Treat those children as peer groups. When several details belong together, wrap them in one child container and use a smaller internal gap; keep the larger Card gap between the header and that group. See [Proximity and spacing hierarchy](../../UI_RULES.md#proximity-and-spacing-hierarchy).
 
 ## Sizes
 

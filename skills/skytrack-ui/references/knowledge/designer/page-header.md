@@ -2,7 +2,7 @@
 
 > A page heading that establishes context and groups page-level actions.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/page-header`
 - Implementation: [`src/components/ui/page-header.tsx`](../../../../../src/components/ui/page-header.tsx)
 - Public type declaration: Target `./dist-lib/components/ui/page-header.d.ts` declared in [`package.json`](../../../../../package.json) is absent; exported types verified in [`src/components/ui/page-header.tsx`](../../../../../src/components/ui/page-header.tsx).

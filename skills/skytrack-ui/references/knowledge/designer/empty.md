@@ -2,7 +2,7 @@
 
 > A placeholder that explains why a region has no content and what people can do next.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/empty`
 - Implementation: [`src/components/ui/empty.tsx`](../../../../../src/components/ui/empty.tsx)
 - Public type declaration: [`dist-lib/components/ui/empty.d.ts`](../../../../../dist-lib/components/ui/empty.d.ts)

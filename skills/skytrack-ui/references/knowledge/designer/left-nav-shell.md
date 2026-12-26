@@ -2,7 +2,7 @@
 
 > Fixed vertical left navigation optimized for deep enterprise CRM, ERP, and CMS hierarchies.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Showcase demo id: `left-nav-shell`
 - Closest demo: [`src/demos/left-nav-shell.demo.tsx`](../../../../../src/demos/left-nav-shell.demo.tsx)
 - Pattern source: [`docs/enterprise_ui_shell_patterns.md`](../../../../../docs/enterprise_ui_shell_patterns.md)

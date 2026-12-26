@@ -2,7 +2,7 @@
 
 > A control for changing a setting that takes effect immediately.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/switch`
 - Implementation: [`src/components/ui/switch.tsx`](../../../../../src/components/ui/switch.tsx)
 - Public type declaration: [`dist-lib/components/ui/switch.d.ts`](../../../../../dist-lib/components/ui/switch.d.ts)

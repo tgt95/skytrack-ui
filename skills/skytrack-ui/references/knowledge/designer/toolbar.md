@@ -2,7 +2,7 @@
 
 > A grouped set of controls for actions used together.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/toolbar`
 - Implementation: [`src/components/ui/toolbar.tsx`](../../../../../src/components/ui/toolbar.tsx)
 - Public type declaration: [`dist-lib/components/ui/toolbar.d.ts`](../../../../../dist-lib/components/ui/toolbar.d.ts)

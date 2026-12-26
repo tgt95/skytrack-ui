@@ -2,7 +2,7 @@
 
 > A visual indication that a task is underway and how much has completed.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/progress`
 - Implementation: [`src/components/ui/progress.tsx`](../../../../../src/components/ui/progress.tsx)
 - Public type declaration: [`dist-lib/components/ui/progress.d.ts`](../../../../../dist-lib/components/ui/progress.d.ts)

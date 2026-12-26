@@ -2,13 +2,15 @@
 
 Canonical, versioned guidance for each public SkyTrack UI component family. The package source, declarations, and current demo define supported API; this corpus explains usage and design intent. Never infer an unsupported part or prop from another library version.
 
-**Package version at inventory:** `0.1.6`
-**Public component families:** 64
+**Package version at inventory:** `0.1.9`
+**Public component families:** 70
 **Audience editions:** Designer · Developer
 **Developer showcase sheets:** Overview · Usage · Anatomy · Variants & states · Accessibility · API & examples
 **Designer showcase sheets:** Usage · Types · Behavior · Layout · Accessibility · Content (show only when applicable)
 
-Each Developer sheet pairs its written guidance and verified JSX snippet with a compiled, interactive example from the named demo variant. Designer sheets pair practical guidance with an interactive example and relevant official references. The showcase exposes 65 component entries using 65 source demo files; `calendar` reuses the standalone month grid from `date-picker`. The Pattern view separately catalogs 26 workflow patterns. See [`components/_template.md`](components/_template.md) for the Developer page contract.
+Each Developer sheet pairs its written guidance and JSX snippet with an interactive example from the named demo variant. Designer sheets pair practical guidance with an interactive example and relevant official references. The workbench discovers 78 demo entries from 78 source demo files: 70 component demos and 8 shell or composition demos. The Pattern view separately catalogs 26 workflow patterns. See [`components/_template.md`](components/_template.md) for the Developer page contract.
+
+Per-page package versions record the last version checked. Always verify API support against the current installed package before implementation.
 
 The showcase opens in the Designer edition for product/UX designers and provides a filled audience tab in the top-right header. The existing Developer edition remains available with its original six tabs. Designer pages are indexed separately in [`designer/README.md`](designer/README.md), with component-specific JSX examples in applicable Do/Don't guidance.
 
@@ -32,6 +34,8 @@ discovery, while installed exports, types, and source decide API support.
 The showcase Pattern view contains a separate catalog of 26 reusable workflow patterns: 17 Core topics and 9 Community entries. Use [`PATTERN_ROUTING.md`](PATTERN_ROUTING.md) to find the relevant skill guide under [`patterns/`](patterns/README.md). Each guide includes decision guidance, implementation notes, demo scenarios, source status, and provenance links. Pattern guidance and its `components` list route decisions; verify component APIs through this component index and the installed package.
 
 ## Component composition recipes
+
+Statistic: [Developer guide](components/statistic.md), [Designer guide](designer/statistic.md), source `src/components/ui/statistic.tsx`, demo `src/demos/statistic.demo.tsx`, public export `skytrack-ui/statistic`.
 
 Use [`SAMPLE_ROUTING.md`](SAMPLE_ROUTING.md) for curated JSX recipes grouped by their primary component. Recipes capture component composition and visual variants; they do not replace current API/type/demo verification. The DataTable recipes are stored as tracked artifacts under [`examples/compositions/data-table/`](../../../../examples/compositions/data-table/).
 
@@ -65,6 +69,7 @@ Types are checked against the `types` target in `package.json`. Link to generate
 | `skytrack-ui/combobox`           | [`combobox.md`](components/combobox.md)                     | [`combobox.tsx`](../../../../src/components/ui/combobox.tsx)                     | [`combobox.demo.tsx`](../../../../src/demos/combobox.demo.tsx)                     | REVIEWED |
 | `skytrack-ui/command`            | [`command.md`](components/command.md)                       | [`command.tsx`](../../../../src/components/ui/command.tsx)                       | [`command.demo.tsx`](../../../../src/demos/command.demo.tsx)                       | REVIEWED |
 | `skytrack-ui/context-menu`       | [`context-menu.md`](components/context-menu.md)             | [`context-menu.tsx`](../../../../src/components/ui/context-menu.tsx)             | [`context-menu.demo.tsx`](../../../../src/demos/context-menu.demo.tsx)             | REVIEWED |
+| `skytrack-ui/data-list`          | [`data-list.md`](components/data-list.md)                   | [`data-list.tsx`](../../../../src/components/ui/data-list.tsx)                   | [`data-list.demo.tsx`](../../../../src/demos/data-list.demo.tsx)                   | ADDED    |
 | `skytrack-ui/data-table`         | [`data-table.md`](components/data-table.md)                 | [`data-table.tsx`](../../../../src/components/ui/data-table.tsx)                 | [`data-table.demo.tsx`](../../../../src/demos/data-table.demo.tsx)                 | REVIEWED |
 | `skytrack-ui/date-picker`        | [`date-picker.md`](components/date-picker.md)               | [`date-picker.tsx`](../../../../src/components/ui/date-picker.tsx)               | [`date-picker.demo.tsx`](../../../../src/demos/date-picker.demo.tsx)               | REVIEWED |
 | `skytrack-ui/dialog`             | [`dialog.md`](components/dialog.md)                         | [`dialog.tsx`](../../../../src/components/ui/dialog.tsx)                         | [`dialog.demo.tsx`](../../../../src/demos/dialog.demo.tsx)                         | REVIEWED |

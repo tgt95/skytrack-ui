@@ -2,7 +2,7 @@
 
 > A high-quality, unstyled React switch component that indicates whether a setting is on or off.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/switch`
 - Implementation: [`src/components/ui/switch.tsx`](../../../../../src/components/ui/switch.tsx)
 - Public type declaration: [`dist-lib/components/ui/switch.d.ts`](../../../../../dist-lib/components/ui/switch.d.ts) (matches source version `0.1.5`)

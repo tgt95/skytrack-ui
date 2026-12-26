@@ -2,7 +2,7 @@
 
 > A bounded region for content that needs its own scrolling.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/scroll-area`
 - Implementation: [`src/components/ui/scroll-area.tsx`](../../../../../src/components/ui/scroll-area.tsx)
 - Public type declaration: [`dist-lib/components/ui/scroll-area.d.ts`](../../../../../dist-lib/components/ui/scroll-area.d.ts)

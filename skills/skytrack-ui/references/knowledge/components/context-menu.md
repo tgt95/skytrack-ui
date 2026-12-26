@@ -2,7 +2,7 @@
 
 > A high-quality, unstyled React context menu component that appears at the pointer on right click or long press.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/context-menu`
 - Implementation: [`src/components/ui/context-menu.tsx`](../../../../../src/components/ui/context-menu.tsx)
 - Public type declaration: [`dist-lib/components/ui/context-menu.d.ts`](../../../../../dist-lib/components/ui/context-menu.d.ts)

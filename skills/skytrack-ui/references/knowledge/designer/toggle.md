@@ -2,7 +2,7 @@
 
 > A two-state control for turning an optional view or mode on and off.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/toggle`
 - Implementation: [`src/components/ui/toggle.tsx`](../../../../../src/components/ui/toggle.tsx)
 - Public type declaration: [`dist-lib/components/ui/toggle.d.ts`](../../../../../dist-lib/components/ui/toggle.d.ts)

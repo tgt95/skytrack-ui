@@ -2,7 +2,7 @@
 
 > A searchable selection field for choosing one or more items from a list.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/combobox`
 - Implementation: [`src/components/ui/combobox.tsx`](../../../../../src/components/ui/combobox.tsx)
 - Public type declaration: [`dist-lib/components/ui/combobox.d.ts`](../../../../../dist-lib/components/ui/combobox.d.ts)

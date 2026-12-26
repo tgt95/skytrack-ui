@@ -2,7 +2,7 @@
 
 > A color value control composed from Popover, Slider and Input.
 
-- Package version: `0.1.6`
+- Last checked against package version: `0.1.6`
 - Public export: `skytrack-ui/color-picker`
 - Implementation: [`src/components/ui/color-picker.tsx`](../../../../../src/components/ui/color-picker.tsx)
 - Public type declaration: generated declaration `dist-lib/components/ui/color-picker.d.ts` is produced from source by the package build; source types are exported in [`src/components/ui/color-picker.tsx`](../../../../../src/components/ui/color-picker.tsx).

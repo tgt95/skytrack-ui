@@ -2,7 +2,7 @@
 
 > An input that suggests options as you type.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/autocomplete`
 - Implementation: [`src/components/ui/autocomplete.tsx`](../../../../../src/components/ui/autocomplete.tsx)
 - Public type declaration: [`dist-lib/components/ui/autocomplete.d.ts`](../../../../../dist-lib/components/ui/autocomplete.d.ts) (matches source version `0.1.5`)
@@ -114,7 +114,7 @@ The smallest valid composition requires `Autocomplete`, `AutocompleteInput`, `Au
 
 Supported variants include:
 
-- `size`: Available in `xs` (24px height), `sm` (32px), `default` (36px), and `lg` (40px) on both `AutocompleteInput` and `AutocompleteInputGroup`.
+- `size`: Available in `xs` (24px height), `sm` (32px), `default` (40px), and `lg` (48px) on `AutocompleteInput`, `AutocompleteInputGroup`, and `AutocompleteTrigger`.
 - `context`: `AutocompleteInput` supports `standalone` (bordered box) and `group` (transparent inner field inside `AutocompleteInputGroup`).
 - Interaction states include open, closed, highlighted, disabled, and empty. Highlighted items reflect keyboard navigation or auto-highlighting via `autoHighlight`.
 

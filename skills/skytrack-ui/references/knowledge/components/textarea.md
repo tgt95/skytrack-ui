@@ -2,7 +2,7 @@
 
 > A multi-line text control for longer messages and notes.
 
-- Package version: `0.1.6`
+- Last checked against package version: `0.1.6`
 - Public export: `skytrack-ui/textarea`
 - Implementation: [`src/components/ui/textarea.tsx`](../../../../../src/components/ui/textarea.tsx)
 - Showcase demo id: `textarea`

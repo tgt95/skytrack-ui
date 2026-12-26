@@ -2,7 +2,7 @@
 
 > Inspect nested JSON with syntax highlighting, per-node disclosure, and custom JSX rendering.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/code-block-tree`
 - Implementation: [`src/components/ui/code-block-tree.tsx`](../../../../../src/components/ui/code-block-tree.tsx)
 - Showcase demo id: `code-block-tree`

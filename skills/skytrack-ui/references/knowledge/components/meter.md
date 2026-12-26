@@ -2,7 +2,7 @@
 
 > A high-quality, unstyled React meter component that provides a graphical display of a numeric value.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/meter`
 - Implementation: [`src/components/ui/meter.tsx`](../../../../../src/components/ui/meter.tsx)
 - Public type declaration: [`dist-lib/components/ui/meter.d.ts`](../../../../../dist-lib/components/ui/meter.d.ts)

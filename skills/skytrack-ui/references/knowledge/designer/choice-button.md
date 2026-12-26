@@ -2,7 +2,7 @@
 
 > A single-choice question answered with chip-like options; exactly one is checked.
 
-- Package version: `0.1.6`
+- Last checked against package version: `0.1.6`
 - Public export: `skytrack-ui/choice-button`
 - Implementation: [`src/components/ui/choice-button.tsx`](../../../../../src/components/ui/choice-button.tsx)
 - Public type declaration: `src/components/ui/choice-button.tsx` (the dist-lib declaration appears on the next lib build; no build ran for this task)

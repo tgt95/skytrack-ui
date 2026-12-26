@@ -2,7 +2,7 @@
 
 > Provides shared state to a series of radio buttons.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/radio`
 - Implementation: [`src/components/ui/radio.tsx`](../../../../../src/components/ui/radio.tsx)
 - Public type declaration: [`dist-lib/components/ui/radio.d.ts`](../../../../../dist-lib/components/ui/radio.d.ts) (matches source version `0.1.5`)

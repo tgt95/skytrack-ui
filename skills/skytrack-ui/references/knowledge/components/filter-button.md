@@ -2,7 +2,7 @@
 
 > A Button trigger that opens a multi-select filter popup.
 
-- Package version: `0.1.6`
+- Last checked against package version: `0.1.6`
 - Public export: `skytrack-ui/filter-button`
 - Implementation: [`src/components/ui/filter-button.tsx`](../../../../../src/components/ui/filter-button.tsx)
 - Public type declaration: `src/components/ui/filter-button.tsx` (the dist-lib declaration appears on the next lib build; no build ran for this task)

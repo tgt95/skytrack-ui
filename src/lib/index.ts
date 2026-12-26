@@ -257,6 +257,19 @@ import {
   ContextMenuItemVariantProps
 } from '@/components/ui/context-menu'
 import {
+  DataList,
+  DataListItem,
+  DataListLabel,
+  DataListValue,
+  DataListAlign,
+  DataListItemProps,
+  DataListLabelProps,
+  DataListOrientation,
+  DataListProps,
+  DataListSize,
+  DataListValueProps
+} from '@/components/ui/data-list'
+import {
   DataTable,
   DataTableColumnDef,
   DataTableExpandedRowProps,
@@ -551,6 +564,18 @@ import {
   SplitButtonTriggerProps,
   SplitButtonVariant
 } from '@/components/ui/split-button'
+import {
+  Statistic,
+  StatisticCountdown,
+  StatisticLabel,
+  StatisticValue,
+  StatisticCountdownProps,
+  StatisticLabelProps,
+  StatisticOrientation,
+  StatisticProps,
+  StatisticSize,
+  StatisticValueProps
+} from '@/components/ui/statistic'
 import { Switch, SwitchThumb, switchThumbVariants, switchVariants } from '@/components/ui/switch'
 import {
   Tabs,
@@ -792,6 +817,10 @@ export {
   ContextMenuSubmenuTrigger,
   ContextMenuTrigger,
   contextMenuItemVariants,
+  DataList,
+  DataListItem,
+  DataListLabel,
+  DataListValue,
   DataTable,
   DatePicker,
   DateRangePicker,
@@ -1015,6 +1044,10 @@ export {
   SplitButton,
   SplitButtonAction,
   SplitButtonTrigger,
+  Statistic,
+  StatisticCountdown,
+  StatisticLabel,
+  StatisticValue,
   Switch,
   SwitchThumb,
   switchThumbVariants,
@@ -1115,6 +1148,13 @@ export type {
   ColorSwatchProps,
   ComboboxRootProps,
   ContextMenuItemVariantProps,
+  DataListAlign,
+  DataListItemProps,
+  DataListLabelProps,
+  DataListOrientation,
+  DataListProps,
+  DataListSize,
+  DataListValueProps,
   DataTableColumnDef,
   DataTableExpandedRowProps,
   DataTableProps,
@@ -1178,6 +1218,12 @@ export type {
   SplitButtonSize,
   SplitButtonTriggerProps,
   SplitButtonVariant,
+  StatisticCountdownProps,
+  StatisticLabelProps,
+  StatisticOrientation,
+  StatisticProps,
+  StatisticSize,
+  StatisticValueProps,
   TabsIndicatorVariantProps,
   TabsListVariantProps,
   TabsTabVariantProps,

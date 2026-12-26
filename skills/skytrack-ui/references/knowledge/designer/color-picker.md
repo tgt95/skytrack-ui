@@ -2,7 +2,7 @@
 
 > A field or panel for choosing one color value.
 
-- Package version: `0.1.6`
+- Last checked against package version: `0.1.6`
 - Public export: `skytrack-ui/color-picker`
 - Implementation: [`src/components/ui/color-picker.tsx`](../../../../../src/components/ui/color-picker.tsx)
 - Public type declaration: generated from source at build time; source types are exported in [`src/components/ui/color-picker.tsx`](../../../../../src/components/ui/color-picker.tsx).

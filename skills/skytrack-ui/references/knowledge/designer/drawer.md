@@ -2,7 +2,7 @@
 
 > A side panel for viewing or editing details while keeping the current page in context.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/drawer`
 - Implementation: [`src/components/ui/drawer.tsx`](../../../../../src/components/ui/drawer.tsx)
 - Public type declaration: [`dist-lib/components/ui/drawer.d.ts`](../../../../../dist-lib/components/ui/drawer.d.ts)

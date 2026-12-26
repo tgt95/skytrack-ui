@@ -2,7 +2,7 @@
 
 > Controls for moving through a large collection divided into pages.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/pagination`
 - Implementation: [`src/components/ui/pagination.tsx`](../../../../../src/components/ui/pagination.tsx)
 - Public type declaration: Target `./dist-lib/components/ui/pagination.d.ts` declared in [`package.json`](../../../../../package.json) is absent; exported types verified in [`src/components/ui/pagination.tsx`](../../../../../src/components/ui/pagination.tsx).

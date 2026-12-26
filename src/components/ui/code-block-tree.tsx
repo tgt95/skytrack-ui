@@ -20,6 +20,7 @@ import {
   ScrollAreaThumb,
   ScrollAreaViewport
 } from '@/components/ui/scroll-area'
+import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
 export type CodeBlockTreeNodeKind = 'object' | 'array' | 'string' | 'number' | 'boolean' | 'null'
@@ -388,7 +389,10 @@ export function CodeBlockTree({
             aria-expanded={expanded}
             aria-controls={expanded ? childGroupId : undefined}
             onClick={() => toggleNode(node)}
-            className='absolute top-1/2 z-2 inline-flex size-4 -translate-y-1/2 items-center justify-center rounded-(--radius) border-0 bg-transparent p-0 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring'
+            className={cn(
+              buttonVariants({ variant: 'ghost' }),
+              'absolute top-1/2 z-2 size-4 -translate-y-1/2 p-0 text-muted-foreground hover:text-foreground'
+            )}
             style={{ left: 'calc(var(--code-block-gutter-width) - 1.25rem)' }}
           >
             {expanded ? (

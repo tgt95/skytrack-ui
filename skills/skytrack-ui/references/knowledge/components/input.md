@@ -2,7 +2,7 @@
 
 > A native input element that automatically works with Field.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/input`
 - Implementation: [`src/components/ui/input.tsx`](../../../../../src/components/ui/input.tsx)
 - Public type declaration: [`dist-lib/components/ui/input.d.ts`](../../../../../dist-lib/components/ui/input.d.ts) (matches source version `0.1.5`)
@@ -66,7 +66,7 @@ When `startAdornment` or `endAdornment` are provided, `Input` automatically rend
 
 Supported variants and interaction states:
 
-- `size`: `xs` (24px height), `sm` (32px), `default` (36px), and `lg` (40px).
+- `size`: `xs` (24px height), `sm` (32px), `default` (40px), and `lg` (48px).
 - `data-disabled`: Dimmed opacity and disabled cursor.
 - `data-invalid`: Highlighted with destructive red border and focus ring.
 - Native HTML types: `text`, `search`, `password`, `email`, `tel`, `url`, `file`.

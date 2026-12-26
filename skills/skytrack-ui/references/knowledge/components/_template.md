@@ -2,7 +2,7 @@
 
 > <One-sentence purpose, matching the package demo description.>
 
-- Package version: `0.1.5`
+- Last checked against package version: `<version checked against source>`
 - Public export: `skytrack-ui/<slug>`
 - Implementation: `src/components/ui/<source>.tsx`
 - Public type declaration: check the component's `types` target in [`package.json`](../../../../../package.json) and verify it exists in this checkout. Link the generated declaration only when it exists and matches the source version. If absent or stale, say so and link the exact exported type declaration in `src/`; never imply the package artifact was verified.
@@ -63,7 +63,7 @@ Summarize its canonical import path and the example above. The overview snippet 
 
 ## Evidence and limits
 
-- Package/version checked: `0.1.5` (update if the source version differs).
+- Package/version checked: `<same as the header after checking the current source>`.
 - Export: [`package.json`](../../../../../package.json) — `./<slug>`.
 - Source, public declarations, and closest demo: linked above.
 - Limits or unverified behavior: state concretely; write `None found in inspected source` only after checking.

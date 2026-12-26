@@ -2,7 +2,7 @@
 
 > A way to move between independent, related content panels on the same page.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/tabs`
 - Implementation: [`src/components/ui/tabs.tsx`](../../../../../src/components/ui/tabs.tsx)
 - Public type declaration: [`dist-lib/components/ui/tabs.d.ts`](../../../../../dist-lib/components/ui/tabs.d.ts)

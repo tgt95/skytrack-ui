@@ -2,7 +2,7 @@
 
 > A high-quality, unstyled React toolbar component that groups a set of buttons and controls.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/toolbar`
 - Implementation: [`src/components/ui/toolbar.tsx`](../../../../../src/components/ui/toolbar.tsx)
 - Public type declaration: [`dist-lib/components/ui/toolbar.d.ts`](../../../../../dist-lib/components/ui/toolbar.d.ts) (matches source version `0.1.5`)

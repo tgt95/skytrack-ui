@@ -2,7 +2,7 @@
 
 > A file item that shows its name, status, preview, and available actions.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/attachment`
 - Implementation: [`src/components/ui/attachment.tsx`](../../../../../src/components/ui/attachment.tsx)
 - Public type declaration: [`dist-lib/components/ui/attachment.d.ts`](../../../../../dist-lib/components/ui/attachment.d.ts)

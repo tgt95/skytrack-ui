@@ -2,7 +2,7 @@
 
 > A visual summary that helps people compare values, patterns, or change over time.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/chart`
 - Implementation: [`src/components/ui/chart.tsx`](../../../../../src/components/ui/chart.tsx)
 - Public type declaration: Target `./dist-lib/components/ui/chart.d.ts` declared in [`package.json`](../../../../../package.json) is absent from this checkout; exported types verified in [`src/components/ui/chart.tsx`](../../../../../src/components/ui/chart.tsx).

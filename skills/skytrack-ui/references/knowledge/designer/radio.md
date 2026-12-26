@@ -2,7 +2,7 @@
 
 > A set of mutually exclusive choices where people select one visible option.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/radio`
 - Implementation: [`src/components/ui/radio.tsx`](../../../../../src/components/ui/radio.tsx)
 - Public type declaration: [`dist-lib/components/ui/radio.d.ts`](../../../../../dist-lib/components/ui/radio.d.ts)

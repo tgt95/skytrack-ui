@@ -2,7 +2,7 @@
 
 > Switch text into an editable field. The trigger is headless and accepts a caller-provided element through render.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/inline-edit`
 - Implementation: [`src/components/ui/inline-edit.tsx`](../../../../../src/components/ui/inline-edit.tsx)
 - Public type declaration: [`dist-lib/components/ui/inline-edit.d.ts`](../../../../../dist-lib/components/ui/inline-edit.d.ts) (matches source version `0.1.5`)

@@ -2,7 +2,7 @@
 
 > An action control for submitting, confirming, opening, or changing something.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/button`
 - Implementation: [`src/components/ui/button.tsx`](../../../../../src/components/ui/button.tsx)
 - Public type declaration: [`dist-lib/components/ui/button.d.ts`](../../../../../dist-lib/components/ui/button.d.ts)

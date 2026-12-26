@@ -2,7 +2,7 @@
 
 > A common form component for choosing a predefined value in a dropdown menu.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/select`
 - Implementation: [`src/components/ui/select.tsx`](../../../../../src/components/ui/select.tsx)
 - Public type declaration: [`dist-lib/components/ui/select.d.ts`](../../../../../dist-lib/components/ui/select.d.ts) (matches source version `0.1.5`)
@@ -123,7 +123,7 @@ Select is composed of the following exported parts:
 
 Supported variants and options:
 
-- `size`: Available in `xs` (24px height), `sm` (32px), `default` (36px), and `lg` (40px) via `selectTriggerVariants`.
+- `size`: Available in `xs` (24px height), `sm` (32px), `default` (40px), and `lg` (48px) via `selectTriggerVariants`.
 - Selection mode: supports single select or multiple select (`multiple={true}`).
 - States: open, closed, highlighted, disabled, and invalid.
 

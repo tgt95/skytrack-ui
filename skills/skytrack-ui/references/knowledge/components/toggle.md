@@ -2,7 +2,7 @@
 
 > A high-quality, unstyled React toggle component that displays a two-state button that can be on or off.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/toggle`
 - Implementation: [`src/components/ui/toggle.tsx`](../../../../../src/components/ui/toggle.tsx)
 - Public type declaration: [`dist-lib/components/ui/toggle.d.ts`](../../../../../dist-lib/components/ui/toggle.d.ts) (matches source version `0.1.5`)
@@ -59,7 +59,7 @@ When nested inside a `ToggleGroup`, `Toggle` automatically inherits `variant` an
 Supported variants and options:
 
 - `variant`: `default` (ghost hover), `outline` (bordered button), `segmented` (inset pill button), and `brand` (primary background when pressed).
-- `size`: `default` (36px height), `xs` (24px), `sm` (32px), `lg` (40px), and square icon sizes `icon`, `icon-xs`, `icon-sm`, `icon-lg`.
+- `size`: `default` (40px height), `xs` (24px), `sm` (32px), `lg` (48px), and square icon sizes `icon` (40px), `icon-xs` (24px), `icon-sm` (32px), and `icon-lg` (48px).
 - `pressed`: Managed via `pressed` / `defaultPressed` / `onPressedChange`.
 - `disabled`: Applied via standard HTML button `disabled` attribute.
 

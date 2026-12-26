@@ -2,7 +2,7 @@
 
 > A decorative placeholder that echoes the shape of content while it loads.
 
-- Package version: `0.1.6`
+- Last checked against package version: `0.1.6`
 - Public export: `skytrack-ui/skeleton`
 - Implementation: [`src/components/ui/skeleton.tsx`](../../../../../src/components/ui/skeleton.tsx)
 - Showcase demo id: `skeleton`

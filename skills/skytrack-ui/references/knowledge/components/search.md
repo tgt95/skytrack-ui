@@ -2,7 +2,7 @@
 
 > A labelled search field with a leading search icon and a clear action for non-empty queries.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/search`
 - Implementation and public types: [`src/components/ui/search.tsx`](../../../../../src/components/ui/search.tsx)
 - Showcase demo: [`src/demos/search.demo.tsx`](../../../../../src/demos/search.demo.tsx)

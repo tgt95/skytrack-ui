@@ -2,7 +2,7 @@
 
 > A component that provides labeling and validation for form controls.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/field`
 - Implementation: [`src/components/ui/field.tsx`](../../../../../src/components/ui/field.tsx)
 - Public type declaration: [`dist-lib/components/ui/field.d.ts`](../../../../../dist-lib/components/ui/field.d.ts) (matches source version `0.1.5`)

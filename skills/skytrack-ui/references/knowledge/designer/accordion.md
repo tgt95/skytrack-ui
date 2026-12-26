@@ -2,7 +2,7 @@
 
 > Expandable sections help people scan related information and reveal details when needed.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/accordion`
 - Implementation: [`src/components/ui/accordion.tsx`](../../../../../src/components/ui/accordion.tsx)
 - Public type declaration: [`dist-lib/components/ui/accordion.d.ts`](../../../../../dist-lib/components/ui/accordion.d.ts)

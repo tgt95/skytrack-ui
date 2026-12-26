@@ -12,6 +12,7 @@
       "card",
       "checkbox",
       "color-picker",
+      "data-list",
       "data-table",
       "date-picker",
       "dialog",
@@ -24,6 +25,7 @@
       "popover",
       "radio",
       "select",
+      "statistic",
       "switch",
       "tabs",
       "toast",
@@ -1891,6 +1893,137 @@
           "inherited": "ComponentProps (Base UI pass-through, not expanded)",
           "axisCandidates": [],
           "props": []
+        }
+      ]
+    },
+    "data-list": {
+      "file": "src/components/ui/data-list.tsx",
+      "parts": [
+        {
+          "name": "DataList",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["sm", "default", "lg"],
+              "default": "default",
+              "origin": "props"
+            },
+            {
+              "name": "orientation",
+              "values": ["horizontal", "vertical"],
+              "default": "horizontal",
+              "origin": "props"
+            }
+          ],
+          "props": [
+            {
+              "name": "size",
+              "type": "DataListSize",
+              "default": "default",
+              "required": false,
+              "description": "Label and value text sizes; values depend on orientation."
+            },
+            {
+              "name": "orientation",
+              "type": "DataListOrientation",
+              "default": "horizontal",
+              "required": false,
+              "description": "Place each label beside its value or above it."
+            },
+            {
+              "name": "labelWidth",
+              "type": "React.CSSProperties['width']",
+              "default": null,
+              "required": false,
+              "description": "Shared horizontal label track width. Ignored in vertical orientation."
+            }
+          ]
+        },
+        {
+          "name": "DataListItem",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "align",
+              "values": ["start", "center", "baseline", "end"],
+              "default": "start",
+              "origin": "props"
+            }
+          ],
+          "props": [
+            {
+              "name": "align",
+              "type": "DataListAlign",
+              "default": "start",
+              "required": false,
+              "description": "Cross-axis alignment for horizontal label/value pairs."
+            },
+            {
+              "name": "trailing",
+              "type": "React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": "Content aligned to the right of the complete label/value group."
+            }
+          ]
+        },
+        {
+          "name": "DataListLabel",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": [
+            {
+              "name": "leading",
+              "type": "React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "trailing",
+              "type": "React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "DataListValue",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": [
+            {
+              "name": "leading",
+              "type": "React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "trailing",
+              "type": "React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "description",
+              "type": "React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": null
+            }
+          ]
         }
       ]
     },
@@ -3904,6 +4037,12 @@
               "values": ["horizontal", "vertical"],
               "default": "horizontal",
               "origin": "props"
+            },
+            {
+              "name": "variant",
+              "values": ["default", "inline"],
+              "default": "default",
+              "origin": "props"
             }
           ],
           "props": []
@@ -4635,6 +4774,214 @@
             }
           ],
           "props": []
+        }
+      ]
+    },
+    "statistic": {
+      "file": "src/components/ui/statistic.tsx",
+      "parts": [
+        {
+          "name": "Statistic",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [
+            {
+              "name": "size",
+              "values": ["sm", "default", "lg", "xl"],
+              "default": "default",
+              "origin": "props"
+            },
+            {
+              "name": "orientation",
+              "values": ["vertical", "horizontal"],
+              "default": "vertical",
+              "origin": "props"
+            }
+          ],
+          "props": [
+            {
+              "name": "size",
+              "type": "StatisticSize",
+              "default": "default",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "orientation",
+              "type": "StatisticOrientation",
+              "default": "vertical",
+              "required": false,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "StatisticLabel",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": [
+            {
+              "name": "leading",
+              "type": "React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "trailing",
+              "type": "React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": null
+            }
+          ]
+        },
+        {
+          "name": "StatisticValue",
+          "description": null,
+          "passThrough": true,
+          "inherited": "ComponentProps (Base UI pass-through, not expanded)",
+          "axisCandidates": [],
+          "props": [
+            {
+              "name": "value",
+              "type": "number | string | null",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "default": "en-US",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "formatOptions",
+              "type": "Intl.NumberFormatOptions",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "formatter",
+              "type": "(value: number | string) => React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "leading",
+              "type": "React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "trailing",
+              "type": "React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "description",
+              "type": "React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "default": "false",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "animated",
+              "type": "boolean",
+              "default": "false",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "duration",
+              "type": "number",
+              "default": "800",
+              "required": false,
+              "description": "Number interpolation duration in milliseconds. Zero disables interpolation."
+            }
+          ]
+        },
+        {
+          "name": "StatisticCountdown",
+          "description": null,
+          "passThrough": false,
+          "inherited": null,
+          "axisCandidates": [],
+          "props": [
+            {
+              "name": "leading",
+              "type": "React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "trailing",
+              "type": "React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "description",
+              "type": "React.ReactNode",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "target",
+              "type": "number | Date",
+              "default": null,
+              "required": true,
+              "description": "Absolute target time, as epoch milliseconds or a Date."
+            },
+            {
+              "name": "format",
+              "type": "'HH:mm:ss' | 'DD HH:mm:ss'",
+              "default": "HH:mm:ss",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "onTick",
+              "type": "(remainingMilliseconds: number) => void",
+              "default": null,
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "onFinish",
+              "type": "() => void",
+              "default": null,
+              "required": false,
+              "description": null
+            }
+          ]
         }
       ]
     },

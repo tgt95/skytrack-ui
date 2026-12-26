@@ -2,7 +2,7 @@
 
 > A reusable, headless data table built with TanStack Table and semantic HTML.
 
-- Package version: `0.1.6`
+- Last checked against package version: `0.1.6`
 - Public export: `skytrack-ui/data-table`
 - Implementation: [`src/components/ui/data-table.tsx`](../../../../../src/components/ui/data-table.tsx)
 - Public type declaration: generated declaration `dist-lib/components/ui/data-table.d.ts` is absent in this checkout; source type declarations are exported in [`src/components/ui/data-table.tsx`](../../../../../src/components/ui/data-table.tsx).

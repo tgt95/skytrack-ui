@@ -2,7 +2,7 @@
 
 > A searchable command menu for quick navigation and actions.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/command`
 - Implementation: [`src/components/ui/command.tsx`](../../../../../src/components/ui/command.tsx)
 - Public type declaration: Target `./dist-lib/components/ui/command.d.ts` declared in [`package.json`](../../../../../package.json) is absent from this checkout; exported types verified in [`src/components/ui/command.tsx`](../../../../../src/components/ui/command.tsx).

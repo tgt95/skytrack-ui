@@ -785,6 +785,33 @@ export const SPEC_OVERRIDES: ComponentSpecOverride[] = [
     note: 'JSON tree with expandable nodes, line numbers and copy action.'
   },
   {
+    id: 'statistic',
+    title: 'Statistic',
+    group: 'Data Display',
+    axes: [
+      { name: 'size', from: 'size' },
+      { name: 'orientation', from: 'orientation' }
+    ],
+    states: ['value', 'loading', 'missing', 'zero'],
+    code: (settings) =>
+      `<Statistic size='${settings.size ?? 'default'}' orientation='${settings.orientation ?? 'vertical'}'><StatisticLabel>Active users</StatisticLabel><StatisticValue value={112893} /></Statistic>`,
+    note: 'Label stays 14px. Value uses h5/h4/h3/h2 for sm/default/lg/xl; sm/default share the mobile text size. Countdown and number animation are separate demo variants.'
+  },
+  {
+    id: 'data-list',
+    title: 'Data List',
+    group: 'Data Display',
+    axes: [
+      { name: 'size', from: 'size' },
+      { name: 'orientation', from: 'orientation' },
+      { name: 'align', from: 'align' },
+      { name: 'label width', values: ['auto', 'fixed'], default: 'auto' }
+    ],
+    code: (settings) =>
+      `<DataList size='${settings.size ?? 'default'}' orientation='${settings.orientation ?? 'horizontal'}' labelWidth={${settings['label width'] === 'fixed' ? "'8rem'" : 'undefined'}}><DataListItem align='${settings.align ?? 'start'}' trailing={<span>Row action</span>}><DataListLabel leading={<span aria-hidden='true'>↳</span>} trailing={<span>:</span>}>Name</DataListLabel><DataListValue leading={<span aria-hidden='true'>•</span>} trailing={<span>record</span>} description='Primary record name'>North Ridge</DataListValue></DataListItem></DataList>`,
+    note: 'Semantic key/value metadata with slots, description, shared label sizing, two orientations, per-item alignment, and an item-level trailing slot.'
+  },
+  {
     id: 'data-table',
     title: 'Data Table',
     group: 'Data Display',

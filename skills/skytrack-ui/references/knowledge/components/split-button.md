@@ -2,7 +2,7 @@
 
 > A primary action paired with a menu of related actions that share one control.
 
-- Package version: `0.1.6`
+- Last checked against package version: `0.1.6`
 - Public export: `skytrack-ui/split-button`
 - Implementation: [`src/components/ui/split-button.tsx`](../../../../../src/components/ui/split-button.tsx)
 - Public type declaration: [`dist-lib/components/ui/split-button.d.ts`](../../../../../dist-lib/components/ui/split-button.d.ts)

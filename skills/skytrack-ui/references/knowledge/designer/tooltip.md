@@ -2,7 +2,7 @@
 
 > A brief hint that appears when someone points to or focuses on a control.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/tooltip`
 - Implementation: [`src/components/ui/tooltip.tsx`](../../../../../src/components/ui/tooltip.tsx)
 - Public type declaration: [`dist-lib/components/ui/tooltip.d.ts`](../../../../../dist-lib/components/ui/tooltip.d.ts)

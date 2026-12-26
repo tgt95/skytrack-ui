@@ -2,7 +2,7 @@
 
 > A month view for choosing dates and understanding their place in a schedule.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/calendar`
 - Implementation: [`src/components/ui/calendar.tsx`](../../../../../src/components/ui/calendar.tsx)
 - Public type declaration: Target `./dist-lib/components/ui/calendar.d.ts` declared in [`package.json`](../../../../../package.json) is absent from this checkout; exported types verified in [`src/components/ui/calendar.tsx`](../../../../../src/components/ui/calendar.tsx).

@@ -2,7 +2,7 @@
 
 > Accessible panel groups let people adjust how much space related work areas receive.
 
-- Package version: `0.1.7`
+- Last checked against package version: `0.1.7`
 - Public export: `skytrack-ui/resizable`
 - Implementation: [`src/components/ui/resizable.tsx`](../../../../../src/components/ui/resizable.tsx)
 - Public type declaration: `ResizableHandleProps` in the linked source; package declarations are emitted by `npm run build:lib`.

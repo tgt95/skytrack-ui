@@ -2,7 +2,7 @@
 
 > Infinite visual canvas with docked toolbars and property inspector for nodal pipelines and visual editors.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Showcase demo id: `canvas-shell`
 - Closest demo: [`src/demos/canvas-shell.demo.tsx`](../../../../src/demos/canvas-shell.demo.tsx)
 - Pattern source: [`docs/enterprise_ui_shell_patterns.md`](../../../../docs/enterprise_ui_shell_patterns.md)

@@ -1,5 +1,11 @@
 # Scrambled Text
 
+- Last checked against package version: `0.1.9`
+- Public export: `skytrack-ui/scrambled-text`
+- Implementation: [`src/components/ui/scrambled-text.tsx`](../../../../../src/components/ui/scrambled-text.tsx)
+- Showcase demo id: `scrambled-text`
+- Closest demo: [`src/demos/scrambled-text.demo.tsx`](../../../../../src/demos/scrambled-text.demo.tsx)
+
 ## Purpose
 
 `ScrambledText` briefly replaces characters with random glyphs as they resolve into the original text. A pointer passing over the text scrambles nearby characters, with the effect fading by distance. Keep this effect to short, decorative copy.
@@ -28,3 +34,11 @@ The visible per-character rendering is `aria-hidden`; a visually hidden copy exp
 ## Source
 
 Behavior reference: [React Bits Scrambled Text](https://www.reactbits.dev/text-animations/scrambled-text). This implementation uses native pointer events, timers, and CSS without GSAP.
+
+## Demo variants
+
+| Variant | What it shows |
+| --- | --- |
+| `Intro reveal` | One-time reveal on mount |
+| `Pointer radius` | Pointer influence and custom duration |
+| `Static` | Text without entrance animation |

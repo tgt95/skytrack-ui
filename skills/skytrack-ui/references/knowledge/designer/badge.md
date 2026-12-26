@@ -2,7 +2,7 @@
 
 > A compact label for status, category, or a small count.
 
-- Package version: `0.1.5`
+- Last checked against package version: `0.1.5`
 - Public export: `skytrack-ui/badge`
 - Implementation: [`src/components/ui/badge.tsx`](../../../../../src/components/ui/badge.tsx)
 - Public type declaration: [`dist-lib/components/ui/badge.d.ts`](../../../../../dist-lib/components/ui/badge.d.ts)
