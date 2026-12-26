@@ -24,6 +24,8 @@ Cut the current section for a release with `npm run changelog:cut -- <version>`.
 - Reorganize foundations and token surfaces <!-- commit:4c0e132 -->
 - Refine foundation color guidance and contrast tools <!-- commit:a6b5177 -->
 - Update skytrack-ui skill: add progress indicator and workbench shell <!-- commit:6a44909 -->
+- Update skytrack-ui skill: add statistic and data list components <!-- commit:0d5300e -->
+- Fill Foundations gaps (T-686) <!-- commit:3431f29 -->
 
 ### Changed
 
